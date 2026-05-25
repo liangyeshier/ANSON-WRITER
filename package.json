@@ -1,0 +1,63 @@
+{
+  "name": "anson-writer",
+  "version": "1.0.0",
+  "description": "ANSON WRITER - local-first writing workspace",
+  "author": "Anson",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac --universal",
+    "build:win": "electron-builder --win --x64"
+  },
+  "dependencies": {
+    "docx": "^9.6.1",
+    "electron-store": "^8.1.0",
+    "epub-gen-memory": "^1.1.2",
+    "html-docx-js": "^0.3.1",
+    "html-docx-js-typescript": "^0.1.5",
+    "mammoth": "^1.11.0",
+    "officeparser": "^6.0.4",
+    "openai": "^4.20.1",
+    "pdf-parse": "^2.4.5",
+    "pptxgenjs": "^3.12.0",
+    "vis-network": "^10.0.2",
+    "word-extractor": "^1.0.4"
+  },
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-builder": "^24.13.3",
+    "fs-extra": "^11.3.4",
+    "vite": "^7.3.1"
+  },
+  "build": {
+    "appId": "com.anson.writer",
+    "productName": "ANSON WRITER",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "src/**/*",
+      "ui/**/*",
+      "assets/**/*",
+      "README.md",
+      "LICENSE"
+    ],
+    "mac": {
+      "target": ["dmg", "zip"],
+      "icon": "assets/app-icon.png",
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": ["nsis"],
+      "icon": "assets/app-icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}

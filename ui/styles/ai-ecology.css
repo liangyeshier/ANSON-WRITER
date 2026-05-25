@@ -1,0 +1,816 @@
+/* ui/styles/ai-ecology.css - [Phase V11.0] AI生态舱 纯净重构版 */
+
+/* 全屏幕白膜高斯模糊 */
+#aec-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 9999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#aec-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+/* 主控舱底座 */
+.aec-modal {
+    width: 85vw;
+    height: 85vh;
+    background: rgba(12, 16, 24, 0.6);
+    border: none;
+    border-radius: 0 !important;
+    border-left: 3px solid #00c6ff;
+    border-top: 1px solid rgba(0, 198, 255, 0.15);
+    border-bottom: 1px solid rgba(0, 198, 255, 0.15);
+    border-right: 1px solid rgba(0, 198, 255, 0.15);
+    font-family: 'Microsoft YaHei', sans-serif;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95) translateY(20px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
+}
+#aec-overlay.show .aec-modal {
+    transform: scale(1) translateY(0);
+}
+
+/* 顶部操作台 */
+.aec-header {
+    height: 55px;
+    padding: 0 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 198, 255, 0.2);
+    background: rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+.aec-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #00c6ff;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+.aec-close-btn {
+    background: rgba(255, 59, 48, 0.15);
+    border: none;
+    color: #ff3b30;
+    width: 30px;
+    height: 30px;
+    border-radius: 0;
+    cursor: pointer;
+    font-weight: 900;
+    font-size: 18px;
+    font-family: monospace;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 2px;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: all 0.3s;
+}
+.aec-close-btn:hover {
+    background: #ff3b30;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 59, 48, 0.4);
+}
+
+.aec-body {
+    flex: 1;
+    display: flex;
+    height: calc(100% - 55px);
+    overflow: hidden;
+    position: relative;
+}
+
+/* 🌟 左侧主导航 */
+.aec-sidebar {
+    width: 140px;
+    border-right: 1px solid rgba(0, 198, 255, 0.15);
+    background: rgba(0, 0, 0, 0.4);
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+/* 阵营主按钮 */
+.aec-cat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 12px 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--theme-color, #00c6ff);
+    border-left: 3px solid var(--theme-color, #00c6ff);
+    text-shadow:
+        1px 1px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        0 0 8px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.aec-cat-header:hover,
+.aec-cat-header.active {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(4px);
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.05);
+}
+.aec-cat-header::after {
+    content: '▶';
+    font-size: 10px;
+    color: var(--theme-color, #00c6ff);
+    opacity: 0.6;
+    transition: transform 0.3s ease;
+}
+.aec-cat-header.open::after {
+    transform: rotate(90deg);
+}
+
+/* 🌟 正文感知拨动开关 */
+.aec-context-switch {
+    margin-top: auto;
+    padding: 10px 8px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 198, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.3s;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.aec-context-switch:hover {
+    background: rgba(0, 198, 255, 0.1);
+    border-color: rgba(0, 198, 255, 0.5);
+}
+.aec-switch-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.aec-switch-title {
+    color: #00c6ff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+.aec-switch-desc {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 9px;
+    font-family: monospace;
+}
+.aec-switch-btn {
+    width: 32px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    position: relative;
+    transition: all 0.3s;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+.aec-switch-knob {
+    width: 12px;
+    height: 12px;
+    background: #ccc;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.aec-switch-btn.active {
+    background: rgba(0, 198, 255, 0.5);
+    box-shadow: 0 0 8px rgba(0, 198, 255, 0.4);
+}
+.aec-switch-btn.active .aec-switch-knob {
+    left: 18px;
+    background: #fff;
+    box-shadow: 0 0 5px #fff;
+}
+
+/* 🌟 抽屉遮罩层 */
+.aec-drawer-mask {
+    position: absolute;
+    top: 0;
+    left: 140px;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 5;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.aec-drawer-mask.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 🌟 滑动抽屉本体 */
+.aec-drawer {
+    position: absolute;
+    top: 0;
+    left: 140px;
+    width: 420px;
+    height: 100%;
+    background: rgba(10, 14, 20, 0.98);
+    border-right: 1px solid rgba(0, 198, 255, 0.3);
+    box-shadow: 20px 0 50px rgba(0, 0, 0, 0.6);
+    z-index: 6;
+
+    transform: translateX(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+
+    display: flex;
+    flex-direction: column;
+}
+.aec-drawer.open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 抽屉标题 */
+.aec-drawer-title {
+    padding: 15px 20px;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* 抽屉内部武器网格 */
+.aec-drawer-grid {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-content: start;
+}
+.aec-drawer-grid::-webkit-scrollbar {
+    width: 4px;
+}
+.aec-drawer-grid::-webkit-scrollbar-thumb {
+    background: rgba(0, 198, 255, 0.3);
+    border-radius: 2px;
+}
+
+/* 抽屉内的功能卡片按钮 */
+.aec-drawer-btn {
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 0;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.aec-drawer-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+.aec-drawer-btn.active {
+    background: var(--theme-color, #00c6ff);
+    color: #000;
+    border-color: var(--theme-color, #00c6ff);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* 右侧主工作台 */
+.aec-main {
+    flex: 1;
+    padding: 25px;
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: stretch;
+}
+.aec-main::-webkit-scrollbar {
+    width: 6px;
+}
+.aec-main::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+.aec-main::-webkit-scrollbar-thumb {
+    background: rgba(0, 198, 255, 0.3);
+    border-radius: 3px;
+}
+.aec-main::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 198, 255, 0.8);
+}
+
+.aec-tool-layout {
+    display: flex;
+    gap: 25px;
+    width: 100%;
+    min-height: 100%;
+}
+
+/* 左侧工具卡片 */
+.aec-card {
+    width: 360px;
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 198, 255, 0.2);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.3s;
+    border-radius: 0 !important;
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+.aec-card-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #00c6ff;
+    letter-spacing: 1px;
+}
+.aec-card-desc {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+    margin-bottom: 2px;
+}
+
+/* 双模态切换器 */
+.aec-mode-tabs {
+    display: flex;
+    gap: 15px;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(0, 198, 255, 0.2);
+    padding-bottom: 6px;
+}
+.aec-mode-tab {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.3s;
+    letter-spacing: 1px;
+}
+.aec-mode-tab:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+.aec-mode-tab.active {
+    color: #00c6ff;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.4);
+    border-bottom: 2px solid #00c6ff;
+    padding-bottom: 4px;
+    margin-bottom: -7px;
+}
+
+/* 智能选项胶囊舱 */
+.aec-opt-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 300px;
+}
+.aec-opt-btn {
+    padding: 2px 10px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: bold;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: 0.2s;
+    background: rgba(0, 0, 0, 0.5);
+    clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+}
+.aec-opt-btn:hover {
+    border-color: rgba(0, 198, 255, 0.5);
+    color: #fff;
+}
+.aec-opt-btn.active {
+    background: rgba(0, 198, 255, 0.15);
+    border-color: #00c6ff;
+    color: #00c6ff;
+    box-shadow: inset 0 0 8px rgba(0, 198, 255, 0.3);
+    text-shadow: 0 0 5px rgba(0, 198, 255, 0.5);
+}
+
+.aec-fields-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding-right: 5px;
+    gap: 8px;
+}
+.aec-fields-wrapper::-webkit-scrollbar {
+    width: 4px;
+}
+.aec-fields-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(0, 198, 255, 0.4);
+}
+
+.aec-fields-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.aec-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.aec-input-group label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* 压缩输入框 */
+.aec-input {
+    width: 300px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    padding: 4px 8px;
+    color: #00c6ff;
+    font-size: 12px;
+    line-height: 20px;
+    outline: none;
+    transition: 0.3s;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    border-radius: 0 !important;
+    font-family: 'Microsoft YaHei', sans-serif;
+    resize: none !important;
+    overflow-y: auto;
+    box-sizing: border-box;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.aec-input:focus {
+    border-color: #00c6ff;
+    background: rgba(0, 198, 255, 0.05);
+}
+.aec-input::-webkit-scrollbar {
+    width: 2px;
+}
+.aec-input::-webkit-scrollbar-thumb {
+    background: rgba(0, 198, 255, 0.6);
+}
+
+/* 滑块系统 */
+.aec-sliders-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(0, 198, 255, 0.2);
+}
+.aec-slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.aec-slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 300px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.aec-slider-header span:last-child {
+    color: #00c6ff;
+    font-family: monospace;
+    font-size: 12px;
+}
+input[type='range'].aec-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    width: 300px;
+    outline: none;
+}
+input[type='range'].aec-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 198, 255, 0.15);
+    border-radius: 0;
+    border: 1px solid rgba(0, 198, 255, 0.3);
+}
+input[type='range'].aec-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 14px;
+    width: 8px;
+    background: #00c6ff;
+    box-shadow: 0 0 8px rgba(0, 198, 255, 0.8);
+    margin-top: -6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 0;
+}
+input[type='range'].aec-slider::-webkit-slider-thumb:hover {
+    transform: scaleX(1.5);
+    background: #fff;
+    box-shadow: 0 0 15px #00c6ff;
+}
+
+/* 右侧战术工作台 */
+.aec-workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 300px;
+}
+.aec-ws-panel {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 198, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+.aec-ws-input-panel {
+    height: 35%;
+    flex-shrink: 0;
+}
+.aec-ws-output-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.aec-ws-header {
+    height: 40px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 198, 255, 0.05);
+    border-bottom: 1px solid rgba(0, 198, 255, 0.15);
+    font-size: 13px;
+    font-weight: 900;
+    color: #00c6ff;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+.aec-ws-textarea,
+.aec-ws-output {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 15px 20px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+    font-family: 'Microsoft YaHei', sans-serif;
+    overflow-y: auto;
+}
+.aec-ws-textarea {
+    color: #00c6ff;
+}
+.aec-ws-textarea::-webkit-scrollbar,
+.aec-ws-output::-webkit-scrollbar {
+    width: 6px;
+}
+.aec-ws-textarea::-webkit-scrollbar-thumb,
+.aec-ws-output::-webkit-scrollbar-thumb {
+    background: rgba(0, 198, 255, 0.3);
+}
+
+/* 🌟 说明书及操作按钮强覆盖样式 */
+.aec-manual-btn,
+.aec-action-btn {
+    background: rgba(0, 198, 255, 0.05) !important;
+    border: 1px solid rgba(0, 198, 255, 0.4) !important;
+    color: #00c6ff !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 4px 10px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    letter-spacing: 1px !important;
+    border-radius: 0 !important;
+    font-family: 'Microsoft YaHei', sans-serif !important;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+    transition: all 0.2s !important;
+    outline: none !important;
+    text-shadow: none !important;
+    vertical-align: middle !important;
+}
+.aec-manual-btn:hover,
+.aec-action-btn:hover {
+    background: #00c6ff !important;
+    color: #000 !important;
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.5) !important;
+}
+
+/* 聚变生成按键 */
+@keyframes aec-spin-overload {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+.aec-run-btn {
+    --cut-outer: 8px;
+    --cut-inner: 6px;
+    --star-color: #00c6ff;
+    position: relative;
+    border-radius: 0 !important;
+    border: none !important;
+    background-color: transparent !important;
+    outline: none !important;
+    padding: 6px 18px;
+    width: fit-content;
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--star-color) !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    clip-path: polygon(
+        var(--cut-outer) 0,
+        100% 0,
+        100% calc(100% - var(--cut-outer)),
+        calc(100% - var(--cut-outer)) 100%,
+        0 100%,
+        0 var(--cut-outer)
+    ) !important;
+    background-image: linear-gradient(
+        135deg,
+        var(--star-color) 0%,
+        rgba(255, 255, 255, 0.05) 15%,
+        rgba(255, 255, 255, 0.05) 85%,
+        var(--star-color) 100%
+    ) !important;
+}
+.aec-run-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    aspect-ratio: 1/1;
+    background: conic-gradient(
+        from 45deg,
+        transparent 0%,
+        transparent 35%,
+        var(--star-color) 50%,
+        transparent 50%,
+        transparent 85%,
+        var(--star-color) 100%
+    );
+    transform-origin: center;
+    animation: aec-spin-overload 2.5s linear infinite;
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.aec-run-btn::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: #080c14 !important;
+    z-index: -1;
+    clip-path: polygon(
+        var(--cut-inner) 0,
+        100% 0,
+        100% calc(100% - var(--cut-inner)),
+        calc(100% - var(--cut-inner)) 100%,
+        0 100%,
+        0 var(--cut-inner)
+    ) !important;
+    transition: opacity 0.3s ease;
+}
+.aec-run-btn:hover {
+    background-color: var(--star-color) !important;
+    background-image: none !important;
+    color: #000000 !important;
+    text-shadow: none !important;
+    transform: scale(1.02);
+}
+.aec-run-btn:hover::before {
+    opacity: 1;
+    filter: brightness(1.5);
+}
+.aec-run-btn:hover::after {
+    opacity: 0;
+}
+.aec-run-btn:active {
+    transform: scale(0.96);
+}
+
+/* 全息说明舱浮层装甲 */
+.aec-help-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 99999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.aec-help-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.aec-help-card {
+    width: 480px;
+    background: rgba(12, 16, 24, 0.98);
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    border-left: 4px solid #00c6ff;
+    border-radius: 0 !important;
+    display: flex;
+    flex-direction: column;
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    transform: scale(0.95);
+    transition: all 0.3s;
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.9),
+        inset 0 0 15px rgba(0, 198, 255, 0.1);
+}
+.aec-help-overlay.show .aec-help-card {
+    transform: scale(1);
+}
+
+.aec-help-header {
+    padding: 15px 20px;
+    background: rgba(0, 198, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 198, 255, 0.2);
+}
+.aec-help-title {
+    color: #00c6ff;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+.aec-help-body {
+    padding: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    font-family: 'Microsoft YaHei', sans-serif;
+}

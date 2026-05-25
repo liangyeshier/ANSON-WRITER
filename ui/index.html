@@ -1,0 +1,2432 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Anson AI Writer</title>
+<link rel="stylesheet" href="./styles/core.css">
+<link rel="stylesheet" href="./styles/ai-ecology.css">
+<link rel="stylesheet" href="./styles/macos-ui.css">
+<link rel="stylesheet" href="./styles/ai-foreshadowing.css">
+<style id="index-xigangtuiyan-styles">
+/* 1. 全局动画引擎 ( Fusion-Edge Tracing ) */
+@keyframes index-xigangtuiyan-trace-spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 🔮 极光玻璃拟态主容器 (橙金极光版) */
+.index-xigangtuiyan-aurora-panel {
+  background: radial-gradient(circle at top left, rgba(255, 140, 0, 0.85) 0%, rgba(139, 69, 19, 0.85) 50%, rgba(10, 12, 15, 0.95) 100%) !important;
+  backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
+  border-left: 1px solid rgba(255, 215, 0, 0.3) !important;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.5), inset 5px 0 20px rgba(255, 140, 0, 0.1) !important;
+  display: flex; flex-direction: column; font-family: 'Microsoft YaHei', sans-serif;
+  flex-shrink: 0; position: relative;
+}
+
+/* 🌟 标题栏 */
+.index-xigangtuiyan-header { 
+  padding: 15px 20px; 
+  display: flex; justify-content: space-between; align-items: center; 
+  background: linear-gradient(180deg, rgba(20, 15, 10, 0.8) 0%, rgba(10, 8, 5, 0.9) 100%);
+  border-bottom: 1px solid rgba(255, 165, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6); 
+  flex-shrink: 0; width: 340px; box-sizing: border-box;
+}
+
+.index-xigangtuiyan-title {
+  color: #FFD700; font-size: 14px; font-weight: 900; letter-spacing: 1px; 
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+/* ✨ [A.E.G.I.S V11.5] Fusion-Edge Tracing Button (严苛依照给定的参考骨架) */
+.index-xigangtuiyan-theme-gold { --edge-static: #B8860B; --flow-head: #FFD700; }
+
+button.index-xigangtuiyan-fusion-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  background-color: var(--edge-static); 
+  border: 0; box-sizing: border-box; color: #ffffff;
+  font-family: 'Courier New', Consolas, monospace; font-weight: 900;
+  min-width: 130px; border-radius: 12px; /* 严格对齐基准：130px & 12px圆角 */
+  padding: 2px; /* 轨道宽度：严格锁定为 2px */
+  overflow: hidden; cursor: pointer; transition: transform 0.2s;
+  box-shadow: none !important; /* 绝对强制指令：禁止外发光 */
+}
+button.index-xigangtuiyan-fusion-btn:active, button.index-xigangtuiyan-fusion-btn:hover { outline: 0; }
+
+button.index-xigangtuiyan-fusion-btn::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 300%; aspect-ratio: 1/1;
+  background: conic-gradient(from 0deg, transparent 0%, transparent 70%, var(--flow-head) 90%, #ffffff 100%);
+  animation: index-xigangtuiyan-trace-spin 1.5s linear infinite; 
+  opacity: 0; transition: opacity 0.3s ease; z-index: 0;
+}
+button.index-xigangtuiyan-fusion-btn:hover::before { opacity: 1; }
+
+button.index-xigangtuiyan-fusion-btn span.btn-inner {
+  position: relative; z-index: 1; 
+  background-color: rgb(15, 10, 5); 
+  border-radius: 10px; /* 内部圆角 10px，完美贴合外层 */
+  padding: 10px 20px; width: 100%; height: 100%; /* 严格对齐基准 Padding */
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background-color 0.3s;
+}
+button.index-xigangtuiyan-fusion-btn:hover span.btn-inner { background-color: rgb(25, 15, 5); }
+button.index-xigangtuiyan-fusion-btn:active { transform: scale(0.95); }
+
+/* ✨ 纯文本标签 (无交互，纯展示) */
+.index-xigangtuiyan-field-label { 
+  font-family: 'Microsoft YaHei', sans-serif; font-size: 12px; color: #FF9500; 
+  font-weight: 900; letter-spacing: 1px; margin-bottom: 6px; display: block; 
+}
+
+/* ✨ 霓虹输入文本域 (彻底抛弃切角，应用 30px 完美圆角，绝对死锁 288x480) */
+.index-xigangtuiyan-input-cyber { 
+  background: rgba(0,0,0,0.6) !important; color: #fff !important; 
+  border: 1px solid rgba(255, 165, 0, 0.3) !important; 
+  padding: 20px !important; /* 加大内边距以适应大圆角 */
+  border-radius: 30px !important; /* 🚨 彻底废除切角，改为 30px 完美圆角 */
+  clip-path: none !important; /* 🚨 强杀切角属性 */
+  font-size: 13px !important; outline: none !important; 
+  transition: all 0.3s ease !important; 
+  
+  /* 🚨 物理绝对死锁尺寸：288x480 */
+  width: 288px !important; min-width: 288px !important; max-width: 288px !important;
+  height: 480px !important; min-height: 480px !important; max-height: 480px !important;
+  
+  box-sizing: border-box !important; flex-shrink: 0 !important; resize: none !important;
+  overflow-y: auto !important; /* 强制开启滚动条以处理溢出内容 */
+  font-family: var(--font-editor, 'Microsoft YaHei', sans-serif) !important;
+  line-height: 1.6 !important;
+}
+.index-xigangtuiyan-input-cyber:focus { 
+  border-color: #FFD700 !important; 
+  box-shadow: inset 0 0 15px rgba(255, 215, 0, 0.15) !important; 
+}
+
+/* 专属内部赛博滑动条 (上下留白适应 30px 圆角，防止滚动条撞墙) */
+.index-xigangtuiyan-input-cyber::-webkit-scrollbar { width: 6px; background: transparent; }
+.index-xigangtuiyan-input-cyber::-webkit-scrollbar-track { background: transparent; margin: 20px 0; }
+.index-xigangtuiyan-input-cyber::-webkit-scrollbar-thumb { background: rgba(255, 165, 0, 0.4); border-radius: 3px; }
+.index-xigangtuiyan-input-cyber::-webkit-scrollbar-thumb:hover { background: #FFD700; }
+</style>
+<script>
+document.write(`
+<style id="veil-style">
+/* 🌟 实体化回归：抛弃透明黑魔法，拥抱性能 */
+body { background: var(--bg-app) !important; margin: 0; padding: 0; overflow: hidden; }
+
+#seamless-veil {
+position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+background: #0A0C10; z-index: 2147483647; 
+pointer-events: none; display: flex; align-items: center; justify-content: center;
+transition: opacity 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.success-title-flow {
+font-family: 'Arial Black', system-ui, sans-serif; 
+font-size: 24px; font-weight: 900; letter-spacing: 8px;
+background: linear-gradient(120deg, #34C759, #00C6FF, #ffffff, #00C6FF, #34C759); 
+background-size: 200% auto; 
+-webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+
+/* 🌟 初始状态：完全隐形 */
+opacity: 0; 
+
+/* 🌟 核心：将 浮现 -> 呼吸 -> 扑面 -> 迷雾消散 融合成一个极其连贯的神级动画 */
+animation: 
+epic-entrance 2.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards,
+shimmer-flow 4s linear infinite;
+will-change: transform, opacity, filter;
+}
+
+/* 🌟 剧本级时间轴控制 */
+@keyframes epic-entrance {
+/* 0-35%: 从黑暗深处聚合，逐渐显现，带一点绿光 */
+0%   { opacity: 0; transform: scale(0.85); filter: blur(20px); }
+35%  { opacity: 1; transform: scale(1); filter: blur(0px) drop-shadow(0 0 10px rgba(52, 199, 89, 0.4)); }
+
+/* 35-65%: 停滞对焦，光晕开始向蓝光呼吸流转 */
+65%  { opacity: 1; transform: scale(1.02); filter: blur(0px) drop-shadow(0 0 25px rgba(0, 198, 255, 0.8)); }
+
+/* 65-100%: 瞬间向前扑面冲刺，同时化为迷雾消散在屏幕边缘 */
+100% { opacity: 0; transform: scale(1.25); filter: blur(25px); }
+}
+
+@keyframes shimmer-flow { 
+0% { background-position: 0% center; } 
+100% { background-position: 200% center; } 
+}
+</style>
+<div id="seamless-veil"><div class="success-title-flow">进入成功·降临位面</div></div>
+`);
+window.addEventListener('load', () => {
+// 🌟 极速版降临：将强制等待从 2200ms 缩短到 500ms
+setTimeout(() => { 
+    requestAnimationFrame(() => { 
+        const veil = document.getElementById('seamless-veil'); 
+        if (veil) { 
+            veil.style.transition = 'opacity 0.5s ease'; // 加快褪去动画
+            veil.style.opacity = '0'; // 帷幕褪去，露出编辑器
+
+            setTimeout(() => { 
+                veil.remove(); 
+                const veilStyle = document.getElementById('veil-style'); 
+                if (veilStyle) veilStyle.remove(); 
+            }, 500); 
+        } 
+    }); 
+}, 500); 
+});
+</script>
+<style>
+/* [Phase 52] 启动页可视性修复版 */
+
+/* 1. 进入卡片容器：加深背景，确保在亮色壁纸下也能看清文字 */
+.setup-card {
+width: 520px !important;
+padding: 40px !important;
+max-width: 90%;
+
+/* 核心修复：深色磨砂玻璃背景 */
+background: rgba(20, 20, 20, 0.65) !important; 
+backdrop-filter: blur(25px) !important;
+-webkit-backdrop-filter: blur(25px) !important;
+
+/* 边框与阴影 */
+border: 1px solid rgba(255, 255, 255, 0.15) !important;
+border-radius: 24px !important;
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+/* 2. 标题文字增强 */
+.login-title {
+/* 继承 core.css 但强制白色 */
+color: #ffffff !important;
+text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+/* 3. 模型选择器 */
+.model-selector-group {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+margin-bottom: 25px;
+width: 100%;
+flex-wrap: nowrap;
+}
+
+.model-option {
+flex: 1;
+position: relative;
+cursor: pointer;
+padding: 12px 0;
+
+/* 默认状态：半透明白底 */
+background: rgba(255, 255, 255, 0.08);
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 12px;
+
+/* 文字颜色：高亮白 */
+color: rgba(255, 255, 255, 0.9);
+font-size: 14px;
+font-weight: 600;
+transition: all 0.2s ease;
+
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 8px;
+white-space: nowrap;
+
+/* 关键：文字阴影，防背景吞字 */
+text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+.model-option:hover {
+background: rgba(255, 255, 255, 0.15);
+transform: translateY(-1px);
+}
+.model-option.selected {
+background: #007AFF;
+border-color: #007AFF;
+color: white;
+box-shadow: 0 4px 12px rgba(0, 122, 255, 0.5);
+text-shadow: none; /* 选中时背景够深，无需阴影 */
+}
+.radio-circle {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: transparent;
+border: 1.5px solid rgba(255,255,255,0.7);
+transition: all 0.3s;
+}
+.model-option.selected .radio-circle {
+background: white;
+border-color: white;
+box-shadow: 0 0 6px rgba(255,255,255,0.8);
+}
+/* 4. 动态输入框动画 */
+.dynamic-input-wrapper {
+overflow: hidden;
+transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+max-height: 0;
+opacity: 0;
+}
+.dynamic-input-wrapper.visible {
+max-height: 60px;
+opacity: 1;
+margin-bottom: 15px;
+}
+
+/* 5. 底部标签可视性修复 */
+.checkbox-label {
+color: rgba(255, 255, 255, 0.95) !important;
+font-weight: 500;
+text-shadow: 0 1px 4px rgba(0,0,0,0.8); /* 强阴影 */
+cursor: pointer;
+}
+/* 🌟 [权力锁 Power Lock] 视觉降级引擎 (GPU 加速，零卡顿) */
+body.tier-a .lock-a,
+body.tier-b .lock-a, body.tier-b .lock-b,
+body.tier-c .lock-a, body.tier-c .lock-b, body.tier-c .lock-c,
+body.tier-not-s .lock-s-only {
+filter: grayscale(100%) brightness(0.6) opacity(0.5) !important;
+box-shadow: none !important;
+transform: none !important;
+position: relative;
+overflow: hidden !important; 
+}
+/* 🌟 核心提亮修复：悬停时激发边缘高亮，释放绚丽外发光霓虹边框 */
+body.tier-a .lock-a:hover,
+body.tier-b .lock-a:hover, body.tier-b .lock-b:hover,
+body.tier-c .lock-a:hover, body.tier-c .lock-b:hover, body.tier-c .lock-c:hover,
+body.tier-not-s .lock-s-only:hover {
+/* 🌟 强制提亮 25% (brightness 1.25)，让深色按钮的边缘也像高压灯管一样发亮 */
+filter: grayscale(0%) brightness(1.25) opacity(1) !important; 
+/* 🌟 微微下压 2%，体现被锁死沉重感，同时避免视觉边缘溢出 */
+transform: scale(0.98) !important;  
+/* ⚠️ 核心删除了 box-shadow: none !important; 彻底释放按钮原生的外围发光阴影！ */
+}
+
+/* 🌟 悬停时中心浮现 🔐 遮罩 (精准收缩 2px) */
+body.tier-a .lock-a:hover::before,
+body.tier-b .lock-a:hover::before, body.tier-b .lock-b:hover::before,
+body.tier-c .lock-a:hover::before, body.tier-c .lock-b:hover::before, body.tier-c .lock-c:hover::before,
+body.tier-not-s .lock-s-only:hover::before {
+content: '🔐';
+position: absolute;
+top: 2px; left: 2px; right: 2px; bottom: 2px; /* 边缘收缩 2px，完美漏出底色光圈 */
+width: auto; height: auto;
+border-radius: inherit; 
+background: rgba(12, 12, 16, 0.95) !important; /* 更深邃的物理纯黑，完美镇压原有文字 */
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 16px; 
+z-index: 9999 !important; 
+pointer-events: none; 
+/* 🌟 内阴影加深黑洞感，外加一层极细的半透明白光边，高级感拉满 */
+box-shadow: inset 0 0 12px rgba(0,0,0,1), 0 0 0 1px rgba(255,255,255,0.08); 
+animation: power-lock-show 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes power-lock-show {
+0% { opacity: 0; transform: scale(0.5); }
+100% { opacity: 1; transform: scale(1); }
+}
+</style>
+<style>
+.geek-tooltip-container { position: relative; display: inline-flex; align-items: center; margin-left: 8px; }
+.geek-help-btn { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0, 198, 255, 0.6); color: #00C6FF; display: flex; align-items: center; justify-content: center; font-size: 11px; cursor: help; font-weight: 900; background: rgba(0, 198, 255, 0.1); transition: all 0.3s ease; box-shadow: 0 0 5px rgba(0, 198, 255, 0.2); }
+.geek-help-btn:hover { background: rgba(0, 198, 255, 0.3); box-shadow: 0 0 10px rgba(0, 198, 255, 0.6); transform: scale(1.1); }
+.geek-tooltip-content { display: none; position: absolute; bottom: 150%; right: -20px; width: 240px; background: rgba(10, 15, 25, 0.95); border: 1px solid rgba(0, 198, 255, 0.5); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(0, 198, 255, 0.1); border-radius: 8px; padding: 10px 12px; z-index: 99999; backdrop-filter: blur(10px); font-family: 'Consolas', monospace; color: #a0d8ef; pointer-events: none; }
+.geek-tooltip-container:hover .geek-tooltip-content { display: block; animation: geekGlitch 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+.geek-tooltip-header { border-bottom: 1px solid rgba(0, 198, 255, 0.3); padding-bottom: 6px; margin-bottom: 8px; font-weight: 900; color: #00C6FF; font-size: 12px; text-shadow: 0 0 8px rgba(0, 198, 255, 0.6); }
+.geek-tooltip-body p { margin: 6px 0; font-size: 11px; line-height: 1.4; }
+.geek-tooltip-body b { color: #fff; }
+.geek-warning { margin-top: 8px; padding: 6px; background: rgba(255, 59, 48, 0.15); border-left: 3px solid #FF3B30; color: #FF3B30; font-size: 11px; font-weight: bold; border-radius: 0 4px 4px 0; }
+@keyframes geekGlitch { 0% { opacity: 0; transform: translateY(10px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+input[type=range].geek-slider { -webkit-appearance: none; appearance: none; background: transparent; }
+input[type=range].geek-slider::-webkit-slider-runnable-track { width: 100%; height: 3px; background: rgba(0, 198, 255, 0.2); border-radius: 2px; }
+input[type=range].geek-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 12px; width: 12px; border-radius: 50%; background: #00C6FF; box-shadow: 0 0 10px #00C6FF; margin-top: -4px; cursor: pointer; transition: all 0.2s; }
+input[type=range].geek-slider::-webkit-slider-thumb:hover { transform: scale(1.2); box-shadow: 0 0 15px #00C6FF, 0 0 5px #fff; }
+</style>
+</head>
+<body>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+const userInfoStr = localStorage.getItem('anson_user_info');
+let tier = 'C级'; 
+let isCreator = false;
+
+if (userInfoStr) {
+try {
+const userInfo = JSON.parse(userInfoStr);
+tier = userInfo.local_tier || 'C级';
+if (userInfo.id === 1 && userInfo.username === 'LocalUser' && userInfo.phone === '00000000000') { isCreator = true; }
+} catch(e) {}
+}
+// 1. 给系统身体打上阶级烙印
+if (isCreator) { document.body.classList.add('tier-creator'); } 
+else if (tier.includes('S级')) { document.body.classList.add('tier-s'); } 
+else if (tier.includes('A级')) { document.body.classList.add('tier-a', 'tier-not-s'); } 
+else if (tier.includes('B级')) { document.body.classList.add('tier-b', 'tier-not-s'); } 
+else { document.body.classList.add('tier-c', 'tier-not-s'); }
+// 旧版拦截与巡查器已废弃，由 PowerMatrix 统一接管！
+// 🌟 键盘超维度拦截与特权防线
+window.addEventListener('keydown', function(e) {
+    // 🚨 [特权防线]：封杀 Ctrl+K 悬浮魔法舱的快捷键越权，直接向中央引擎请求放行令！
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        const powerMatrix = require('../src/modules/power-matrix-engine.js');
+        if (!powerMatrix.check('ai-floating-cabin', '【悬浮魔法舱】为 S级专属高阶引擎，请升级后唤醒。')) {
+            e.preventDefault();
+            e.stopPropagation(); 
+        }
+    }
+}, true);
+});
+</script>
+<div id="dynamic-island"></div>
+<div class="flash-memo-panel" id="flash-memo-panel">
+    <div class="memo-header">
+        <span class="memo-title">> ⚡ 闪念胶囊_</span>
+        <button class="memo-close-btn" id="btn-close-flash" title="强制脱离">
+            <span class="armor-core">
+                <span class="text-container">
+                    <span class="text">关闭</span>
+                </span>
+            </span>
+        </button>
+    </div>
+    <textarea id="flash-input" placeholder="捕捉一闪而过的灵感... (自动保存)"></textarea>
+    <div class="memo-footer">
+        <button class="v11-fusion-btn theme-blue" id="btn-insert-flash">
+            <span class="btn-inner">插入正文</span>
+        </button>
+        <button class="v11-fusion-btn theme-red" id="btn-clear-flash">
+            <span class="btn-inner">清空记录</span>
+        </button>
+    </div>
+</div>
+<div id="find-replace-bar" class="find-bar" style="display:none;">
+<div class="find-row">
+<input type="text" id="find-input" placeholder="输入内容查找..." class="find-input">
+<button type="button" id="btn-find-next" class="text-btn" style="background:var(--accent); color:white; border:none;">查找</button>
+<button type="button" id="btn-close-find" class="icon-btn close">×</button>
+</div>
+<div class="find-row">
+<input type="text" id="replace-input" placeholder="替换为..." class="find-input">
+<button type="button" id="btn-replace-one" class="text-btn">替换</button>
+<button type="button" id="btn-replace-all" class="text-btn">全部</button>
+</div>
+</div>
+<style>
+/* 🌟 悬浮行星舱强力视觉补丁 (硬件加速防爆显存版) */
+.glass-panel.left-drawer-panel,
+.glass-panel.right-source-panel {
+background: var(--bg-panel) !important; 
+border: 1px solid rgba(150, 150, 150, 0.2) !important; 
+border-radius: 16px !important; 
+box-shadow: 0 25px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.4) inset !important; 
+overflow: hidden !important; 
+backdrop-filter: blur(15px) saturate(150%) !important; /* 🚨 物理降维，斩断显存黑洞 */
+-webkit-backdrop-filter: blur(15px) saturate(150%) !important;
+transform: translateZ(0) !important; /* 🌟 强制剥离给 GPU 独立图层 */
+will-change: transform, backdrop-filter !important;
+transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+/* 深色模式下的专属高光 */
+[data-theme="dark"] .glass-panel.left-drawer-panel,
+[data-theme="dark"] .glass-panel.right-source-panel {
+border: 1px solid rgba(255, 255, 255, 0.1) !important;
+box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05) inset !important;
+}
+</style>
+<div id="main-app">
+<style>
+/* 🌟 重构：左侧脊椎 - 满血星环追踪引擎 (Star Border) */
+.spine-icon-btn {
+    position: relative; width: 36px; height: 36px; border-radius: 10px !important;
+    display: flex; justify-content: center; align-items: center; color: #ffffff; cursor: pointer; 
+    overflow: hidden !important; background: transparent !important; border: none !important; padding: 0 !important;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s !important;
+    flex-shrink: 0; margin-bottom: 12px; outline: none;
+}
+
+/* 深色内部遮罩底座 */
+.spine-icon-btn::before {
+    content: ''; position: absolute; inset: 1.5px; border-radius: 8.5px; z-index: 1;
+    background: linear-gradient(135deg, #1A1A1D 0%, #2D2D30 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+    transition: all 0.4s ease;
+}
+
+/* 最顶层图标保护罩 (防被背景吞噬) */
+.spine-icon-btn .spine-icon-core {
+    position: relative; z-index: 2; font-size: 16px;
+    transition: filter 0.3s; display: block; line-height: 1;
+}
+
+/* 最底层旋转光谱射线 */
+.spine-icon-btn::after {
+    content: ''; position: absolute; top: 50%; left: 50%; width: 250%; height: 250%;
+    background: transparent; z-index: 0; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* 悬停态：通用青蓝色星环 */
+.spine-icon-btn:hover { transform: scale(1.15) !important; box-shadow: 0 4px 15px rgba(0, 198, 255, 0.4) !important; }
+.spine-icon-btn:hover::after {
+    opacity: 1;
+    background: conic-gradient(from 0deg at 50% 50%, transparent 60%, #00C6FF 90%, #ffffff 100%);
+    animation: star-ring-spin 1.2s linear infinite;
+}
+.spine-icon-btn:hover::before {
+    background: linear-gradient(135deg, #0072FF 0%, #00C6FF 100%);
+    box-shadow: none; 
+}
+
+/* 选中激活态：紫红色星环 */
+.spine-icon-btn.active { transform: scale(1.1) !important; box-shadow: 0 4px 15px rgba(175, 82, 222, 0.4) !important; }
+.spine-icon-btn.active::after {
+    opacity: 1;
+    background: conic-gradient(from 0deg at 50% 50%, transparent 60%, #AF52DE 90%, #ffffff 100%);
+    animation: star-ring-spin 1.2s linear infinite;
+}
+.spine-icon-btn.active::before {
+    background: linear-gradient(135deg, #7A28A8 0%, #AF52DE 100%);
+    box-shadow: none;
+}
+</style>
+
+<div class="vertical-spine" id="vertical-spine">
+<button class="spine-icon-btn active" id="tab-chapters" title="章节库"><span class="spine-icon-core">📚</span></button>
+<button class="spine-icon-btn" id="tab-roles" title="角色图谱"><span class="spine-icon-core">👤</span></button>
+<button class="spine-icon-btn" id="spine-btn-spatial" title="四维时空罗盘" data-aegis-target="spatial-map"><span class="spine-icon-core">🗺️</span></button>
+
+<style>
+    /* 🌟 常驻纯金橙色渐变底座 */
+    #btn-open-cosmic-map::before {
+        background: linear-gradient(135deg, #FF8C00 0%, #FFA500 50%, #FFD700 100%) !important;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4) !important;
+    }
+    /* 🌟 悬停时背景保持不变，仅增强外围光晕反馈 */
+    #btn-open-cosmic-map:hover::before {
+        background: linear-gradient(135deg, #FF8C00 0%, #FFA500 50%, #FFD700 100%) !important;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6) !important;
+    }
+    #btn-open-cosmic-map:hover {
+        box-shadow: 0 4px 15px rgba(255, 140, 0, 0.6) !important;
+    }
+    /* 🌟 高定：炽热恒星流光射线 (暗橙 -> 明黄 -> 耀白核心) */
+    #btn-open-cosmic-map:hover::after {
+        display: block !important;
+        opacity: 1 !important;
+        background: conic-gradient(from 0deg at 50% 50%, transparent 50%, #FF4500 70%, #FF8C00 85%, #FFD700 95%, #ffffff 100%) !important;
+        animation: star-ring-spin 1.2s linear infinite !important;
+    }
+</style>
+<button class="spine-icon-btn" id="btn-open-cosmic-map" title="全息宇宙地图" data-aegis-target="trace-map" style="color: #FFFFFF; text-shadow: 0 0 10px rgba(255,255,255,0.8);">
+    <span class="spine-icon-core">🌌</span>
+</button>
+<button class="spine-icon-btn" id="spine-btn-clone" title="写作大脑克隆中心" data-aegis-target="style-clone" style="color: #AF52DE; text-shadow: 0 0 10px rgba(175,82,222,0.5);"><span class="spine-icon-core">🧬</span></button>
+
+<button class="spine-icon-btn" id="btn-open-ecology" title="AI 生态舱" data-aegis-target="ecology-matrix" style="color: #00C6FF; text-shadow: 0 0 10px rgba(0,198,255,0.5);"><span class="spine-icon-core">🛸</span></button>
+<button class="spine-icon-btn" id="btn-open-foreshadowing" title="因果伏笔账本" style="color: #FF3B30; text-shadow: 0 0 10px rgba(255,59,48,0.5);"><span class="spine-icon-core">🪝</span></button>
+
+<div style="flex:1"></div>
+
+<style>
+    /* 🌟 强行接管调度中心按钮的底座，赋予常驻动态幻彩流光 */
+    @keyframes router-rgb-flow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    #btn-open-global-router::before {
+        background: linear-gradient(135deg, #FF2D55, #AF52DE, #00C6FF, #34C759, #FF9500) !important;
+        background-size: 300% 300% !important;
+        animation: router-rgb-flow 4s ease infinite !important;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4) !important;
+        opacity: 0.8 !important;
+    }
+    /* 悬停时底座流光加速，高光爆发，并防止被全局悬停样式覆盖 */
+    #btn-open-global-router:hover::before {
+        background: linear-gradient(135deg, #FF2D55, #AF52DE, #00C6FF, #34C759, #FF9500) !important;
+        background-size: 300% 300% !important;
+        animation: router-rgb-flow 1.5s ease infinite !important;
+        opacity: 1 !important;
+    }
+    #btn-open-global-router:hover {
+        box-shadow: 0 4px 20px rgba(175, 82, 222, 0.6) !important;
+        transform: scale(1.15) !important;
+    }
+    /* 🌟 恢复并升级原本的悬停星环射线，赋予专属紫蓝光泽 */
+    #btn-open-global-router:hover::after {
+        display: block !important;
+        opacity: 1 !important;
+        background: conic-gradient(from 0deg at 50% 50%, transparent 60%, #AF52DE 80%, #00C6FF 90%, #ffffff 100%) !important;
+        animation: star-ring-spin 1.2s linear infinite !important;
+    }
+</style>
+<button class="spine-icon-btn" id="btn-open-global-router" title="全局模型调度中心" style="color: #FFFFFF; text-shadow: 0 0 10px rgba(255,255,255,0.9); margin-bottom: 12px;">
+    <span class="spine-icon-core">🎛️</span>
+</button>
+
+<button class="spine-icon-btn" id="spine-btn-trash" title="回收站" onclick="document.getElementById('trash-modal').style.display='flex'"><span class="spine-icon-core" style="margin-bottom:2px;">🗑️</span></button></div>
+<div class="glass-panel left-drawer-panel collapsed" id="left-drawer">
+<div class="panel-header panel-drag-header" id="left-drag-handle" style="height: 50px !important; min-height: 50px !important; border-bottom: 1px solid var(--border); padding: 0 15px;">
+<span style="font-size:12px; font-weight:bold; color:var(--text-sec);" id="left-drawer-title">章节档案库</span>
+<button class="magnet-btn snapped" id="btn-snap-left" title="展开/收起">🧲</button>
+</div>
+<div class="panel-body" id="pane-chapters" style="flex: 1; overflow-y: auto;">
+<div id="new-chapter-list" class="sys-list-container"></div>
+</div>
+<div class="panel-body" id="pane-roles" style="display:none; flex: 1; overflow-y: auto;">
+<div id="new-role-list" class="sys-list-container"></div>
+</div>
+<div class="panel-footer" style="height: 100px !important; min-height: 100px !important; border-top: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; padding: 0 15px;">
+<div id="footer-mode-chapter" style="width:100%; display:flex; flex-direction:column; gap:8px;">
+<button class="sys-btn-primary" id="btn-add-chapter">+ 新建章节</button>
+<button class="sys-btn-secondary" id="btn-world-architect-hub" style="background: linear-gradient(135deg, #1A1A1D 0%, #2D2D30 100%); border: 1px solid rgba(0,198,255,0.3); color: #00C6FF; font-weight: 800; box-shadow: 0 4px 15px rgba(0,0,0,0.4); text-shadow: 0 0 8px rgba(0,198,255,0.4); transition: all 0.3s ease;">
+世界架构与设定
+</button>
+</div>
+<div id="footer-mode-role" style="width:100%; display:none; flex-direction:column; gap:8px;">
+<button class="sys-btn-primary" id="btn-open-role-modal" style="background: linear-gradient(135deg, #AF52DE 0%, #FF2E63 100%); border:none;">
++ 新建角色
+</button>
+</div>
+</div>
+</div>
+<div class="editor-area" id="core-editor-island">
+
+<div class="title-bar" id="island-drag-handle" style="cursor: grab; padding: 0 10px;">
+
+<div class="title-left" style="display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; min-width: fit-content;">
+    <span style="font-size: 14px; font-weight: 900; letter-spacing: 1px; font-family: 'Arial Black', system-ui, sans-serif; background: linear-gradient(135deg, #0072FF 0%, #00C6FF 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 8px rgba(0, 198, 255, 0.5)); white-space: nowrap; margin-right: 4px;">ANSON AI WRITER</span>
+
+    <style>
+        /* ==================================================== */
+        /* 🌟 [重构] 宇宙微型操作台 - 边缘星环追踪引擎 (Star Border) */
+        /* ==================================================== */
+        .btn-return-square-red, .btn-avatar-purple {
+            position: relative; width: 24px; height: 24px; border-radius: 6px;
+            display: flex; justify-content: center; align-items: center; color: #ffffff; cursor: pointer; 
+            overflow: hidden; -webkit-app-region: no-drag; flex-shrink: 0;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s;
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin-left: 2px;
+        }
+
+        .btn-return-square-red::before, .btn-avatar-purple::before {
+            content: ''; position: absolute;
+            inset: 1.5px; 
+            border-radius: 4px; 
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+        
+        .btn-return-square-red::before { background: linear-gradient(135deg, #4A4A4D 0%, #2D2D30 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
+        .btn-avatar-purple::before { background: linear-gradient(135deg, #AF52DE 0%, #7A28A8 100%); box-shadow: inset 0 0 0 1px rgba(175,82,222,0.5); }
+
+        .btn-return-square-red svg, .btn-avatar-purple svg { position: relative; z-index: 2; transition: filter 0.3s; }
+
+        .btn-return-square-red::after, .btn-avatar-purple::after {
+            content: ''; position: absolute;
+            top: 50%; left: 50%; 
+            width: 250%; height: 250%; 
+            background: transparent;
+            z-index: 0; opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-return-square-red:hover, .btn-avatar-purple:hover { transform: scale(1.15); }
+        
+        .btn-return-square-red:hover::after {
+            opacity: 1;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 60%, #FF3B30 90%, #ffffff 100%);
+            animation: star-ring-spin 1.2s linear infinite;
+        }
+        .btn-return-square-red:hover::before {
+            background: linear-gradient(135deg, #8B0000 0%, #FF2D55 100%);
+            box-shadow: none; 
+        }
+        .btn-return-square-red:hover { box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4); }
+
+        .btn-avatar-purple:hover::after {
+            opacity: 1;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 60%, #00C6FF 90%, #ffffff 100%);
+            animation: star-ring-spin 1.2s linear infinite;
+        }
+        .btn-avatar-purple:hover::before {
+            background: linear-gradient(135deg, #7A28A8 0%, #AF52DE 100%);
+            box-shadow: none;
+        }
+        .btn-avatar-purple:hover { box-shadow: 0 4px 15px rgba(0, 198, 255, 0.4); }
+
+        .btn-return-square-red:active, .btn-avatar-purple:active { transform: translateY(2px) scale(0.95); }
+
+        @keyframes star-ring-spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+    </style>
+
+    <button id="btn-back-to-bookshelf" class="btn-return-square-red" title="返回宇宙观测台" onclick="returnToBookshelf()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+    </button>
+
+    <button class="btn-avatar-purple" title="宇宙档案与特权" onclick="toggleGlobalUserCard()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+        </svg>
+    </button>
+</div>
+<div class="title-right" style="display: flex; align-items: center; flex: 1; justify-content: flex-end; min-width: 0; gap: 4px;">
+<style>
+button.top-action-btn { width:auto!important; height:24px!important; padding:0 12px!important; border-radius:4px!important; border:1px solid rgba(255,255,255,0.3)!important; font-size:11px!important; font-weight:800!important; color:#fff!important; cursor:pointer!important; display:inline-flex!important; align-items:center!important; justify-content:center!important; transition:all 0.3s cubic-bezier(0.25,0.8,0.25,1)!important; margin:0 4px!important; position:relative!important; overflow:hidden!important; white-space:nowrap!important; letter-spacing:0.5px!important; outline:none!important; -webkit-text-fill-color:#fff!important; box-sizing:border-box!important; flex-shrink:0!important; line-height:1!important; text-shadow:0 1px 3px rgba(0,0,0,0.6)!important; box-shadow:0 4px 8px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,255,0.4)!important; }
+button.top-action-btn:hover { transform:translateY(-1px)!important; filter:brightness(1.15)!important; border-color:rgba(255,255,255,0.6)!important; }
+button.top-action-btn:active { transform:translateY(1px)!important; box-shadow:0 1px 3px rgba(0,0,0,0.2), inset 0 1px 4px rgba(0,0,0,0.4)!important; }
+button.top-action-btn::after { content:''!important; position:absolute!important; top:0!important; left:-150%!important; width:150%!important; height:100%!important; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.8),transparent)!important; transform:skewX(-25deg)!important; transition:none!important; pointer-events:none!important; z-index:10!important; }
+button.top-action-btn:hover::after { left:150%!important; transition:left 0.5s cubic-bezier(0.4,0,0.2,1)!important; }
+button#btn-open-timeline { background:linear-gradient(135deg,#FF66C4 0%,#007AFF 100%)!important; }
+button#btn-open-timeline:hover { box-shadow:0 6px 12px rgba(255,102,196,0.4), inset 0 1px 2px rgba(255,255,255,0.5)!important; }
+button#btn-open-graph { background:linear-gradient(135deg,#3B0066 0%,#AF52DE 100%)!important; }
+button#btn-open-graph:hover { box-shadow:0 6px 12px rgba(175,82,222,0.4), inset 0 1px 2px rgba(255,255,255,0.5)!important; }
+button#btn-spark-trigger { background:linear-gradient(135deg,#AF52DE 0%,#FF2E63 100%)!important; }
+button#btn-spark-trigger:hover { box-shadow:0 6px 12px rgba(175,82,222,0.4), inset 0 1px 2px rgba(255,255,255,0.5)!important; }
+</style>
+
+<style>
+    /* 🛡️ 顶部防挤压滚动装甲：彻底解决缩放窗口时的按钮吞噬与重叠问题 */
+    .top-action-scroll-zone {
+        display: flex !important; 
+        align-items: center !important; 
+        flex-shrink: 1 !important; 
+        justify-content: flex-start !important;
+        overflow-x: auto !important; 
+        overflow-y: hidden !important; 
+        white-space: nowrap !important;
+        padding-bottom: 6px !important; /* 给滚动条留出充裕物理空间 */
+        margin-bottom: -6px !important; /* 视觉补偿，防止高度被撑开导致错位 */
+        -webkit-app-region: no-drag !important; /* 🔓 解除顶部控制栏的拖拽锁定，允许鼠标精准点击和拖动滚动条 */
+        gap: 2px;
+    }
+    
+    /* 🌟 核心绝对锁：强制里面的所有按钮和弹出容器绝对不许变形挤压！ */
+    .top-action-scroll-zone > * {
+        flex-shrink: 0 !important;
+    }
+
+    /* 注入高定霓虹滑动条 (与第二排工具栏完全同频) */
+    .top-action-scroll-zone::-webkit-scrollbar { height: 4px !important; display: block !important; }
+    .top-action-scroll-zone::-webkit-scrollbar-track { background: transparent !important; margin: 0 4px; }
+    .top-action-scroll-zone::-webkit-scrollbar-thumb { background: rgba(150, 150, 150, 0.3) !important; border-radius: 2px !important; }
+    .top-action-scroll-zone:hover::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #AF52DE 0%, #00C6FF 100%) !important; box-shadow: 0 0 5px rgba(0, 198, 255, 0.5) !important; cursor: pointer; }
+</style>
+
+<div class="top-action-scroll-zone" id="top-action-scroll-zone" onwheel="if(event.deltaY !== 0) { event.preventDefault(); this.scrollLeft += event.deltaY; }">
+<button class="top-action-btn" id="btn-open-timeline">编年史</button>
+<button class="top-action-btn" id="btn-open-graph">全息图谱</button>
+<button class="top-action-btn" id="btn-toggle-right-drawer" style="background:linear-gradient(135deg,#00C6FF 0%,#0072FF 100%)!important;">源泉舱</button>
+<style>
+    #spark-popover, #world-matrix-popover { 
+        position: fixed !important; 
+        z-index: 2147483647 !important; /* 绝对最高层级，物理穿透源泉舱 */
+        margin: 0 !important;
+    }
+</style>
+<script>
+    // 🌟 动态坐标追踪雷达：精确计算按钮的物理位置，让弹窗如影随形！
+    function syncPopoverPosition(btnId, popoverId) {
+        const btn = document.getElementById(btnId);
+        const popover = document.getElementById(popoverId);
+        if (!btn || !popover) return;
+        
+        requestAnimationFrame(() => {
+            const btnRect = btn.getBoundingClientRect();
+            // 在 display 状态变为可见的瞬间，获取弹窗的真实长宽
+            const popRect = popover.getBoundingClientRect();
+            
+            // 永远悬浮在按钮正下方 8px 处
+            let topPos = btnRect.bottom + 8;
+            // 弹窗右边缘与按钮右边缘绝对对齐
+            let leftPos = btnRect.right - popRect.width;
+            
+            // 物理边界防御系统 (防止超出屏幕)
+            if (leftPos < 10) leftPos = 10;
+            if (topPos + popRect.height > window.innerHeight) {
+                topPos = btnRect.top - popRect.height - 8;
+            }
+            
+            // 强行把动态坐标注入内联样式，覆盖一切外部干扰
+            popover.style.setProperty('top', topPos + 'px', 'important');
+            popover.style.setProperty('left', leftPos + 'px', 'important');
+            popover.style.setProperty('right', 'auto', 'important');
+            popover.style.setProperty('bottom', 'auto', 'important');
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+// 🌟 源泉功能引擎的智能收放逻辑
+const btnEngine = e.target.closest('#btn-toggle-source-engines');
+const popEngine = document.getElementById('source-engines-popover');
+if (btnEngine) {
+    popEngine.style.display = popEngine.style.display === 'none' ? 'flex' : 'none';
+} else if (popEngine && !e.target.closest('#source-engines-popover')) {
+    popEngine.style.display = 'none'; // 点击外部空白处自动收起
+}
+
+// 捕获【灵感引擎】点击
+if (e.target.closest('#btn-spark-trigger')) {
+syncPopoverPosition('btn-spark-trigger', 'spark-popover');
+}
+
+// 捕获【灵感引擎】点击
+if (e.target.closest('#btn-spark-trigger')) {
+syncPopoverPosition('btn-spark-trigger', 'spark-popover');
+}
+        // 捕获【AI写作风格】点击
+        if (e.target.closest('#btn-world-view')) {
+            syncPopoverPosition('btn-world-view', 'world-matrix-popover');
+        }
+        // 🌟 核心防遮挡：如果点击了展开【源泉舱】的按钮，自动收起这两个菜单
+        if (e.target.closest('#btn-toggle-right-drawer')) {
+            const p1 = document.getElementById('spark-popover');
+            const p2 = document.getElementById('world-matrix-popover');
+            if (p1) p1.classList.remove('show');
+            if (p2) p2.style.display = 'none';
+        }
+    }, true); // 使用捕获阶段，确保优先级最高
+</script>
+<div style="position: relative; display: flex; align-items: center;">
+<button class="top-action-btn spark-trigger" id="btn-spark-trigger">灵感引擎</button>
+<div id="spark-popover" class="spark-popover" onwheel="event.stopPropagation();">
+<div class="spark-menu-item" id="btn-spark-zen"><span class="icon">🧘</span><span class="label">Zen 沉浸模式</span></div>
+<div class="spark-menu-item" id="btn-spark-dice"><span class="icon">🎲</span><span class="label">灵感骰子</span></div>
+<div class="spark-menu-item" id="btn-spark-memo"><span class="icon">⚡</span><span class="label">闪念胶囊</span></div>
+</div>
+</div>
+<div style="position: relative; display: flex; align-items: center; margin-left: 4px;">
+<button class="top-action-btn" id="btn-world-view" style="background:linear-gradient(135deg,#00C6FF 0%,#0072FF 100%)!important; box-shadow: 0 4px 8px rgba(0,198,255,0.3), inset 0 1px 2px rgba(255,255,255,0.4) !important; color:#fff!important; font-family: 'Courier New', monospace !important;">创作参考矩阵</button>
+
+<div id="world-matrix-popover" onwheel="event.stopPropagation();" style="
+    display: none; position: fixed !important; z-index: 2147483647 !important; margin: 0 !important;
+    width: 420px !important; height: 620px !important; flex-direction: column; overflow: hidden;
+    background: rgba(12, 16, 24, 0.98) !important; 
+    border: 1px solid rgba(0, 198, 255, 0.3) !important; 
+    border-left: 3px solid #00C6FF !important; 
+    border-radius: 4px !important; /* 强制抹杀大圆角 */
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8), inset 0 0 20px rgba(0, 198, 255, 0.05) !important;
+    font-family: 'Courier New', Consolas, monospace !important;
+">
+    <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.02);">
+        <div style="display: flex; gap: 8px; width: 100%;">
+            <input type="text" id="ref-novel-input" placeholder="> 目标参考书名 (如《剑来》)..." style="flex: 1; background: rgba(0,0,0,0.4); border: 1px solid rgba(0,198,255,0.3); border-radius: 4px; padding: 6px 10px; color: #00C6FF; outline: none; font-size: 12px; font-family: 'Courier New', monospace; box-sizing: border-box;">
+            <button id="btn-ref-analyze" title="解析特定书名的隐性风格" style="background: transparent; border: 1px solid rgba(0,198,255,0.4); color: #00C6FF; border-radius: 4px; padding: 0 12px; cursor: pointer; font-family: 'Courier New', monospace; font-size: 12px; font-weight: bold; transition: 0.2s;" onmouseover="this.style.background='rgba(0,198,255,0.1)'; this.style.boxShadow='inset 0 0 10px rgba(0,198,255,0.2)'" onmouseout="this.style.background='transparent'; this.style.boxShadow='none'">提取</button>
+        </div>
+        <button id="btn-auto-identify" style="width: 100%; padding: 8px; background: transparent; border: 1px solid rgba(175,82,222,0.4); color: #AF52DE; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px; font-family: 'Courier New', monospace; transition: 0.2s;" onmouseover="this.style.background='rgba(175,82,222,0.1)'; this.style.boxShadow='inset 0 0 10px rgba(175,82,222,0.2)'" onmouseout="this.style.background='transparent'; this.style.boxShadow='none'">雷达：智能溯源识别</button>
+    </div>
+
+    <div class="matrix-scroll-area" style="flex: 1 !important; overflow-y: auto !important; overflow-x: hidden !important; padding-bottom: 25px; display: block !important; position: relative;">
+        <div id="matrix-container" style="display: flex; flex-direction: column; width: 100%; height: auto !important;"></div>
+    </div>
+
+    <div style="display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; padding: 15px !important; border-top: 1px solid rgba(255,255,255,0.05) !important; background: rgba(0,0,0,0.2) !important; width: 100% !important; box-sizing: border-box !important; flex-shrink: 0 !important;">
+        <button id="btn-clear-matrix" style="background: transparent !important; border: 1px solid rgba(255,255,255,0.2) !important; color: rgba(255,255,255,0.6) !important; padding: 8px 16px !important; border-radius: 4px !important; font-size: 12px !important; font-weight: bold !important; cursor: pointer !important; transition: 0.2s !important; font-family: 'Courier New', monospace !important;" onmouseover="this.style.background='rgba(255,59,48,0.1)'; this.style.borderColor='rgba(255,59,48,0.4)'; this.style.color='#FF3B30';" onmouseout="this.style.background='transparent'; this.style.borderColor='rgba(255,255,255,0.2)'; this.style.color='rgba(255,255,255,0.6)';">清空重置</button>
+        <span id="matrix-status" style="flex: 1 !important; margin: 0 !important; background: transparent !important; border: 1px solid rgba(175,82,222,0.2) !important; padding: 8px 12px !important; border-radius: 4px !important; color: rgba(175,82,222,0.8) !important; font-weight: 900 !important; font-size: 11px !important; text-align: center !important; white-space: nowrap !important; font-family: 'Courier New', monospace !important;">已选: 0</span>
+        <button id="btn-matrix-confirm" style="padding: 8px 16px !important; border-radius: 4px !important; font-size: 12px !important; background: transparent !important; border: 1px solid rgba(0,198,255,0.4) !important; color: #00C6FF !important; font-weight: bold !important; cursor: pointer !important; transition: 0.2s !important; font-family: 'Courier New', monospace !important;" onmouseover="this.style.background='rgba(0,198,255,0.1)'; this.style.boxShadow='inset 0 0 15px rgba(0,198,255,0.2)';" onmouseout="this.style.background='transparent'; this.style.boxShadow='none';">确认应用</button>
+    </div>
+</div>
+</div>
+</div>
+<div style="width:1px; height:16px; background:rgba(0,0,0,0.1); margin:0 8px; flex-shrink: 0;"></div>
+<style>
+.win-btn { transition: all 0.2s ease !important; border-radius: 6px !important; }
+/* 最小化：橘黄实体高光 */
+.win-btn.min:hover { background: #FF9500 !important; color: #FFF !important; box-shadow: 0 0 12px rgba(255,149,0,0.6) !important; border-color: transparent !important; }
+/* 最大化：青绿实体高光 */
+.win-btn.max:hover { background: #34C759 !important; color: #FFF !important; box-shadow: 0 0 12px rgba(52,199,89,0.6) !important; border-color: transparent !important; }
+.win-btn.max:active { background: #28A745 !important; transform: scale(0.95) !important; }
+/* 关闭：猩红实体高光 */
+.win-btn.close:hover { background: #FF3B30 !important; color: #FFF !important; box-shadow: 0 0 12px rgba(255,59,48,0.6) !important; border-color: transparent !important; }
+</style>
+<div style="display: flex; align-items: center; flex-shrink: 0; gap: 6px; -webkit-app-region: no-drag;">
+<button class="win-btn" id="btn-open-settings" data-tooltip="系统设置">⚙️</button>
+<button class="win-btn min" id="win-min" title="最小化"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+<button class="win-btn max" id="win-max" title="最大化/还原"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></button>
+<button class="win-btn close" title="退出" onclick="window.location.href = 'exit-universe.html'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+</div>
+</div>
+</div>
+
+<div class="theme-adaptive-divider"></div>
+
+<div class="editor-header-bar" style="flex-shrink: 0; padding-top: 5px;">
+<input type="text" id="chapter-title" placeholder="章节标题">
+
+<style>
+button.top-jelly-btn { position: relative !important; overflow: hidden !important; height: 26px !important; padding: 0 12px !important; border-radius: 8px !important; font-size: 12px !important; font-weight: 700 !important; color: #ffffff !important; text-shadow: 0 1px 2px rgba(0,0,0,0.2) !important; border: none !important; cursor: pointer !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 4px !important; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important; box-shadow: 0 2px 5px rgba(0,0,0,0.1) !important; }
+button.top-jelly-btn::after { content: '' !important; position: absolute !important; top: 0 !important; left: -150% !important; width: 150% !important; height: 100% !important; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.6) 50%, transparent 70%) !important; transform: skewX(-25deg) !important; transition: 0s !important; pointer-events: none !important; z-index: 2 !important; }
+button.top-jelly-btn:hover { transform: translateY(-2px) !important; filter: brightness(1.05) !important; }
+button.top-jelly-btn:hover::after { left: 150% !important; transition: left 0.6s ease-in-out !important; }
+button.top-jelly-btn:active { transform: scale(0.96) translateY(1px) !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important; }
+button#btn-read-role.top-jelly-btn { background: linear-gradient(135deg, #007AFF 0%, #00C6FF 100%) !important; }
+button#btn-read-role.top-jelly-btn:hover { box-shadow: 0 5px 15px rgba(0, 122, 255, 0.3) !important; }
+button#btn-recover-chapter.top-jelly-btn { background: linear-gradient(135deg, #34C759 0%, #30D158 100%) !important; }
+button#btn-recover-chapter.top-jelly-btn:hover { box-shadow: 0 5px 15px rgba(52, 199, 89, 0.3) !important; }
+button#btn-delete-chapter.top-jelly-btn { background: linear-gradient(135deg, #FF3B30 0%, #FF2D55 100%) !important; }
+button#btn-delete-chapter.top-jelly-btn:hover { box-shadow: 0 5px 15px rgba(255, 59, 48, 0.3) !important; }
+button#btn-layout.top-jelly-btn { background: linear-gradient(135deg, #AF52DE 0%, #FF2E63 100%) !important; }
+button#btn-layout.top-jelly-btn:hover { box-shadow: 0 5px 15px rgba(175, 82, 222, 0.3) !important; }
+button#btn-layout.top-jelly-btn.active { background: linear-gradient(135deg, #4a235a 0%, #2b1136 100%) !important; box-shadow: inset 0 2px 6px rgba(0,0,0,0.4) !important; transform: translateY(1px) !important; }
+button#btn-import-doc.top-jelly-btn { background: linear-gradient(135deg, #FF9500 0%, #FFD60A 100%) !important; }
+button#btn-import-doc.top-jelly-btn:hover { box-shadow: 0 5px 15px rgba(255, 149, 0, 0.3) !important; }
+</style>
+<style>
+    /* 🛡️ 强制颜色锁定装甲：彻底粉碎 JS 的内联样式劫持，颜色锁定在 CSS 域内 */
+    #btn-read-role.top-action-btn { background: linear-gradient(135deg, #AF52DE 0%, #FF2E63 100%) !important; box-shadow: 0 4px 8px rgba(175,82,222,0.3), inset 0 1px 2px rgba(255,255,255,0.4) !important; color: #fff !important; }
+    #btn-recover-chapter.top-action-btn { background: linear-gradient(135deg, #34C759 0%, #30D158 100%) !important; box-shadow: 0 4px 8px rgba(52,199,89,0.3), inset 0 1px 2px rgba(255,255,255,0.4) !important; color: #fff !important; }
+    #btn-delete-chapter.top-action-btn { background: linear-gradient(135deg, #FF3B30 0%, #FF2D55 100%) !important; box-shadow: 0 4px 8px rgba(255,59,48,0.3), inset 0 1px 2px rgba(255,255,255,0.4) !important; color: #fff !important; }
+    #btn-layout.top-action-btn { background: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%) !important; box-shadow: 0 4px 8px rgba(0,198,255,0.3), inset 0 1px 2px rgba(255,255,255,0.4) !important; color: #fff !important; }
+    #btn-import-doc.top-action-btn { background: linear-gradient(135deg, #FF9500 0%, #FFD60A 100%) !important; box-shadow: 0 4px 8px rgba(255,149,0,0.3), inset 0 1px 2px rgba(255,255,255,0.4) !important; color: #fff !important; }
+    
+    /* 🌟 细纲推演：强制统一并锁定为你想要的“原本粉紫色”，无论怎么点击绝不变色！ */
+    #btn-toggle-outline.top-action-btn { background: linear-gradient(135deg, #AF52DE 0%, #FF2E63 100%) !important; color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,0.4) !important; box-shadow: 0 4px 8px rgba(175,82,222,0.3), inset 0 1px 2px rgba(255,255,255,0.4) !important; }
+    
+    /* 🌟 静态主题自适应分割线：抽取全局主题光刃，但剔除动画，化作一柄静止的能量割刀 */
+    .theme-adaptive-divider {
+        width: 100%; height: 2px; 
+        background: var(--energy-flow-bg); 
+        background-size: 100% 100%; /* 静止态，剥离动画属性 */
+        opacity: 0.8; 
+        box-shadow: 0 1px 4px rgba(0,0,0,0.3); 
+        z-index: 49; position: relative;
+    }
+</style>
+
+<div class="editor-toolbar" style="display: flex; align-items: center; padding: 8px 5px 8px 0; gap: 6px;">
+    <div class="anson-font-selector" id="cyber-font-selector">
+        <button class="neon-dropdown-btn">
+            <span class="btn-text" id="cyber-font-current-text">黑体 (现代)</span>
+            <span class="btn-arrow">▼</span>
+        </button>
+    </div>
+    
+    <div style="width: 2px; height: 16px; background: rgba(150, 150, 150, 0.3); border-radius: 1px; margin: 0 4px;"></div>
+<button id="btn-read-role" class="top-action-btn" title="AI扫描文中角色">读取角色</button>
+    <button id="btn-recover-chapter" class="top-action-btn" title="恢复最近删除的章节">恢复章节</button>
+<button id="btn-delete-chapter" class="top-action-btn" title="删除当前章节">删除本章</button>
+    
+    <div style="width: 2px; height: 16px; background: rgba(150, 150, 150, 0.3); border-radius: 1px; margin: 0 4px;"></div>
+    
+    <button id="btn-layout" class="top-action-btn" title="一键智能排版">排版</button>
+    <button id="btn-import-doc" class="top-action-btn" title="导入Word/Txt文件">导入</button>
+    <button id="btn-toggle-outline" class="top-action-btn" title="开启细纲双开与AI推演">细纲推演</button>
+</div>
+</div>
+
+<div style="width: 100%; height: 2px; background: var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.05); z-index: 49; position: relative;"></div>
+<div class="editor-body-wrapper" style="display: flex; flex: 1; overflow: hidden; position: relative; width: 100%;">
+
+<div class="editor-content" id="editor" contenteditable="true" style="flex: 1; overflow-y: auto; outline: none; padding-bottom: 60px; box-sizing: border-box; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);"></div>
+
+<div id="outline-matrix-panel" class="index-xigangtuiyan-aurora-panel" style="width: 0; opacity: 0; transform: translateZ(0); will-change: transform, backdrop-filter; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex;">
+
+    <div class="index-xigangtuiyan-header" style="width: 340px;">
+        <span class="index-xigangtuiyan-title">双开对照推演</span>
+        <button id="btn-ai-deduce-outline" class="index-xigangtuiyan-fusion-btn index-xigangtuiyan-theme-gold">
+            <span class="btn-inner">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                五章溯源推演
+            </span>
+        </button>
+    </div>
+
+    <div style="width: 340px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 15px; padding: 20px 0; overflow-y: auto; flex: 1;">
+
+        <div id="outline-ai-suggestion-box" style="display: none; width: 288px; background: rgba(255, 165, 0, 0.05); border: 1px solid rgba(255, 165, 0, 0.3); border-radius: 8px; padding: 12px; font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.6; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); box-sizing: border-box;">
+            <div style="color: #FFD700; font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 165, 0, 0.3); padding-bottom: 6px;">
+                <span>🤖 AI 创作蓝图 (前情脉络)</span>
+                <span id="btn-close-ai-sug" style="cursor:pointer; color:#FFD700; font-size:16px;">×</span>
+            </div>
+            <div id="outline-ai-content" style="white-space: pre-wrap; font-family: var(--font-editor);">等待推演...</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; width: 288px; margin-bottom: 20px;">
+            <label class="index-xigangtuiyan-field-label">
+                本章结构骨架 (正文引擎专属池)
+            </label>
+            <textarea id="chapter-outline-input" class="index-xigangtuiyan-input-cyber" placeholder="请在此铺设本章的关键剧情与分段节奏...&#10;(例如：&#10;1. 主角抵达拍卖会。&#10;2. 遇到反派挑衅。&#10;3. 高价拍下神秘残片。)&#10;★ 提示：该内容自动随当前章节保存"></textarea>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<style>
+/* 🌟 核心重构：废除旧版圆角，完美契合无缝机甲拼合架构的绝对直角边缘 */
+.editor-bottom-bar { position: absolute; bottom: 0; left: 0; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; height: 40px; background: rgba(15, 15, 18, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.08); z-index: 50; user-select: none; border-radius: 0 !important; }
+.bottom-bar-left { display: flex; align-items: center; }
+.bottom-bar-right { display: flex; align-items: center; gap: 12px; }
+.bottom-divider { width: 2px; height: 14px; background: rgba(255, 255, 255, 0.1); border-radius: 1px; margin: 0 4px; }
+.bottom-tool-btn { background: transparent; border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); padding: 4px 10px; font-size: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 5px; height: 26px; }
+.bottom-tool-btn:hover { background: rgba(255,255,255,0.1); color: white; transform: translateY(-1px); }
+.bottom-tool-btn:active { transform: translateY(1px); }
+</style>
+<div id="chameleon-think-ui" style="position: absolute; bottom: 55px; right: 20px; width: 260px; background: rgba(20, 22, 25, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); z-index: 1000; display: none; flex-direction: column; padding: 15px; opacity: 0; transform: translateY(15px) scale(0.95); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none;">
+
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+<div id="cham-spinner" style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid transparent; border-top-color: #fff; border-right-color: #fff; animation: cham-spin 1s linear infinite;"></div>
+<div id="cham-title" style="font-size: 13px; font-weight: 900; letter-spacing: 1px; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5);">AI · 推演中</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px;">
+<div id="cham-subtitle" style="font-size: 11px; color: rgba(255,255,255,0.6); max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 2px;">命运因果律...</div>
+<div id="cham-pct" style="font-family: monospace; font-size: 18px; font-weight: 900; color: #fff; line-height: 1;">0%</div>
+</div>
+
+<div style="width: 100%; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; position: relative;">
+<div id="cham-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #00C6FF, #0072FF); transition: width 0.1s linear, background 0.5s ease;"></div>
+</div>
+</div>
+<div class="editor-bottom-bar">
+<div class="bottom-bar-left">
+<div id="save-status" style="font-size:12px; color:var(--text-sec); font-weight:bold; letter-spacing: 1px;"></div>
+</div>
+<div class="bottom-bar-right">
+<div id="bottom-tools-container" style="display: flex; gap: 8px; align-items: center;"></div>
+<div class="bottom-divider"></div>
+<span id="metric-words" class="stat-item" style="font-family: var(--font-mono); font-size: 14px; color: #00C6FF; font-weight: 900; text-shadow: 0 0 8px rgba(0,198,255,0.4);">0 字</span>
+</div>
+</div>
+</div>
+<div class="glass-panel right-source-panel collapsed" id="right-drawer">
+<div class="panel-header source-header" style="height: 50px !important; min-height: 50px !important; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: 0 15px;">
+<div style="display: flex; align-items: center; gap: 12px;">
+<span style="font-size:12px; font-weight:bold; color:var(--text-sec);">AI源泉</span>
+<div style="position: relative; display: flex; align-items: center;">
+<button id="btn-toggle-source-engines" class="top-action-btn" style="background: linear-gradient(135deg, #3B0066 0%, #AF52DE 100%) !important; box-shadow: 0 4px 8px rgba(175,82,222,0.3), inset 0 1px 2px rgba(255,255,255,0.4) !important; color: #fff !important; height: 26px !important; border-radius: 6px !important; padding: 0 12px !important; border: none !important; font-size: 12px !important;">
+源泉功能引擎 <span style="font-size: 10px; margin-left: 4px;">▼</span>
+</button>
+<div id="source-engines-popover" style="display: none; position: absolute; top: 100%; left: 0; margin-top: 10px; z-index: 20000; width: max-content; padding: 10px; flex-direction: column; gap: 8px; background: rgba(15, 15, 18, 0.95); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); backdrop-filter: blur(20px);">
+<button id="btn-open-alpha-pipeline" class="top-jelly-btn lock-s-only" title="打破极限，一键生成万字正文" style="background: linear-gradient(135deg, #FF2D55 0%, #FF9500 100%) !important; border: none !important; box-shadow: 0 4px 10px rgba(255, 45, 85, 0.3) !important; width: 100% !important; justify-content: flex-start !important;">
+万字核心
+</button>
+<button id="btn-open-agent-arena" class="top-jelly-btn" title="召唤虚拟编剧部，进行多维度剧情推演" style="background: linear-gradient(135deg, #AF52DE 0%, #FF2E63 100%) !important; border: none !important; box-shadow: 0 4px 10px rgba(175, 82, 222, 0.3) !important; width: 100% !important; justify-content: flex-start !important;">
+圆桌会议
+</button>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center;">
+<div style="width: 1px; height: 12px; background: rgba(255,255,255,0.1); margin: 0 2px;"></div>
+<button id="btn-clear-source" class="clear-btn" title="清空所有卡片">清空</button>
+<button class="magnet-btn snapped" id="btn-snap-right" title="展开/收起">🧲</button>
+</div>
+</div>
+<div class="panel-body source-content-wrapper" id="card-container" style="flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center;"></div>
+
+<div id="global-temperature-module" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 36px; background: rgba(0, 198, 255, 0.03); border-top: 1px dashed rgba(0, 198, 255, 0.2); box-sizing: border-box; padding: 0 15px;">
+    <span style="color: #00C6FF; font-size: 11px; font-weight: bold; margin-right: 8px; white-space: nowrap;">AI核心温度</span>
+    
+    <input type="range" id="global-temp-slider" class="geek-slider" min="0.0" max="2.0" step="0.1" value="0.8" style="flex: 1; max-width: 120px;">
+    
+    <span id="global-temp-display" style="color: #fff; width: 24px; text-align: right; margin-left: 8px; font-family: 'Consolas', monospace; font-weight: bold; font-size: 12px;">0.8</span>
+    
+    <div class="geek-tooltip-container">
+        <div class="geek-help-btn">?</div>
+        <div class="geek-tooltip-content">
+            <div class="geek-tooltip-header">💠 温度调节 · 极客指南</div>
+            <div class="geek-tooltip-body">
+                <p><b>[ 0.1 - 0.4 ] 绝对零度</b><br>严格保守。适合错字精校。</p>
+                <p><b>[ 0.5 - 0.9 ] 标准室温</b><br>平衡逻辑。适合日常精修。</p>
+                <p><b>[ 1.0 - 1.5 ] 烈火烹油</b><br>天马行空。适合极速扩写。</p>
+                <div class="geek-warning">⚠️ 温度 > 1.5 极易产生幻觉。</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="panel-footer dock-container-fixed" style="height: 100px !important; min-height: 100px !important; display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--border);">
+<div class="control-dock" id="main-control-dock" style="display: flex !important; width: 100% !important; gap: 8px !important; box-shadow: none !important; border: none !important; background: transparent !important; padding: 0 !important; justify-content: center;">
+<button class="dock-btn ai" id="btn-ai-shred">灵感</button>
+<button class="dock-btn polish" id="btn-ai-polish">润色</button>
+<button class="dock-btn continue" id="btn-ai-continue">续写</button>
+<button class="dock-btn body-gen-ui" id="btn-generate-body">正文</button>
+<button class="dock-btn exp" id="btn-export">导出</button>
+</div>
+</div>
+</div>
+
+<div id="role-modal" class="modal-overlay" style="z-index: 20005; display: none; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); align-items: center; justify-content: center;">
+    <style id="role-modal-css">
+        .role-input-pro { 
+            background: rgba(0,0,0,0.5) !important; color: white !important; 
+            border: 1px solid rgba(175, 82, 222, 0.3) !important; padding: 12px 16px !important; 
+            border-radius: 0 !important; font-size: 13px !important; outline: none !important; 
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important; width: 100%; box-sizing: border-box;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        .role-input-pro:focus { border-color: #AF52DE !important; box-shadow: inset 0 0 10px rgba(175, 82, 222, 0.2) !important; }
+        .role-opt-pro { padding: 12px 16px; cursor: pointer; color: rgba(255,255,255,0.8); font-size: 13px; transition: all 0.2s; border-bottom: 1px solid rgba(255,255,255,0.05); font-family: 'Microsoft YaHei', sans-serif;}
+        .role-opt-pro:last-child { border-bottom: none; }
+        .role-opt-pro:hover { background: rgba(175, 82, 222, 0.15); color: #AF52DE; padding-left: 22px; }
+        .role-opt-group { background: rgba(0,0,0,0.6); color: #AF52DE; font-size: 11px; font-weight: 900; padding: 8px 16px; letter-spacing: 2px; }
+        .role-field-label-pro { font-family:'Microsoft YaHei', sans-serif; font-size:12px; color:#AF52DE; font-weight:900; letter-spacing: 1px; margin-bottom: 6px; display: block; }
+        
+        .role-grid-pro { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .role-scroll-area { display: block !important; position: relative !important; scroll-behavior: smooth !important; }
+        .role-scroll-area > div { margin-bottom: 20px; }
+        .role-scroll-area > div:last-child { margin-bottom: 0; }
+
+        .tag-input-container { 
+            background: rgba(0,0,0,0.5) !important; 
+            border: 1px dashed rgba(175, 82, 222, 0.3) !important; 
+            overflow-y: auto !important; 
+            display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; 
+            padding: 8px 10px !important; box-sizing: border-box; cursor: text;
+        }
+        .tag-input-container:focus-within { border-color: #AF52DE !important; border-style: solid !important; box-shadow: inset 0 0 10px rgba(175, 82, 222, 0.1) !important; }
+        .tag-input-container::-webkit-scrollbar { width: 4px; }
+        .tag-input-container::-webkit-scrollbar-thumb { background: rgba(175, 82, 222, 0.5); border-radius: 2px; }
+
+        .tag-con-tags { width: 550px !important; height: 60px !important; }
+        .tag-con-skill { width: 268px !important; height: 60px !important; }
+
+        .role-field-row { display: flex; align-items: center; justify-content: space-between; }
+        
+        /* 🚨 核心战术染色：将 11 大修仙能力字段死锁为纯正的高维战术蓝！ */
+        .role-field-label-skill { font-family: 'Microsoft YaHei', sans-serif; font-size: 12px; color: #00C6FF !important; font-weight: 900; width: 30px; text-align: left; flex-shrink: 0; }
+
+        @keyframes role-spin-overload { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        .role-aegis-btn { --cut-outer: 12px; --cut-inner: calc(var(--cut-outer) - 2px); position: relative; border-radius: 0 !important; border: none !important; background-color: transparent !important; box-shadow: none !important; outline: none !important; overflow: hidden; z-index: 1; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); color: var(--star-color, #AF52DE) !important; clip-path: polygon(var(--cut-outer) 0, 100% 0, 100% calc(100% - var(--cut-outer)), calc(100% - var(--cut-outer)) 100%, 0 100%, 0 var(--cut-outer)) !important; background-image: linear-gradient(135deg, var(--star-color) 0%, rgba(255,255,255,0.1) 15%, rgba(255,255,255,0.1) 85%, var(--star-color) 100%) !important; padding: 14px 20px; font-size: 14px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: 'Microsoft YaHei', sans-serif; letter-spacing: 2px; width: 100%; min-height: 46px;}
+        .role-aegis-btn::before { content: ''; position: absolute; top: 50%; left: 50%; width: 300%; aspect-ratio: 1/1; background: conic-gradient(from 45deg, transparent 0%, transparent 35%, var(--star-color) 50%, transparent 50%, transparent 85%, var(--star-color) 100%); transform-origin: center; animation: role-spin-overload 2.5s linear infinite; z-index: -2; opacity: 0; transition: opacity 0.3s ease; }
+        .role-aegis-btn::after { content: ''; position: absolute; inset: 2px; z-index: -1; background: #05070A !important; clip-path: polygon(var(--cut-inner) 0, 100% 0, 100% calc(100% - var(--cut-inner)), calc(100% - var(--cut-inner)) 100%, 0 100%, 0 var(--cut-inner)) !important; transition: opacity 0.3s ease; }
+        .role-aegis-btn:hover { background-color: var(--star-color) !important; background-image: none !important; color: #000000 !important; text-shadow: none !important; box-shadow: 0 0 25px rgba(175, 82, 222, 0.4) !important; transform: scale(1.02); }
+        .role-aegis-btn:hover::before { opacity: 1; filter: brightness(1.5); }
+        .role-aegis-btn:hover::after { opacity: 0; }
+        
+        .role-danger-btn { border: 1px solid rgba(255, 59, 48, 0.4) !important; background: rgba(255, 59, 48, 0.05) !important; color: #FF3B30 !important; font-weight: bold; border-radius: 0 !important; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important; padding: 0 25px; transition: 0.3s; cursor: pointer; white-space: nowrap; }
+        .role-danger-btn:hover { background: #FF3B30 !important; color: #000 !important; box-shadow: 0 0 15px rgba(255, 59, 48, 0.4) !important; }
+    </style>
+
+    <div style="width: 680px; background: linear-gradient(135deg, rgba(16, 20, 26, 0.95) 0%, rgba(6, 8, 12, 0.98) 100%); border: 1px solid rgba(175, 82, 222, 0.3); border-left: 4px solid #AF52DE; border-radius: 0; box-shadow: 0 20px 60px rgba(0,0,0,0.9); display: flex; flex-direction: column; position: relative; clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px); overflow: hidden;">
+        
+        <div style="padding: 20px 30px 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(175, 82, 222, 0.15); background: rgba(0,0,0,0.6);">
+            <span id="role-modal-title" style="font-family:'Microsoft YaHei', sans-serif; font-weight:900; font-size:16px; color:#AF52DE; letter-spacing: 2px; text-shadow: 0 0 10px rgba(175, 82, 222, 0.5);">维度角色档案</span>
+            <button id="btn-close-role" class="aegis-close-btn" style="background: rgba(255, 45, 85, 0.05); border: 1px solid rgba(255, 45, 85, 0.4); color: #FF2D55; width: 30px; height: 30px; font-size: 20px; font-weight: bold; font-family: monospace; display: flex; align-items: center; justify-content: center; padding-bottom: 2px; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); transition: all 0.3s; cursor: pointer; outline: none;">×</button>
+        </div>
+
+        <div class="role-scroll-area" style="padding: 25px 30px; overflow-y:auto; max-height:60vh; overflow-x:hidden; position: relative;">
+            <input type="hidden" id="role-id">
+
+            <div class="role-grid-pro">
+                <div>
+                    <span class="role-field-label-pro">角色名</span>
+                    <input type="text" id="role-name" class="role-input-pro" placeholder="输入真实姓名" style="font-weight:bold; color:#00C6FF !important;">
+                </div>
+
+                <div style="position:relative;">
+                    <span class="role-field-label-pro">系统定位</span>
+                    <input type="hidden" id="role-level-input" value="">
+                    
+                    <div id="role-level-display" class="role-input-pro" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+                        <span id="role-level-text" style="color:rgba(255,255,255,0.5);">-- 请选择定位 --</span>
+                        <span style="font-size:10px; color:#AF52DE;">▼</span>
+                    </div>
+
+                    <div id="role-level-dropdown" style="display:none; position:absolute; top:100%; left:0; width:100%; margin-top:8px; background:rgba(10, 12, 16, 0.98); border:1px solid rgba(175, 82, 222, 0.4); border-radius:0; box-shadow:0 15px 40px rgba(0,0,0,0.9); z-index:100; overflow-y:auto; max-height:220px; backdrop-filter: blur(15px); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-grid-pro">
+                <div><span class="role-field-label-pro">性别</span><input type="text" id="role-gender" class="role-input-pro" placeholder="男/女/未知"></div>
+                <div><span class="role-field-label-pro">骨龄</span><input type="text" id="role-age" class="role-input-pro" placeholder="例如：二十余岁"></div>
+            </div>
+
+            <div class="role-grid-pro">
+                <div><span class="role-field-label-pro">登场节点</span><input type="number" id="role-start-chapter" class="role-input-pro" placeholder="默认第 1 章" min="1"></div>
+                <div><span class="role-field-label-pro">陨落节点</span><input type="number" id="role-end-chapter" class="role-input-pro" placeholder="留空即为永生" min="1"></div>
+            </div>
+
+            <div>
+                <span class="role-field-label-pro">外显特征 (回车生成胶囊)</span>
+                <div class="tag-input-container tag-con-tags" id="con-tag" data-field="tag">
+                    <input type="text" class="tag-input-real" data-field="tag" placeholder="输入特征后按回车键..." style="background:transparent; border:none; color:white; outline:none; flex:1; min-width:120px; font-family: inherit;">
+                </div>
+            </div>
+
+            <div>
+                <span class="role-field-label-pro">灵魂背景与核心性格</span>
+                <textarea id="role-desc" class="role-input-pro" style="height:90px; resize:none; line-height: 1.6;" placeholder="AI 生成正文时将重点读取此处的深层设定..."></textarea>
+            </div>
+
+            <div style="border-top: 1px dashed rgba(175, 82, 222, 0.3); margin: 5px 0;"></div>
+
+            <div>
+                <span class="role-field-label-pro" style="color: #00C6FF; margin-bottom: 2px;">战斗与能力体系</span>
+                <span style="font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 12px; display: block;">* 胶囊支持跨区拖拽，当数量超出边框时将自动在右侧生成极细内部滚动条。</span>
+                
+                <div class="role-grid-pro" style="gap:12px 10px;">
+                    <div class="role-field-row"><div class="role-field-label-skill">境界</div><div class="tag-input-container tag-con-skill" id="con-realm" data-field="realm"><input type="text" class="tag-input-real" data-field="realm" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">功法</div><div class="tag-input-container tag-con-skill" id="con-method" data-field="method"><input type="text" class="tag-input-real" data-field="method" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">武道</div><div class="tag-input-container tag-con-skill" id="con-martial" data-field="martial"><input type="text" class="tag-input-real" data-field="martial" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">丹道</div><div class="tag-input-container tag-con-skill" id="con-alchemy" data-field="alchemy"><input type="text" class="tag-input-real" data-field="alchemy" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">阵法</div><div class="tag-input-container tag-con-skill" id="con-array" data-field="array"><input type="text" class="tag-input-real" data-field="array" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">医术</div><div class="tag-input-container tag-con-skill" id="con-medical" data-field="medical"><input type="text" class="tag-input-real" data-field="medical" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">锻造</div><div class="tag-input-container tag-con-skill" id="con-forging" data-field="forging"><input type="text" class="tag-input-real" data-field="forging" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">肉身</div><div class="tag-input-container tag-con-skill" id="con-physical" data-field="physical"><input type="text" class="tag-input-real" data-field="physical" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">神识</div><div class="tag-input-container tag-con-skill" id="con-spiritual" data-field="spiritual"><input type="text" class="tag-input-real" data-field="spiritual" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">召唤</div><div class="tag-input-container tag-con-skill" id="con-summon" data-field="summon"><input type="text" class="tag-input-real" data-field="summon" placeholder="回车生成"></div></div>
+                    <div class="role-field-row"><div class="role-field-label-skill">神祇</div><div class="tag-input-container tag-con-skill" id="con-deity" data-field="deity"><input type="text" class="tag-input-real" data-field="deity" placeholder="回车生成"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding: 15px 30px 30px 30px; display:flex; gap:15px; background: rgba(0,0,0,0.4); border-top: 1px solid rgba(175, 82, 222, 0.15);">
+            <button id="btn-delete-role" class="role-danger-btn" style="display:none;">物理抹除</button>
+            <button id="btn-save-role" class="role-aegis-btn" style="--star-color: #AF52DE;">确立生命刻录</button>
+        </div>
+    </div>
+</div>
+
+<div id="trash-modal" class="modal-overlay" style="display: none; z-index: 20005; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); align-items: center; justify-content: center;">
+    <style>
+        /* 专属沉稳装甲：数据冷冻库 (Cryo-Vault) */
+        .vault-card { 
+            width: 520px; max-height: 70vh; 
+            background: #0A0A0C; /* 纯粹深邃黑，无发光 */
+            border: 1px solid rgba(255,255,255,0.1); 
+            border-top: 4px solid #566573; /* 工业冷灰顶边，代表冻结 */
+            border-radius: 12px; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9); /* 纯物理重阴影，无颜色辉光 */
+            display: flex; flex-direction: column; overflow: hidden; 
+            transform: scale(0.95); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
+        }
+        #trash-modal[style*="display: flex"] .vault-card { transform: scale(1); }
+        
+        .vault-header { 
+            background: linear-gradient(90deg, rgba(255,255,255,0.03), transparent); 
+            padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; 
+            border-bottom: 1px solid rgba(255,255,255,0.08); 
+        }
+        .vault-title { 
+            font-family: 'Arial Black', system-ui, sans-serif; font-size: 14px; font-weight: 900; 
+            color: #D5D8DC; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; 
+        }
+        .vault-title-sub { 
+            font-family: monospace; font-size: 11px; color: #86868B; letter-spacing: 1px; 
+            font-weight: normal; margin-left: 8px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.2); 
+        }
+        
+        .vault-body { padding: 24px; overflow-y: auto; flex: 1; background: #050505; }
+        
+        /* 拦截并高定 JS 动态生成的回收站列表项 */
+        #trash-list { display: flex; flex-direction: column; gap: 12px; }
+        
+        /* 列表项本体 */
+        #trash-list > div { 
+            background: rgba(255,255,255,0.03) !important; 
+            border: 1px solid rgba(255,255,255,0.05) !important; 
+            border-radius: 8px !important; 
+            padding: 14px 18px !important; 
+            display: flex !important; justify-content: space-between !important; align-items: center !important; 
+            transition: all 0.2s !important; 
+        }
+        #trash-list > div:hover { 
+            background: rgba(255,255,255,0.06) !important; 
+            border-color: rgba(255,255,255,0.15) !important; 
+            transform: translateX(4px) !important; /* 悬停微动 */
+        }
+        
+        /* 章节名称文字 */
+        #trash-list > div span { 
+            color: #EAECEE !important; font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0.5px !important;
+        }
+        
+        /* 恢复按钮 (保留一抹生机绿，但不刺眼) */
+        #trash-list > div button { 
+            background: transparent !important; 
+            color: #34C759 !important; 
+            border: 1px solid rgba(52, 199, 89, 0.4) !important; 
+            padding: 6px 18px !important; 
+            border-radius: 6px !important; 
+            font-size: 12px !important; font-weight: 900 !important; cursor: pointer !important; 
+            transition: all 0.2s !important; 
+            letter-spacing: 1px !important;
+        }
+        #trash-list > div button:hover { 
+            background: rgba(52, 199, 89, 0.15) !important; 
+            border-color: #34C759 !important; 
+            box-shadow: 0 0 10px rgba(52, 199, 89, 0.2) !important; 
+        }
+        
+        /* 空状态提示 */
+        #trash-list:empty::after { 
+            content: 'NO DATA FOUND IN CRYPTO-VAULT'; 
+            display: block; text-align: center; color: #444; 
+            font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight:bold;
+            padding: 60px 0; letter-spacing: 2px; 
+        }
+    </style>
+    
+    <div class="vault-card">
+        <div class="vault-header">
+            <div class="vault-title">🗑️ 回收站 <span class="vault-title-sub">24H RETENTION PROTOCOL</span></div>
+            <button id="btn-close-trash" onclick="document.getElementById('trash-modal').style.display='none'" style="background: transparent; border: none; color: #888; font-size: 20px; cursor: pointer; transition: 0.2s; padding: 0 5px;" onmouseover="this.style.color='#FFF'" onmouseout="this.style.color='#888'">×</button>
+        </div>
+        <div class="vault-body">
+            <div id="trash-list"></div>
+        </div>
+    </div>
+</div>
+<div id="lore-modal" class="modal-overlay"><div class="modal-card"><div class="modal-header"><span style="font-weight:800; font-size:18px;">📚 世界大纲资料库</span><span id="btn-close-lore" class="win-btn" style="width:30px; height:30px;">×</span></div><div class="modal-body" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;"><p style="font-size:13px; color:var(--text-sec); text-align:center;">请上传大纲、人物、功法等设定文件。<br>AI 将自动读取并作为底层逻辑参考。</p><div style="width:80%; padding:40px; border:2px dashed var(--border); border-radius:20px; text-align:center; cursor:pointer; background:var(--bg-app); transition:0.2s;" id="upload-lore-zone"><div style="font-size:40px; margin-bottom:10px;">📂</div><div style="font-weight:bold; color:var(--accent);">点击选择文件上传</div><div style="font-size:12px; color:var(--text-sec); margin-top:5px;">支持 .txt, .md, .docx</div></div><input type="file" id="lore-file-input" multiple accept=".txt,.md,.docx" style="display:none;"><div id="lore-status-text" style="font-size:12px; color:var(--text-sec); height:20px;"></div></div></div></div>
+<div id="memo-modal" class="modal-overlay" style="display: none; z-index: 20005; backdrop-filter: blur(10px); align-items: center; justify-content: center;">
+<div style="width: 380px; background: rgba(15, 15, 18, 0.95); border: 1px solid #00C6FF; border-top: 4px solid #00C6FF; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(0,198,255,0.2); display: flex; flex-direction: column; overflow: hidden; position: relative;">
+
+<div style="padding: 20px 25px 15px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08);">
+<span style="font-weight:900; font-size:16px; background: linear-gradient(135deg, #00C6FF, #0072FF); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 1px; text-shadow: 0 0 8px rgba(0,198,255,0.4);">⚙️ 技能详情 & 设定</span>
+<button id="btn-close-memo" class="graph-pro-close-btn" style="width: 24px !important; height: 24px !important; font-size: 16px !important;">×</button>
+</div>
+
+<div style="padding: 20px 25px; display:flex; flex-direction:column; gap:16px;">
+<div style="display:flex; flex-direction:column; gap:8px;">
+<label style="font-size:11px; color:rgba(255,255,255,0.5); font-weight:bold; letter-spacing: 1px;">NAME (技能/标签名)</label>
+<input type="text" id="memo-name-input" class="role-input-pro" placeholder="可修改名称..." style="font-weight:bold; color:#00C6FF !important;">
+</div>
+
+<div style="display:flex; flex-direction:column; gap:8px;">
+<label style="font-size:11px; color:rgba(255,255,255,0.5); font-weight:bold; letter-spacing: 1px;">NOTE (备注纪要)</label>
+<textarea id="memo-input" class="role-input-pro" placeholder="例如：第5章遗迹中获得，附带极寒冰冻效果..." style="height: 70px; resize: none;"></textarea>
+</div>
+</div>
+
+<div style="padding: 10px 25px 25px 25px; border-top: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.2);">
+<button id="btn-save-memo" style="width:100%; padding:12px; background:linear-gradient(135deg, #00C6FF, #0072FF); color:white; border:none; border-radius:10px; font-weight:900; font-size:14px; letter-spacing:2px; cursor:pointer; box-shadow: 0 6px 20px rgba(0,198,255,0.4); transition:all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 10px 25px rgba(0,198,255,0.6)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(0,198,255,0.4)';" onmousedown="this.style.transform='translateY(1px) scale(0.98)';">确立设定</button>
+</div>
+</div>
+</div>
+<div id="settings-modal" class="modal-overlay" style="display: none; z-index: 20006; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transform: translateZ(0); align-items: center; justify-content: center;">
+    <style>
+        /* 专属装甲：控制矩阵 (Control Matrix) */
+        .settings-card { 
+            width: 500px; /* 🌟 扩大宽度防止拥挤挤压 */
+            background: #080A0F; 
+            border: 1px solid rgba(0, 122, 255, 0.2); 
+            border-top: 4px solid #007AFF; 
+            border-radius: 12px; 
+            box-shadow: 0 30px 80px rgba(0,0,0,0.9); 
+            display: flex; flex-direction: column; 
+            overflow: visible; 
+            transform: scale(0.95); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
+        }
+        #settings-modal[style*="display: flex"] .settings-card { transform: scale(1); }
+        
+        .settings-header { 
+            background: linear-gradient(90deg, rgba(0, 122, 255, 0.05), transparent); 
+            padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; 
+            border-bottom: 1px solid rgba(255,255,255,0.08); 
+            border-top-left-radius: 8px; border-top-right-radius: 8px; 
+        }
+        .settings-title { 
+            font-family: 'Arial Black', system-ui, sans-serif; font-size: 14px; font-weight: 900; 
+            color: #00C6FF; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+        }
+        
+        .settings-body { padding: 30px 24px; display: flex; flex-direction: column; gap: 25px; background: #05070A; }
+        
+        /* 设置项行布局 */
+        .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+        .setting-label { 
+            font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.6); 
+            letter-spacing: 1px; font-family: 'Arial Black', sans-serif;
+            /* 🌟 核心修复：绝对物理锁死禁止换行和挤压！ */
+            white-space: nowrap; 
+            flex-shrink: 0;      
+        }
+
+        /* 底部危险操作区 */
+        .settings-footer { 
+            padding: 20px 24px; background: rgba(255,0,0,0.02); 
+            border-top: 1px solid rgba(255,255,255,0.05); 
+            border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;
+        }
+        
+        #btn-reset-data {
+            width: 100%; height: 40px; border-radius: 8px; border: 1px solid rgba(255, 59, 48, 0.3);
+            background: rgba(255, 59, 48, 0.05); color: #FF3B30; font-weight: 900; 
+            font-size: 12px; letter-spacing: 1px; cursor: pointer; transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        #btn-reset-data:hover { 
+            background: #FF3B30; color: white; 
+            box-shadow: 0 0 20px rgba(255, 59, 48, 0.4); transform: translateY(-1px);
+        }
+    </style>
+    
+    <div class="settings-card">
+        <div class="settings-header">
+            <div class="settings-title">⚙️ 系统设置 <span style="font-family: monospace; font-size: 10px; color: #475569; margin-left: 10px; font-weight: normal;">SYSTEM SETTINGS</span></div>
+            <button id="btn-close-settings" onclick="document.getElementById('settings-modal').style.display='none'" style="background: transparent; border: none; color: #888; font-size: 20px; cursor: pointer; transition: 0.2s; padding: 0 5px;" onmouseover="this.style.color='#FFF'" onmouseout="this.style.color='#888'">×</button>
+        </div>
+        
+        <div class="settings-body">
+            <div class="setting-row" style="position: relative;">
+                <div class="setting-label">INTERFACE THEME (界面主题)</div>
+                
+                <select id="theme-select" class="font-select" style="display: none;">
+                    <option value="light">☀️ LIGHT MODE (浅色)</option>
+                    <option value="dark" selected>🌙 DARK MODE (深色)</option>
+                    <option value="green">🌿 VISION PROTECT (护眼)</option>
+                </select>
+                
+                <div id="custom-theme-selector" style="position: relative; width: 230px; z-index: 100;">
+                    <div id="custom-theme-display" style="
+                        background: #11141D; border: 1px solid rgba(0, 122, 255, 0.3); color: #00C6FF; 
+                        padding: 10px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; 
+                        display: flex; justify-content: space-between; align-items: center; transition: 0.3s;
+                    " onclick="
+                        const drop = document.getElementById('custom-theme-dropdown'); 
+                        drop.style.display = drop.style.display === 'none' ? 'block' : 'none';
+                        const sel = document.getElementById('theme-select');
+                        document.getElementById('custom-theme-text').innerText = sel.options[sel.selectedIndex].text;
+                    " onmouseover="this.style.borderColor='#007AFF'; this.style.boxShadow='0 0 12px rgba(0, 122, 255, 0.3)'" onmouseout="this.style.borderColor='rgba(0, 122, 255, 0.3)'; this.style.boxShadow='none'">
+                        <span id="custom-theme-text">🌙 DARK MODE (深色)</span>
+                        <span style="font-size: 10px;">▼</span>
+                    </div>
+                    
+                    <div id="custom-theme-dropdown" style="
+                        display: none; position: absolute; top: 100%; left: 0; width: 100%; margin-top: 6px;
+                        background: #080A0F; border: 1px solid rgba(0, 122, 255, 0.4); border-radius: 8px; 
+                        box-shadow: 0 15px 40px rgba(0,0,0,0.8); overflow: hidden; z-index: 101;
+                    ">
+                        <div onclick="updateCustomTheme('light', '☀️ LIGHT MODE (浅色)')" style="padding: 12px 14px; cursor: pointer; color: rgba(255,255,255,0.7); font-size: 12px; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.2s;" onmouseover="this.style.background='rgba(0,122,255,0.2)'; this.style.color='#00C6FF'" onmouseout="this.style.background='transparent'; this.style.color='rgba(255,255,255,0.7)'">☀️ LIGHT MODE (浅色)</div>
+                        <div onclick="updateCustomTheme('dark', '🌙 DARK MODE (深色)')" style="padding: 12px 14px; cursor: pointer; color: rgba(255,255,255,0.7); font-size: 12px; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.2s;" onmouseover="this.style.background='rgba(0,122,255,0.2)'; this.style.color='#00C6FF'" onmouseout="this.style.background='transparent'; this.style.color='rgba(255,255,255,0.7)'">🌙 DARK MODE (深色)</div>
+                        <div onclick="updateCustomTheme('green', '🌿 VISION PROTECT (护眼)')" style="padding: 12px 14px; cursor: pointer; color: rgba(255,255,255,0.7); font-size: 12px; font-weight: bold; transition: 0.2s;" onmouseover="this.style.background='rgba(0,122,255,0.2)'; this.style.color='#00C6FF'" onmouseout="this.style.background='transparent'; this.style.color='rgba(255,255,255,0.7)'">🌿 VISION PROTECT (护眼)</div>
+                    </div>
+                </div>
+            </div>
+
+                        <div class="setting-row" style="position: relative; margin-top: 5px;">
+                <div class="setting-label">WINDOW SIZE (物理视界边界)</div>
+                
+                <div id="custom-size-selector" style="position: relative; width: 230px; z-index: 99;">
+                    <div id="custom-size-display" style="
+                        background: #11141D; border: 1px solid rgba(0, 122, 255, 0.3); color: #00C6FF; 
+                        padding: 10px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; 
+                        display: flex; justify-content: space-between; align-items: center; transition: 0.3s;
+                    " onclick="
+                        const drop = document.getElementById('custom-size-dropdown'); 
+                        drop.style.display = drop.style.display === 'none' ? 'block' : 'none';
+                    " onmouseover="this.style.borderColor='#007AFF'; this.style.boxShadow='0 0 12px rgba(0, 122, 255, 0.3)'" onmouseout="this.style.borderColor='rgba(0, 122, 255, 0.3)'; this.style.boxShadow='none'">
+                        <span id="custom-size-text">[ 宽屏视界 ] 1500 x 800</span>
+                        <span style="font-size: 10px;">▼</span>
+                    </div>
+                    
+                    <div id="custom-size-dropdown" style="
+                        display: none; position: absolute; top: 100%; left: 0; width: 100%; margin-top: 6px;
+                        background: #080A0F; border: 1px solid rgba(0, 122, 255, 0.4); border-radius: 8px; 
+                        box-shadow: 0 15px 40px rgba(0,0,0,0.8); overflow: hidden; z-index: 101;
+                    ">
+                        <div onclick="updateWindowSize(1500, 800, '[ 宽屏视界 ] 1500 x 800')" style="padding: 12px 14px; cursor: pointer; color: rgba(255,255,255,0.7); font-size: 12px; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.2s;" onmouseover="this.style.background='rgba(0,122,255,0.2)'; this.style.color='#00C6FF'" onmouseout="this.style.background='transparent'; this.style.color='rgba(255,255,255,0.7)'">[ 宽屏视界 ] 1500 x 800</div>
+                        <div onclick="updateWindowSize(1280, 800, '[ 标准阵列 ] 1280 x 800')" style="padding: 12px 14px; cursor: pointer; color: rgba(255,255,255,0.7); font-size: 12px; font-weight: bold; transition: 0.2s;" onmouseover="this.style.background='rgba(0,122,255,0.2)'; this.style.color='#00C6FF'" onmouseout="this.style.background='transparent'; this.style.color='rgba(255,255,255,0.7)'">[ 标准阵列 ] 1280 x 800</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="font-size: 10px; color: rgba(0, 198, 255, 0.6); text-align: center; font-family: monospace; letter-spacing: 1px; margin-top: 15px; font-weight: bold; text-shadow: 0 0 8px rgba(0,198,255,0.2);">
+                VERSION CREATED: ANSON-251212-X
+            </div>
+        </div>
+        <div class="settings-footer">
+            <button id="btn-reset-data">
+                <span>⚠️ INITIALIZE SYSTEM DATA (重置所有数据)</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function updateCustomTheme(val, text) {
+            document.getElementById('custom-theme-text').innerText = text;
+            document.getElementById('custom-theme-dropdown').style.display = 'none';
+            const realSelect = document.getElementById('theme-select');
+            if(realSelect) {
+                realSelect.value = val;
+                realSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        }
+        
+        // 🌟 核心修复：状态嗅探雷达 (物理读取系统当前真实主题，强行同步给高定 UI)
+        function syncSettingsUI() {
+            const customText = document.getElementById('custom-theme-text');
+            const sel = document.getElementById('theme-select');
+            
+            if (customText) {
+                // 穿透读取底层真实的物理主题标识
+                const actualTheme = document.documentElement.getAttribute('data-theme') || document.body.getAttribute('data-theme') || 'light';
+                
+                if (actualTheme === 'dark') {
+                    customText.innerText = '🌙 DARK MODE (深色)';
+                    if(sel) sel.value = 'dark';
+                } else if (actualTheme === 'green') {
+                    customText.innerText = '🌿 VISION PROTECT (护眼)';
+                    if(sel) sel.value = 'green';
+                } else {
+                    customText.innerText = '☀️ LIGHT MODE (浅色)';
+                    if(sel) sel.value = 'light';
+                }
+            }
+        }
+        
+        // 🌟 新增：动态物理尺寸强行修改信道
+        function updateWindowSize(width, height, text) {
+            document.getElementById('custom-size-text').innerText = text;
+            document.getElementById('custom-size-dropdown').style.display = 'none';
+            try { require('electron').ipcRenderer.send('app-resize', { width, height }); } 
+            catch (e) { console.error("尺寸切换异常", e); }
+        }
+
+        document.addEventListener('click', function(e) {
+            // 处理主题菜单防误触关闭
+            const themeSel = document.getElementById('custom-theme-selector');
+            const themeDrop = document.getElementById('custom-theme-dropdown');
+            if (themeSel && themeDrop && !themeSel.contains(e.target)) {
+                themeDrop.style.display = 'none';
+            }
+            
+            // 处理尺寸菜单防误触关闭
+            const sizeSel = document.getElementById('custom-size-selector');
+            const sizeDrop = document.getElementById('custom-size-dropdown');
+            if (sizeSel && sizeDrop && !sizeSel.contains(e.target)) {
+                sizeDrop.style.display = 'none';
+            }
+            
+            // 🌟 神经联动：当点击右上角“⚙️ 设置”按钮时，瞬间触发雷达嗅探，确保每次打开看到的都是真实状态！
+            if (e.target.closest('#btn-open-settings')) {
+                syncSettingsUI();
+            }
+        });
+
+        // 页面刚加载完成后，也静默执行一次同步 (延迟500ms等待底层读取本地缓存配置)
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(syncSettingsUI, 500);
+        });
+    </script>
+</div>
+<div id="export-modal" class="modal-overlay">
+<div class="macos-modal">
+<div class="macos-modal-header">
+<span class="header-icon">📦</span>
+<span>导出作品</span>
+</div>
+
+<div class="macos-input-group">
+<span class="macos-label">File Name (文件名)</span>
+<input type="text" id="export-filename" class="macos-input" placeholder="请输入作品名称...">
+</div>
+<div class="macos-input-group">
+<span class="macos-label">Destination (保存位置)</span>
+<div style="display:flex; gap:10px;">
+<div class="path-display-wrapper">
+<span class="path-icon">📂</span>
+<input type="text" id="export-path-display" class="path-input-clean" readonly placeholder="Desktop (默认桌面)">
+</div>
+<button id="btn-select-path" class="macos-btn secondary" style="padding:0 16px;">更改...</button>
+</div>
+</div>
+<div class="macos-input-group">
+<span class="macos-label" style="color: var(--text-sec);">Scope (导出范围)</span>
+<div class="scope-box" style="display:flex; gap:20px; padding: 10px 15px; border-radius: 8px;">
+<label style="font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="radio" name="export-scope" value="current" checked style="accent-color:var(--accent);"> 
+<span style="color:var(--accent) !important;">当前单章</span>
+</label>
+<label style="font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="radio" name="export-scope" value="all" style="accent-color:var(--accent);"> 
+<span style="color:var(--accent) !important;">全书合并 + 自动目录</span>
+</label>
+</div>
+</div>
+<div class="macos-input-group">
+<span class="macos-label" style="color: #AF52DE;">Formatting (排版强化法则)</span>
+<div style="display:flex; flex-direction:column; gap:10px; background: rgba(175, 82, 222, 0.05); padding: 12px 15px; border-radius: 12px; border: 1px solid rgba(175, 82, 222, 0.2);">
+<label style="color:var(--text-main); font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="export-opt-indent" checked style="accent-color:#34C759; width:16px; height:16px;"> 
+<span><strong style="color:#34C759;">首行缩进：</strong>强制段首补齐全角双空格</span>
+</label>
+<label style="color:var(--text-main); font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="export-opt-clean" checked style="accent-color:#FF9500; width:16px; height:16px;"> 
+<span><strong style="color:#FF9500;">清洗空行：</strong>暴力抹杀多余的无意义回车</span>
+</label>
+</div>
+</div>
+<div class="macos-input-group">
+<span class="macos-label">Format (格式)</span>
+<div class="format-selector">
+<div class="format-option active fmt-docx" data-value="docx" onclick="selectFormat(this)">
+<div class="format-icon">W</div>
+<span class="format-name">Word</span>
+</div>
+<div class="format-option fmt-ppt" data-value="ppt" onclick="selectFormat(this)">
+<div class="format-icon" style="background: linear-gradient(135deg, #FF512F, #DD2476); color: white;">P</div>
+<span class="format-name">PPT</span>
+</div>
+<div class="format-option fmt-txt" data-value="txt" onclick="selectFormat(this)">
+<div class="format-icon">T</div>
+<span class="format-name">Text</span>
+</div>
+</div>
+</div>
+<div class="macos-modal-footer">
+<button class="macos-btn secondary" onclick="closeExportModal()">取消 (ESC)</button>
+<button id="btn-confirm-export" class="macos-btn primary">
+<span>开始导出</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="margin-left:4px;"><polyline points="9 18 15 12 9 6"/></svg>
+</button>
+</div>
+</div>
+</div>
+
+<script>
+const { ipcRenderer } = require('electron');
+let mammoth; try { mammoth = require('mammoth'); } catch(e){}
+
+// 2. 启动核心编辑器引擎
+try { require('../src/renderer.js'); } catch(e) { alert("Error: " + e.message); }
+</script>
+<input type="file" id="import-file-input" accept=".docx,.txt,.md" style="display:none;">
+
+<div id="graph-tooltip"></div>
+<style>
+/* 全局卡片与弹窗样式 */
+.global-user-card { position: fixed; top: 55px; left: 20px; width: 320px; padding: 20px; background: rgba(15, 15, 18, 0.85); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.1); border-top: 4px solid #AF52DE; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 20px rgba(175, 82, 222, 0.2); z-index: 9999999; opacity: 0; visibility: hidden; transform: translateY(-15px) scale(0.95); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; flex-direction: column; gap: 12px; }
+.global-user-card.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.g-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.g-card-title { font-size: 16px; font-weight: 900; background: linear-gradient(90deg, #AF52DE, #00C6FF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; letter-spacing: 1px; }
+.g-card-row { font-size: 13px; color: rgba(255, 255, 255, 0.9); display: flex; align-items: center; font-weight: bold; position: relative; }
+.g-card-row span { color: rgba(255, 255, 255, 0.4); width: 85px; font-weight: normal; }
+.btn-g-upgrade { background: linear-gradient(135deg, #FF9500, #FF2D55); color: white; border: none; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; transition: 0.3s; position: absolute; right: 0; box-shadow: 0 2px 8px rgba(255,149,0,0.4); }
+.btn-g-upgrade:hover { transform: scale(1.05); }
+.btn-g-logout { background: rgba(255, 59, 48, 0.1); border: 1px solid rgba(255, 59, 48, 0.3); color: #FF3B30; padding: 8px 0; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; transition: all 0.3s; width: 100%; margin-top: 10px; letter-spacing: 1px; }
+.btn-g-logout:hover { background: linear-gradient(135deg, #FF3B30, #FF2D55); color: white; box-shadow: 0 0 15px rgba(255,59,48,0.5); border-color: transparent; }
+.badge-god-g { background: linear-gradient(135deg, #2b1f00 0%, #664d00 50%, #2b1f00 100%); border: 1px solid #FFD700; color: #FFFFFF; padding: 4px 10px; border-radius: 6px; font-weight: 900; display: inline-flex; justify-content: center; align-items: center; box-shadow: 0 0 12px rgba(255,215,0,0.4); position: relative; overflow: hidden; white-space: nowrap; text-shadow: 0 0 5px #FFD700, 0 0 10px rgba(255,255,255,0.8); }
+.sys-overlay-g { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 99999999; display: none; align-items: center; justify-content: center; flex-direction: column; }
+.pay-box-g { background: rgba(15, 15, 18, 0.95); border: 1px solid #34C759; border-top: 4px solid #34C759; border-radius: 16px; padding: 35px 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(52,199,89,0.2); text-align: center; width: 520px; }
+.qr-row-g { display: flex; justify-content: center; gap: 35px; margin: 25px 0; }
+.qr-item-g { flex: none; width: 180px; background: rgba(0,0,0,0.5); border-radius: 12px; padding: 15px; border: 1px solid rgba(255,255,255,0.1); }
+.qr-item-g img { width: 100%; aspect-ratio: 1/1; border-radius: 8px; object-fit: cover; margin-bottom: 10px; }
+.loader-bar-bg-g { width: 300px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; margin: 20px auto; }
+.loader-bar-fill-g { width: 0%; height: 100%; background: linear-gradient(90deg, #00C6FF, #0072FF); transition: width 0.1s linear; }
+</style>
+<div id="global-user-card" class="global-user-card">
+<div class="g-card-header">
+<div class="g-card-title">当前坐标档案</div>
+<button onclick="document.getElementById('global-user-card').classList.remove('show')" style="background:transparent; border:none; color:white; font-size:18px; cursor:pointer;">×</button>
+</div>
+<div style="height: 1px; background: rgba(255,255,255,0.1); margin: 2px 0 10px 0;"></div>
+<div class="g-card-row"><span>ID：</span><strong id="g-card-id">--</strong></div>
+<div class="g-card-row"><span>创世者代号：</span><strong id="g-card-username">--</strong></div>
+<div class="g-card-row">
+<span>用户等级：</span><strong id="g-card-tier" style="color: #FF9500; text-shadow: 0 0 5px rgba(255,149,0,0.5);">--</strong>
+<button class="btn-g-upgrade" onclick="void 0">本地设置</button>
+</div>
+<div class="g-card-row"><span>特权到期：</span><strong id="g-card-expire">--</strong></div>
+<div class="g-card-row"><span>账户名：</span><strong id="g-card-account">--</strong></div>
+<button class="btn-g-logout" onclick="globalLogout()">断开连接 (注销进入)</button>
+</div>
+<script>
+// 🌟 档案卡片与退出的核心逻辑
+window.toggleGlobalUserCard = function() {
+const card = document.getElementById('global-user-card');
+if (card.classList.contains('show')) { card.classList.remove('show'); return; }
+const userInfoStr = localStorage.getItem('anson_user_info');
+const account = localStorage.getItem('anson_current_user') || '--';
+if (userInfoStr) {
+try {
+const result = JSON.parse(userInfoStr);
+document.getElementById('g-card-id').innerText = String(result.id || 1).padStart(3, '0');
+
+const unameEl = document.getElementById('g-card-username');
+unameEl.innerText = result.username || "未设置";
+
+// 🌟 本地管理员暗门：全宇宙通用连击唤醒
+if (result.id === 1 && result.username === "LocalUser") {
+unameEl.style.cursor = 'pointer';
+// 移除旧事件防止多重绑定叠加
+const newUnameEl = unameEl.cloneNode(true);
+unameEl.parentNode.replaceChild(newUnameEl, unameEl);
+
+let clickCount = 0;
+let godTimer = null;
+
+newUnameEl.onclick = function() {
+clickCount++;
+
+// 金光闪烁反馈
+newUnameEl.style.color = "#FFD700";
+newUnameEl.style.textShadow = "0 0 10px #FFD700";
+setTimeout(() => { newUnameEl.style.color = ""; newUnameEl.style.textShadow = "none"; }, 200);
+if (clickCount >= 5) {
+require(require('path').join(__dirname, '../src/modules/god-system.js')).showDashboard();
+clickCount = 0;
+}
+
+// 🌟 核心防断连修复：只要在 2 秒内点出下一击，就不会清零！
+clearTimeout(godTimer);
+godTimer = setTimeout(() => { clickCount = 0; }, 2000);
+};
+}
+
+let masked = account.includes('@') ? account.split('@')[0].substring(0, 2) + '***@' + account.split('@')[1] : (/^\d{11}$/.test(account) ? account.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2') : account.substring(0, 3) + '***');
+document.getElementById('g-card-account').innerText = masked;
+let tier = result.local_tier || "C级 (免费)"; let color = "#8E8E93", shadow = "none";
+if (result.id === 1 && result.username === "LocalUser") { tier = "Creator (本地管理员)"; color = "#FFFFFF"; shadow = "0 0 10px #FFD700, 0 0 20px #FFD700"; }
+else { if (tier.includes("S级")) { color = "#FFD700"; shadow = "0 0 8px rgba(255,215,0,0.5)"; } else if (tier.includes("A级")) { color = "#FF2E63"; shadow = "0 0 8px rgba(255,46,99,0.5)"; } else if (tier.includes("B级")) { color = "#00C6FF"; shadow = "0 0 8px rgba(0,198,255,0.5)"; } }
+const tierEl = document.getElementById('g-card-tier'); tierEl.innerText = tier; tierEl.style.color = color; tierEl.style.textShadow = shadow;
+const expEl = document.getElementById('g-card-expire');
+if (result.id === 1 && result.username === "LocalUser") { expEl.innerHTML = '<div class="badge-god-g">永久有效</div>'; }
+else if (tier.includes("C级") || tier.includes("封禁")) { expEl.innerText = "无限制 (免费/封禁)"; expEl.style.color = "#8E8E93"; }
+else if (result.local_expire) { const dDays = Math.ceil((new Date(result.local_expire) - new Date()) / 86400000); expEl.innerText = `${new Date(result.local_expire).toLocaleDateString()} (剩 ${dDays} 天)`; expEl.style.color = dDays <= 3 ? "#FF3B30" : "#34C759"; }
+else { expEl.innerText = "暂无记录"; expEl.style.color = "white"; }
+} catch(e){}
+}
+card.classList.add('show');
+};
+
+window.globalLogout = function() { 
+localStorage.removeItem('anson_current_user'); 
+localStorage.removeItem('anson_auth_token'); 
+localStorage.removeItem('anson_user_info'); 
+window.location.href = 'login.html'; 
+};
+// === [AI-Beacon: Ultimate_Exit_Warp_Engine] ===
+// [Feature]: 带有粒子加速与星环SVG的满血版退场加载动画
+// ===========================================
+window.returnToBookshelf = function() {
+    // 1. 触发保存逻辑
+    document.dispatchEvent(new Event('trigger-save-now'));
+    sessionStorage.removeItem('skip_bookshelf');
+    
+    // 2. 制造主界面模糊与塌陷感
+    const app = document.getElementById('main-app');
+    if(app) {
+        app.style.transition = 'all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        app.style.filter = 'blur(25px) brightness(0.2)';
+        app.style.transform = 'scale(0.95)';
+    }
+
+    // 3. 动态生成黑幕与全息粒子引擎
+    let veil = document.createElement('div');
+    veil.id = 'universal-jump-veil';
+    veil.innerHTML = `
+        <style>
+            #universal-jump-veil {
+                position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+                background: #050508; z-index: 2147483647; display: flex; flex-direction: column;
+                align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease;
+            }
+            #exit-particle-canvas {
+                position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; opacity: 0.8;
+            }
+            .exit-content {
+                position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center;
+                animation: exit-content-in 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+            }
+            @keyframes exit-content-in {
+                0% { opacity: 0; transform: scale(0.8); filter: blur(15px); }
+                100% { opacity: 1; transform: scale(1); filter: blur(0); }
+            }
+            .text-ring-wrapper-exit {
+                width: 140px; height: 140px; margin-bottom: 25px;
+                animation: spin-ring-exit 6s linear infinite;
+                filter: drop-shadow(0 0 15px rgba(175, 82, 222, 0.6)); /* 退场呈现深邃的紫红色 */
+            }
+            @keyframes spin-ring-exit { 100% { transform: rotate(360deg); } }
+            
+            /* 百分比数字居中放置在星环内部 */
+            .jump-pct-wrapper {
+                position: absolute; top: 0; left: 0; width: 140px; height: 140px;
+                display: flex; align-items: center; justify-content: center; z-index: 5;
+            }
+            .jump-pct { 
+                color: #AF52DE; font-size: 22px; font-weight: 900; font-family: monospace; 
+                letter-spacing: 2px; text-shadow: 0 0 12px rgba(175, 82, 222, 0.8); 
+                transition: color 0.3s, text-shadow 0.3s; 
+            }
+            
+            .jump-txt { 
+                margin-top: 15px; font-size: 20px; font-weight: 900; letter-spacing: 6px; 
+                background: linear-gradient(90deg, #AF52DE, #FF2E63, #ffffff, #FF2E63, #AF52DE); 
+                background-size: 200% auto; -webkit-background-clip: text; color: transparent;
+                text-shadow: 0 4px 15px rgba(175, 82, 222, 0.4); animation: shimmer-flow-exit 3s linear infinite;
+            }
+            @keyframes shimmer-flow-exit { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+        </style>
+        
+        <canvas id="exit-particle-canvas"></canvas>
+        <div class="exit-content">
+            <div style="position: relative; width: 140px; height: 140px; margin-bottom: 10px;">
+                <div class="text-ring-wrapper-exit" id="exit-ring">
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="ringGradExit" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#AF52DE" id="ring-stop-1" />
+                                <stop offset="100%" stop-color="#FF2E63" id="ring-stop-2" />
+                            </linearGradient>
+                            <path id="text-path-exit" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+                        </defs>
+                        <text font-size="12" font-family="Arial Black, sans-serif" font-weight="900" fill="url(#ringGradExit)">
+                            <textPath href="#text-path-exit" startOffset="0%" textLength="238" lengthAdjust="spacingAndGlyphs">
+                                ANSON AI • ANSON AI • ANSON AI • 
+                            </textPath>
+                        </text>
+                    </svg>
+                </div>
+                <div class="jump-pct-wrapper">
+                    <div class="jump-pct" id="jump-pct">0%</div>
+                </div>
+            </div>
+            <div class="jump-txt">离开位面·回到宇宙</div>
+        </div>
+    `;
+    document.body.appendChild(veil);
+    
+    // 🌟 立即启动：高光高饱和度·急速银河穿梭引擎 (Galaxy Warp Engine)
+    const canvas = document.getElementById('exit-particle-canvas');
+    if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        const particles = [];
+        const particleCount = 2000; 
+        
+        const colors = [
+            'rgba(0, 198, 255, ',   // 电光青
+            'rgba(175, 82, 222, ',  // 霓虹紫
+            'rgba(255, 46, 99, ',   // 玫瑰粉
+            'rgba(255, 215, 0, ',   // 璀璨金
+            'rgba(0, 114, 255, '    // 深海蓝
+        ];
+
+        class Particle {
+            constructor() { this.reset(true); }
+            reset(randomZ = false) {
+                const radius = Math.random() * (w * 1.5);
+                const angle = Math.random() * Math.PI * 2;
+                this.x = Math.cos(angle) * radius; this.y = Math.sin(angle) * radius;
+                this.z = randomZ ? Math.random() * w : w; 
+                if (Math.random() > 0.8) { this.baseSize = Math.random() * 1.8 + 0.5; this.baseOpacity = Math.random() * 0.6 + 0.4; } 
+                else { this.baseSize = Math.random() * 0.8 + 0.2; this.baseOpacity = Math.random() * 0.4 + 0.2; }
+                this.colorPrefix = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.z -= 8; // 跃迁速度极大提升
+                const angle = 0.002; 
+                const newX = this.x * Math.cos(angle) - this.y * Math.sin(angle);
+                const newY = this.x * Math.sin(angle) + this.y * Math.cos(angle);
+                this.x = newX; this.y = newY;
+                if (this.z <= 1) this.reset(false);
+            }
+            draw() {
+                const scale = 400 / (400 + this.z);
+                const x2d = w / 2 + this.x * scale;
+                const y2d = h / 2 + this.y * scale;
+                const size = this.baseSize * scale;
+                let depthFade = 1;
+                if (this.z > w * 0.7) depthFade = (w - this.z) / (w * 0.3); 
+                const finalOpacity = Math.max(0, this.baseOpacity * depthFade);
+                ctx.beginPath(); ctx.arc(x2d, y2d, size, 0, Math.PI * 2);
+                ctx.fillStyle = this.colorPrefix + finalOpacity + ')'; ctx.fill();
+                if (size > 0.6 && finalOpacity > 0.1) {
+                    ctx.shadowBlur = size * 4; ctx.shadowColor = this.colorPrefix + finalOpacity + ')';
+                    ctx.fill(); ctx.shadowBlur = 0;
+                }
+            }
+        }
+        for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        let animId;
+        function animate() { 
+            if(!document.getElementById('universal-jump-veil')) return;
+            ctx.fillStyle = 'rgba(5, 5, 8, 0.4)'; ctx.fillRect(0, 0, w, h); 
+            particles.forEach(p => { p.update(); p.draw(); }); 
+            animId = requestAnimationFrame(animate); 
+        }
+        animate();
+        window.addEventListener('resize', () => { if (canvas) { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; } });
+    }
+
+    // 4. 展现黑幕并开始模拟加载
+    requestAnimationFrame(() => { veil.style.opacity = '1'; });
+    
+    const pctEl = document.getElementById('jump-pct');
+    const ring1 = document.getElementById('ring-stop-1');
+    const ring2 = document.getElementById('ring-stop-2');
+    const exitRing = document.getElementById('exit-ring');
+    let progress = 0;
+
+    const interval = setInterval(() => {
+        progress += Math.random() * 15 + 5; 
+        if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            pctEl.innerText = '100%';
+
+            // 100%时变绿高亮：意味着同步成功，准许跃迁
+            pctEl.style.color = '#34C759'; pctEl.style.textShadow = '0 0 15px rgba(52,199,89,0.8)';
+            if(ring1) ring1.setAttribute('stop-color', '#34C759');
+            if(ring2) ring2.setAttribute('stop-color', '#00C6FF');
+            if(exitRing) exitRing.style.filter = 'drop-shadow(0 0 25px rgba(52,199,89,0.8))';
+
+            // 🌟 迷雾消散黑屏交接
+            setTimeout(() => {
+                const txtEl = document.querySelector('.jump-txt');
+                const transitionStr = 'all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1)';
+                
+                pctEl.style.transition = transitionStr;
+                if(exitRing) exitRing.style.transition = transitionStr;
+                if(txtEl) txtEl.style.transition = transitionStr;
+                
+                pctEl.style.opacity = '0';
+                pctEl.style.filter = 'blur(15px)';
+                pctEl.style.transform = 'scale(1.5)';
+                
+                if(exitRing) {
+                    exitRing.style.opacity = '0';
+                    exitRing.style.filter = 'blur(20px)';
+                    exitRing.style.transform = 'scale(1.8)';
+                }
+                if(txtEl) {
+                    txtEl.style.opacity = '0';
+                    txtEl.style.filter = 'blur(15px)';
+                    txtEl.style.transform = 'scale(1.5)';
+                }
+                
+                // 等待彻底黑屏后，跃迁回书架大厅
+                setTimeout(() => { 
+                    try { require('electron').ipcRenderer.send('set-ignore-mouse-events', false); } catch(e) {}
+                    window.location.href = 'bookshelf.html'; 
+                }, 700);
+            }, 400);
+        } else {
+            pctEl.innerText = Math.floor(progress) + '%';
+        }
+    }, 60);
+};
+// 点击空白处收起卡片
+document.addEventListener('click', (e) => {
+const card = document.getElementById('global-user-card');
+if (card && card.classList.contains('show') && !card.contains(e.target) && !e.target.closest('.btn-avatar-purple')) {
+card.classList.remove('show');
+}
+});
+</script>
+<style>
+.god-modal { position: fixed; top: 100px; left: 100px; background: rgba(10, 10, 12, 0.95); border: 1px solid #FFD700; border-top: 4px solid #FFD700; border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 20px rgba(255,215,0,0.2); z-index: 99999999; display: none; flex-direction: column; overflow: hidden; backdrop-filter: blur(12px); transform: translateZ(0); will-change: transform, backdrop-filter; color: white; -webkit-app-region: no-drag; }
+.god-header { background: rgba(255, 215, 0, 0.1); padding: 10px 15px; cursor: grab; display: flex; justify-content: space-between; align-items: center; font-weight: 900; color: #FFD700; }
+.god-header:active { cursor: grabbing; }
+.god-btn { background: linear-gradient(135deg, #FFD700, #FFA500); border: none; color: #000; padding: 8px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.god-btn:hover { box-shadow: 0 0 10px #FFD700; transform: scale(1.05); }
+.win-close { background: transparent; border: none; color: white; cursor: pointer; font-size: 16px; }
+.win-close:hover { color: #FF3B30; }
+/* 🌟 核心修复：强制颜色锁，防止浅色模式污染暗黑系控制台 */
+.god-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+.god-table th { padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.2); text-align: center; color: #86868B !important; font-weight: 900; }
+.god-table td { padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: center; color: #EAECEE !important; }
+.god-table td:nth-child(2) { font-weight: bold; color: #FFFFFF !important; } /* 代号高亮白 */
+.god-select, .god-input { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 4px; border-radius: 4px; outline: none;}
+.btn-mini { padding: 4px 6px; border-radius: 4px; font-size: 11px; cursor: pointer; font-weight: bold; border: none; }
+.btn-act { background: #FFD700; color: #000; }
+.btn-ban { background: rgba(255,149,0,0.2); color: #FF9500; border: 1px solid #FF9500; }
+.btn-del { background: rgba(255,59,48,0.2); color: #FF3B30; border: 1px solid #FF3B30; }
+.btn-remind { background: rgba(175,82,222,0.2); color: #AF52DE; border: 1px solid #AF52DE; }
+.badge-god-ui { background: linear-gradient(135deg, #2b1f00 0%, #664d00 50%, #2b1f00 100%); border: 1px solid #FFD700; color: #FFFFFF; letter-spacing: 1px; padding: 4px 10px; border-radius: 6px; font-weight: 900; display: inline-flex; justify-content: center; align-items: center; box-shadow: 0 0 12px rgba(255,215,0,0.4); text-shadow: 0 0 5px #FFD700, 0 0 10px rgba(255,255,255,0.8); }
+input[type="number"].god-input::-webkit-outer-spin-button, input[type="number"].god-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+</style>
+<div id="god-user-list" class="god-modal" style="width: 680px; height: 350px; top: 270px; left: 360px;">
+<div class="god-header" id="god-drag-2">
+<span>宇宙户籍管理</span>
+<button class="win-close" onclick="document.getElementById('god-user-list').style.display='none'">×</button>
+</div>
+<div style="padding: 10px; overflow-y: auto; flex: 1;">
+<table class="god-table">
+<thead><tr><th>ID</th><th>代号</th><th>本地模式</th><th>到期时间</th><th>增加天数</th><th>操作指令</th></tr></thead>
+<tbody id="god-tbody"></tbody>
+</table>
+</div>
+</div>
+<div id="god-edit-modal" class="god-modal" style="width: 340px; height: auto; top: 300px; left: 400px; z-index: 100000000;">
+<div class="god-header" id="god-drag-3" style="background: rgba(0, 198, 255, 0.1); border-bottom: 1px solid rgba(0, 198, 255, 0.2); color: #00C6FF;">
+<span>⚙️ 修改宇宙档案</span>
+<button class="win-close" onclick="document.getElementById('god-edit-modal').style.display='none'">×</button>
+</div>
+<div style="padding: 20px;">
+<input type="hidden" id="edit-old-id">
+<div style="display:flex; flex-direction:column; gap:12px; text-align: left;">
+<div>
+<label style="font-size:11px; color:#aaa; font-weight:bold;">USER ID (物理编号)</label>
+<input type="number" id="edit-new-id" class="god-input" style="width: 100%; box-sizing: border-box; margin-top: 4px;" placeholder="慎改！">
+</div>
+<div>
+<label style="font-size:11px; color:#aaa; font-weight:bold;">USERNAME (创世者代号)</label>
+<input type="text" id="edit-new-name" class="god-input" style="width: 100%; box-sizing: border-box; margin-top: 4px;" placeholder="输入新的代号">
+</div>
+</div>
+<div style="display: flex; gap: 10px; margin-top: 25px;">
+<button class="god-alert-cancel" style="flex: 1; padding: 10px; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #aaa; border-radius: 6px; cursor: pointer;" onclick="document.getElementById('god-edit-modal').style.display='none'">取消</button>
+<button class="god-btn" id="btn-submit-edit" style="flex: 1; padding: 10px; background: linear-gradient(135deg, #00C6FF, #0072FF); color: white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;" onclick="submitEditUser()">确认覆写</button>
+</div>
+</div>
+</div>
+<script>
+window.openUserList = async function() {
+document.getElementById('god-user-list').style.display = 'flex';
+const tbody = document.getElementById('god-tbody');
+tbody.innerHTML = '<tr><td colspan="6">正在通过虫洞拉取数据...</td></tr>';
+try {
+const res = await fetch('about:blank');
+const json = await res.json();
+if(json.success) {
+tbody.innerHTML = '';
+json.data.forEach(u => {
+const isBan = u.local_tier && u.local_tier.includes('封禁');
+let expText = "暂无记录";
+if (u.local_tier && (u.local_tier.includes('C级') || isBan)) expText = "无限制";
+else if (u.local_expire) expText = new Date(u.local_expire).toLocaleDateString();
+
+if (u.id === 1) {
+tbody.innerHTML += `
+<tr>
+<td>${u.id}</td><td>${u.username || u.account}</td>
+<td><div class="badge-god-ui">本地管理员</div></td>
+<td><div class="badge-god-ui">永久</div></td>
+<td><div class="badge-god-ui">永久</div></td>
+<td><span style="color: rgba(255,255,255,0.3); font-size: 10px; font-weight: bold;">⚡ 本尊不可覆写</span></td>
+</tr>`;
+} else {
+tbody.innerHTML += `
+<tr>
+<td>${u.id}</td>
+<td style="${isBan ? 'text-decoration: line-through; color: red;' : ''}">${u.username || u.account}</td>
+<td>
+<select id="tier-${u.id}" class="god-select">
+<option value="S级" ${u.local_tier.includes('S级')?'selected':''}>S级(完整)</option>
+<option value="A级" ${u.local_tier.includes('A级')?'selected':''}>A级(专业)</option>
+<option value="B级" ${u.local_tier.includes('B级')?'selected':''}>B级(进阶)</option>
+<option value="C级 (免费)" ${u.local_tier.includes('C级')?'selected':''}>C级(免费)</option>
+<option value="封禁 (Banned)" ${isBan?'selected':''}>⛔ 封禁</option>
+</select>
+</td>
+<td><span style="color:rgba(255,255,255,0.7); font-size:11px;">${expText}</span></td>
+<td><input type="number" id="days-${u.id}" class="god-input" style="width:65px" placeholder="+天"></td>
+<td>
+<div style="display:flex; gap:4px; justify-content:center;">
+<button class="btn-mini" style="background: rgba(0,198,255,0.2); color: #00C6FF; border: 1px solid #00C6FF;" onclick="openEditUserModal(${u.id}, '${u.username || ''}')">修改</button>
+<button class="btn-mini btn-act" onclick="saveUser(${u.id})">生效</button>
+<button class="btn-mini btn-remind" onclick="triggerAlertUser(${u.id})">提醒</button>
+<button class="btn-mini btn-ban" onclick="triggerGodAction('ban', ${u.id}, '${u.username || u.account}')">封号</button>
+<button class="btn-mini btn-del" onclick="triggerGodAction('delete', ${u.id}, '${u.username || u.account}')">抹杀</button>
+</div>
+</td>
+</tr>`;
+}
+});
+}
+} catch(e) { tbody.innerHTML = '<tr><td colspan="6" style="color:red">数据拉取失败</td></tr>'; }
+};
+window.openEditUserModal = function(oldId, currentName) {
+document.getElementById('edit-old-id').value = oldId;
+document.getElementById('edit-new-id').value = oldId;
+document.getElementById('edit-new-name').value = currentName === 'null' || !currentName ? '' : currentName;
+document.getElementById('god-edit-modal').style.display = 'flex';
+};
+window.submitEditUser = async function() {
+const oldId = document.getElementById('edit-old-id').value;
+const newId = document.getElementById('edit-new-id').value;
+const newName = document.getElementById('edit-new-name').value.trim();
+if (!newId) return alert("ID不可为空！");
+const btn = document.getElementById('btn-submit-edit');
+const originalText = btn.innerText;
+btn.innerText = "覆写中...";
+btn.disabled = true;
+
+try {
+const res = await fetch('about:blank', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ old_id: oldId, new_id: newId, new_name: newName })
+});
+const json = await res.json();
+if(json.success) {
+document.getElementById('god-edit-modal').style.display = 'none';
+if (typeof window.showIOSNotify === 'function') window.showIOSNotify("✅ 档案覆写成功");
+else alert("✅ 档案覆写成功");
+openUserList(); 
+} else {
+alert("覆写失败：" + json.message);
+}
+} catch(e) {
+alert("网络异常，或后端接口尚未就绪。");
+} finally {
+btn.innerText = originalText;
+btn.disabled = false;
+}
+};
+window.saveUser = async function(id) {
+const tier = document.getElementById(`tier-${id}`).value;
+const days = document.getElementById(`days-${id}`).value;
+try {
+const res = await fetch('about:blank', {
+method: 'POST', headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ id: id, local_tier: tier, days: days ? parseInt(days) : 0 })
+});
+const json = await res.json();
+if(json.success) window.showIOSNotify ? window.showIOSNotify("✅ 金库同步成功") : alert("同步成功");
+} catch (e) { alert("同步失败！"); }
+};
+window.triggerAlertUser = async function(id) {
+try {
+const res = await fetch('about:blank', {
+method: 'POST', headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ id: id })
+});
+const json = await res.json();
+if(json.success) window.showIOSNotify ? window.showIOSNotify("✅ " + json.message) : alert(json.message);
+} catch(e) { alert("网络异常"); }
+};
+window.ansonConfirm = function(msg) {
+return new Promise((resolve) => {
+let overlay = document.getElementById('anson-custom-confirm');
+if (!overlay) {
+overlay = document.createElement('div');
+overlay.id = 'anson-custom-confirm';
+overlay.innerHTML = `
+<style>
+#anson-custom-confirm { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 0, 0, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 999999999; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; font-family: 'Courier New', Courier, monospace; user-select: none; }
+#anson-custom-confirm.show { display: flex; opacity: 1; }
+.acc-card { width: 420px; background: #080000; border: 1px solid #FF3B30; box-shadow: 0 0 50px rgba(255, 59, 48, 0.3), inset 0 0 20px rgba(255, 0, 0, 0.2); border-radius: 12px; overflow: hidden; transform: scale(0.9); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; flex-direction: column; }
+#anson-custom-confirm.show .acc-card { transform: scale(1); }
+.acc-header { background: linear-gradient(90deg, #FF3B30, #8B0000); color: white; padding: 12px 20px; font-weight: 900; font-size: 14px; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+.acc-message { padding: 30px 25px; color: #FF8888; font-size: 13px; line-height: 1.8; text-align: center; font-family: var(--font-ui, system-ui, sans-serif); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.acc-actions { display: flex; border-top: 1px solid rgba(255,59,48,0.3); }
+.acc-btn { flex: 1; padding: 14px; border: none; font-weight: 900; cursor: pointer; transition: all 0.3s; font-size: 13px; letter-spacing: 2px; font-family: 'Courier New', Courier, monospace; display: flex; justify-content: center; align-items: center; outline: none; position: relative; overflow: hidden; }
+.acc-btn::after { content: ''; position: absolute; top: 0; left: -150%; width: 150%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transform: skewX(-20deg); transition: 0s; pointer-events: none; }
+.acc-btn:hover::after { left: 150%; transition: left 0.6s ease-in-out; }
+.acc-btn-cancel { background: transparent; color: #888; border-right: 1px solid rgba(255,59,48,0.3); }
+.acc-btn-cancel:hover { background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(0,114,255,0.3)); color: #00C6FF; text-shadow: 0 0 10px rgba(0,198,255,0.8); box-shadow: inset 0 0 15px rgba(0,198,255,0.2); }
+.acc-btn-cancel:active { transform: translateY(1px) scale(0.96); }
+.acc-btn-confirm { background: rgba(255,59,48,0.1); color: #FF3B30; }
+.acc-btn-confirm:hover { background: linear-gradient(135deg, #FF3B30, #8B0000); color: #FFF; box-shadow: inset 0 0 20px rgba(255,255,255,0.3); text-shadow: 0 0 10px rgba(255,255,255,0.9); filter: brightness(1.1); }
+.acc-btn-confirm:active { transform: translateY(1px) scale(0.96); background: #8B0000; }
+</style>
+<div class="acc-card">
+<div class="acc-header">⚠️ ANSON AI · OBLITERATION PROTOCOL</div>
+<div class="acc-message" id="acc-msg-text"></div>
+<div class="acc-actions">
+<button class="acc-btn acc-btn-cancel" id="acc-btn-no">ABORT (取消)</button>
+<button class="acc-btn acc-btn-confirm" id="acc-btn-yes">DELETE (删除)</button>
+</div>
+</div>
+`;
+document.body.appendChild(overlay);
+}
+
+document.getElementById('acc-msg-text').innerHTML = msg;
+overlay.style.display = 'flex';
+requestAnimationFrame(() => { overlay.classList.add('show'); });
+const handleEsc = (e) => { 
+if (e.key === 'Escape') { 
+e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); 
+cleanup(); resolve(false); 
+} 
+};
+document.addEventListener('keydown', handleEsc, { capture: true });
+const cleanup = () => {
+overlay.classList.remove('show');
+setTimeout(() => overlay.style.display = 'none', 300);
+document.getElementById('acc-btn-yes').onclick = null; document.getElementById('acc-btn-no').onclick = null;
+document.removeEventListener('keydown', handleEsc, { capture: true });
+};
+document.getElementById('acc-btn-yes').onclick = () => { cleanup(); resolve(true); };
+document.getElementById('acc-btn-no').onclick = () => { cleanup(); resolve(false); };
+});
+};
+
+/* === [AI-Beacon: Restore_Protocol_Engine] === */
+/* [Feature]: 注入与抹杀协议同级别的“再生协议”高定对话框 */
+/* =========================================== */
+window.ansonRestoreConfirm = function(msg) {
+    return new Promise((resolve) => {
+        let overlay = document.getElementById('anson-restore-confirm');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.id = 'anson-restore-confirm';
+            overlay.innerHTML = `
+                <style>
+                    #anson-restore-confirm { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 15, 5, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 999999999; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; font-family: 'Courier New', Courier, monospace; user-select: none; }
+                    #anson-restore-confirm.show { display: flex; opacity: 1; }
+                    .arc-card { width: 420px; background: #000803; border: 1px solid #34C759; box-shadow: 0 0 50px rgba(52, 199, 89, 0.3), inset 0 0 20px rgba(0, 255, 65, 0.1); border-radius: 12px; overflow: hidden; transform: scale(0.9); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; flex-direction: column; }
+                    #anson-restore-confirm.show .arc-card { transform: scale(1); }
+                    .arc-header { background: linear-gradient(90deg, #34C759, #1A5F2B); color: white; padding: 12px 20px; font-weight: 900; font-size: 14px; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+                    .arc-message { padding: 30px 25px; color: #D1FFD7; font-size: 13px; line-height: 1.8; text-align: center; font-family: var(--font-ui, system-ui, sans-serif); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+                    .arc-actions { display: flex; border-top: 1px solid rgba(52, 199, 89, 0.3); }
+                    .arc-btn { flex: 1; padding: 14px; border: none; font-weight: 900; cursor: pointer; transition: all 0.3s; font-size: 13px; letter-spacing: 2px; font-family: 'Courier New', Courier, monospace; display: flex; justify-content: center; align-items: center; outline: none; position: relative; overflow: hidden; }
+                    .arc-btn::after { content: ''; position: absolute; top: 0; left: -150%; width: 150%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transform: skewX(-20deg); transition: 0s; pointer-events: none; }
+                    .arc-btn:hover::after { left: 150%; transition: left 0.6s ease-in-out; }
+                    .arc-btn-cancel { background: transparent; color: #888; border-right: 1px solid rgba(52, 199, 89, 0.3); }
+                    .arc-btn-cancel:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+                    .arc-btn-confirm { background: rgba(52, 199, 89, 0.1); color: #34C759; }
+                    .arc-btn-confirm:hover { background: linear-gradient(135deg, #34C759, #1A5F2B); color: #FFF; text-shadow: 0 0 10px rgba(255,255,255,0.9); }
+                </style>
+                <div class="arc-card">
+                    <div class="arc-header">🔄 ANSON AI · RESTORE CHAPTER</div>
+                    <div class="arc-message" id="arc-msg-text"></div>
+                    <div class="arc-actions">
+                        <button class="arc-btn arc-btn-cancel" id="arc-btn-no">ABORT (取消)</button>
+                        <button class="arc-btn arc-btn-confirm" id="arc-btn-yes">RESTORE (恢复)</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+        }
+        
+        document.getElementById('arc-msg-text').innerHTML = msg;
+        overlay.style.display = 'flex';
+        requestAnimationFrame(() => { overlay.classList.add('show'); });
+
+        const handleEsc = (e) => { 
+            if (e.key === 'Escape') { 
+                e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); 
+                cleanup(); resolve(false); 
+            } 
+        };
+        document.addEventListener('keydown', handleEsc, { capture: true });
+
+        const cleanup = () => {
+            overlay.classList.remove('show');
+            setTimeout(() => overlay.style.display = 'none', 300);
+            document.getElementById('arc-btn-yes').onclick = null;
+            document.getElementById('arc-btn-no').onclick = null;
+            document.removeEventListener('keydown', handleEsc, { capture: true });
+        };
+
+        document.getElementById('arc-btn-yes').onclick = () => { cleanup(); resolve(true); };
+        document.getElementById('arc-btn-no').onclick = () => { cleanup(); resolve(false); };
+    });
+};
+window.triggerGodAction = async function(action, id, name) {
+let msg = '';
+if(action === 'ban') msg = `[本地功能] 确认要将目标 <span style="color:#FFF; font-weight:bold; font-size:15px;">${name}</span> 永久封禁吗？`;
+else if (action === 'delete') msg = `[本地移除] 确认要将目标 <span style="color:#FFF; font-weight:bold; font-size:15px;">${name}</span> 从宇宙数据库永久删除吗？`;
+if (await window.ansonConfirm(msg)) {
+const endpoint = action === 'ban' ? '' : '';
+try {
+throw new Error("Admin features removed");
+} catch(e) { alert("通道异常"); }
+}
+};
+// 🌟 核心修复：桥接主编辑器里的旧版充能唤醒指令
+window.startGlobalPayment = function() { if(window.startPaymentProcess) void 0; };
+// ==========================================
+// 🌟 挂载全局 ESC 退出所有弹窗 (包括新增的全息舱)
+// ==========================================
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') {
+
+// 🌟 [新增] 秒关多核模型调度网络相关面板
+const routerOverlay = document.getElementById('ai-global-panel-overlay');
+if (routerOverlay && routerOverlay.style.display === 'flex') {
+    routerOverlay.style.opacity = '0';
+    setTimeout(() => routerOverlay.style.display = 'none', 300);
+}
+const routerConfirm = document.getElementById('ai-router-confirm-overlay');
+if (routerConfirm && routerConfirm.style.display === 'flex') {
+    routerConfirm.style.opacity = '0';
+    setTimeout(() => routerConfirm.style.display = 'none', 300);
+}
+
+// 🌟 物理切断 万字核心
+const aModal = document.getElementById('alpha-modal-overlay');
+if (aModal && aModal.style.display === 'flex') {
+    try { require('../src/modules/ai-alpha-pipeline.js').closeModal(); } 
+    catch(err) { aModal.style.display = 'none'; }
+}
+// 关闭充能舱
+const pModal = document.getElementById('local-modal-overlay');
+if (pModal && pModal.style.display === 'flex') {
+pModal.style.display = 'none';
+}
+// 关闭全息详情舱
+const vModal = document.getElementById('local-details-overlay');
+if (vModal && vModal.style.display === 'flex') {
+vModal.style.display = 'none';
+}
+// 🌟 关闭写作大脑克隆中心
+const cModal = document.getElementById('clone-matrix-modal');
+if (cModal && cModal.style.display === 'flex') {
+    const win = document.getElementById('clone-matrix-window');
+    cModal.style.opacity = '0';
+    if(win) win.style.transform = 'scale(0.95)';
+    setTimeout(() => cModal.style.display = 'none', 300);
+}
+}
+});
+</script>
+
+<script> 
+    // 🌟 [新增] 启动并唤醒多核模型调度中枢
+    try { require('../src/modules/ai-router.js').init(); } catch(e) { console.warn("模型调度中枢唤醒失败", e); }
+
+    require('../src/modules/power-matrix-engine.js').init(); 
+    require('../src/modules/v3-spacetime-bridge.js').init(); // 🌟 V3.0 星际桥接器挂载
+    require('../src/modules/local-disabled-module.js').init(); 
+    require('../src/modules/v3-causality-scanner.js').init();  // 编年史+全息图谱：因果断层扫描仪
+    
+    // 🛸 挂载 AI 生态舱引擎
+    require('../src/modules/ai-ecology.js').init();
+
+    // 🪝 挂载全息伏笔管理中枢
+    try { require('../src/modules/ai-foreshadowing.js').init(); } catch(e) { console.warn("伏笔中枢异常", e); }
+
+    // 🪝 挂载全息伏笔管理中枢
+    try { require('../src/modules/ai-foreshadowing.js').init(); } catch(e) { console.warn("伏笔中枢异常", e); }
+
+    // 🪝 挂载全息伏笔管理中枢
+    try { require('../src/modules/ai-foreshadowing.js').init(); } catch(e) { console.warn("伏笔中枢异常", e); }
+
+    // 🪝 挂载全息伏笔管理中枢
+    try { require('../src/modules/ai-foreshadowing.js').init(); } catch(e) { console.warn("伏笔中枢异常", e); }
+    
+    // 挂载 Alpha 引擎并绑定按钮
+    const alphaEngine = require('../src/modules/ai-alpha-pipeline.js');
+    alphaEngine.init();
+    const btnOpenAlpha = document.getElementById('btn-open-alpha-pipeline');
+    if(btnOpenAlpha) {
+        btnOpenAlpha.onclick = () => {
+            // 🛡️ 呼叫权能矩阵中央中枢进行权威裁决，拦截并弹出充能升维界面
+            const powerMatrix = require('../src/modules/power-matrix-engine.js');
+            if (!powerMatrix.check('btn-open-alpha-pipeline', '【万字核心】为 S级专属核武级引擎，请升级后唤醒。')) {
+                return; 
+            }
+            alphaEngine.openModal();
+        };
+    }
+
+    // 🌟 挂载写作大脑克隆中心 (彻底夺舍，统一由 style-clone-engine 接管)
+    try { require('../src/modules/style-clone-engine.js').init(); } catch(e) { console.warn("SoulMatrix 引擎加载失败", e); }
+
+    // 🌟 V3.0 变色龙思考舱 (Chameleon Think UI) 全局驱动引擎
+    let chamTimer = null;
+    let chamProgress = 0;
+    
+    window.addEventListener('ai-think-start', (e) => {
+        const provider = e.detail ? e.detail.provider : 'deepseek';
+        const ui = document.getElementById('chameleon-think-ui');
+        const title = document.getElementById('cham-title');
+        const bar = document.getElementById('cham-bar');
+        const pct = document.getElementById('cham-pct');
+        const spinner = document.getElementById('cham-spinner');
+        if(!ui) return;
+
+        // 根据大模型切换赛博涂装 (物理换色)
+        if(provider === 'doubao') {
+            title.innerText = "Doubao · 灵动推演";
+            title.style.color = "#AF52DE"; title.style.textShadow = "0 0 10px rgba(175,82,222,0.5)";
+            bar.style.background = "linear-gradient(90deg, #AF52DE, #FF2E63)";
+            spinner.style.borderTopColor = "#AF52DE"; spinner.style.borderRightColor = "#AF52DE";
+            ui.style.borderColor = "rgba(175, 82, 222, 0.4)"; ui.style.boxShadow = "0 15px 40px rgba(0,0,0,0.8), 0 0 20px rgba(175, 82, 222, 0.2)";
+        } else if(provider === 'qianwen') {
+            title.innerText = "Qianwen · 逻辑重构";
+            title.style.color = "#FF9500"; title.style.textShadow = "0 0 10px rgba(255,149,0,0.5)";
+            bar.style.background = "linear-gradient(90deg, #FF9500, #FFD700)";
+            spinner.style.borderTopColor = "#FF9500"; spinner.style.borderRightColor = "#FF9500";
+            ui.style.borderColor = "rgba(255, 149, 0, 0.4)"; ui.style.boxShadow = "0 15px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255, 149, 0, 0.2)";
+        } else {
+            title.innerText = "DeepSeek · 深度思考";
+            title.style.color = "#00C6FF"; title.style.textShadow = "0 0 10px rgba(0,198,255,0.5)";
+            bar.style.background = "linear-gradient(90deg, #00C6FF, #0072FF)";
+            spinner.style.borderTopColor = "#00C6FF"; spinner.style.borderRightColor = "#00C6FF";
+            ui.style.borderColor = "rgba(0, 198, 255, 0.4)"; ui.style.boxShadow = "0 15px 40px rgba(0,0,0,0.8), 0 0 20px rgba(0, 198, 255, 0.2)";
+        }
+
+        ui.style.display = 'flex';
+        setTimeout(() => { ui.style.opacity = '1'; ui.style.transform = 'translateY(0) scale(1)'; }, 10);
+        
+        chamProgress = 0; pct.innerText = "0%"; bar.style.width = "0%";
+        clearInterval(chamTimer);
+        chamTimer = setInterval(() => {
+            if(chamProgress < 95) {
+                chamProgress += Math.random() * 8 + 2;
+                if(chamProgress > 95) chamProgress = 95;
+                pct.innerText = Math.floor(chamProgress) + "%";
+                bar.style.width = chamProgress + "%";
+            }
+        }, 400); // 制造真实思考的跳跃感
+    });
+
+    window.addEventListener('ai-think-end', () => {
+        const ui = document.getElementById('chameleon-think-ui');
+        const bar = document.getElementById('cham-bar');
+        const pct = document.getElementById('cham-pct');
+        if(!ui) return;
+        
+        chamProgress = 100; pct.innerText = "100%"; bar.style.width = "100%";
+        clearInterval(chamTimer);
+        
+        setTimeout(() => {
+            ui.style.opacity = '0'; ui.style.transform = 'translateY(15px) scale(0.95)';
+            setTimeout(() => { ui.style.display = 'none'; }, 400);
+        }, 800); // 留出视觉停留时间
+    });
+    // 🌟 全域模型通用温度控制初始化
+    setTimeout(() => {
+        try {
+            const Store = require('electron-store');
+            const userStore = new Store();
+            
+            const tempModule = document.getElementById('global-temperature-module');
+            const tempSlider = document.getElementById('global-temp-slider');
+            const tempDisplay = document.getElementById('global-temp-display');
+
+            // 取消 DeepSeek 独占，全域模型可见
+            if (tempModule) {
+                tempModule.style.display = 'flex';
+            }
+
+            if (tempSlider && tempDisplay) {
+                // 统一个 key，全网共用全局温度
+                const savedTemp = userStore.get('global_ai_temperature') || 0.8;
+                tempSlider.value = savedTemp;
+                updateTempUI(savedTemp);
+
+                // 物理监听：实时拖动变色与持久化存储
+                tempSlider.addEventListener('input', (e) => {
+                    const val = Number(e.target.value).toFixed(1);
+                    updateTempUI(val);
+                    userStore.set('global_ai_temperature', val);
+                });
+            }
+
+            // 智能预警变色模块
+            function updateTempUI(val) {
+                tempDisplay.innerText = parseFloat(val).toFixed(1);
+                if (val >= 1.5) tempDisplay.style.color = '#FF3B30'; // 狂暴高能红
+                else if (val >= 1.0) tempDisplay.style.color = '#FF9500'; // 预警熔岩橙
+                else tempDisplay.style.color = '#ffffff'; // 稳定量子白
+            }
+        } catch (e) {
+            console.error("温度核心异常:", e);
+        }
+    }, 800); // 延时等待 Electron 模块就绪
+    try { require(require('path').join(__dirname, '../src/modules/god-system.js')); } catch(e) {}
+</script>
+
+
+
+</body>
+</html>

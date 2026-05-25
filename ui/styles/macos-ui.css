@@ -1,0 +1,1186 @@
+/* ui/styles/macos-ui.css */
+/* [Phase 43] "Liquid Retina" 液态果冻风格 UI 系统 */
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+    --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+    --accent-blue: #007aff;
+    --accent-glow: rgba(0, 122, 255, 0.4);
+    --text-main: #1d1d1f;
+    --text-sec: #86868b;
+}
+
+/* 1. 全局遮罩 (加深模糊，聚焦视线) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 2. 果冻弹窗主体 */
+.macos-modal {
+    width: 460px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 24px;
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transform: scale(0.9);
+    opacity: 0;
+    animation: jellyPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    position: relative;
+    overflow: hidden;
+    color: #000;
+}
+
+/* 顶部微光装饰 */
+.macos-modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+}
+
+/* 3. 标题与图标 */
+.macos-modal-header {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 2;
+}
+.header-icon {
+    font-size: 48px;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 4. 输入框组 */
+.macos-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.macos-label {
+    font-size: 13px;
+    color: var(--text-sec);
+    font-weight: 600;
+    margin-left: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.macos-input {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 15px;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+.macos-input:focus {
+    background: #fff;
+    border-color: var(--accent-blue);
+    box-shadow:
+        0 0 0 4px var(--accent-glow),
+        inset 0 1px 2px rgba(0, 0, 0, 0.02);
+    transform: translateY(-1px);
+}
+
+/* 5. 3D 格式选择卡片 */
+.format-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.format-option {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+}
+
+.format-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s;
+}
+
+/* 各格式专属配色 */
+.fmt-docx .format-icon {
+    background: linear-gradient(135deg, #0052d4, #4364f7);
+}
+.fmt-txt .format-icon {
+    background: linear-gradient(135deg, #434343, #000000);
+}
+.fmt-pdf .format-icon {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.format-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sec);
+}
+
+/* 悬停态 */
+.format-option:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* 选中态 */
+.format-option.active {
+    background: #fff;
+    border-color: transparent;
+    box-shadow:
+        0 15px 30px -5px rgba(0, 122, 255, 0.15),
+        0 0 0 2px var(--accent-blue);
+    transform: translateY(-5px) scale(1.05);
+}
+.format-option.active .format-icon {
+    transform: scale(1.1) rotate(-8deg);
+}
+.format-option.active .format-name {
+    color: var(--accent-blue);
+}
+
+/* 6. 按钮栏 */
+.macos-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.macos-btn {
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.macos-btn.secondary {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-main);
+}
+.macos-btn.secondary:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.macos-btn.primary {
+    background: linear-gradient(180deg, #007aff 0%, #0062cc 100%);
+    color: white;
+    box-shadow: 0 8px 20px rgba(0, 122, 255, 0.35);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+.macos-btn.primary:hover {
+    box-shadow: 0 12px 24px rgba(0, 122, 255, 0.45);
+    transform: translateY(-2px);
+}
+.macos-btn.primary:active {
+    transform: scale(0.96);
+}
+
+/* 动画定义 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes jellyPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* --- [Phase 44] 路径选择条专属优化 --- */
+
+/* 路径显示的容器：设计为“凹槽”质感 */
+.path-display-wrapper {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.05) !important; /* 极淡的灰色，消除白色突兀感 */
+    border-radius: 12px;
+    padding: 0 12px; /* 左右留白 */
+    display: flex;
+    align-items: center;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06); /* 关键：内阴影制造凹陷感 */
+    border: 1px solid rgba(0, 0, 0, 0.02); /* 极细微的边界 */
+    transition: all 0.2s ease;
+}
+
+/* 悬停时稍微加深，增加交互感 */
+.path-display-wrapper:hover {
+    background: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 内部的图标 */
+.path-icon {
+    font-size: 16px;
+    margin-right: 8px;
+    opacity: 0.6; /* 降低图标透明度，不抢眼 */
+    filter: grayscale(100%); /* 变为黑白，更极简 */
+}
+
+/* 内部的文字输入框（设为透明） */
+.path-input-clean {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    width: 100%;
+    color: #444; /* 深灰色文字 */
+    font-size: 13px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    cursor: default; /* 鼠标变为指针，暗示不可直接输入 */
+    padding: 12px 0; /* 垂直居中 */
+}
+
+/* 修正 placeholder 颜色 */
+.path-input-clean::placeholder {
+    color: #888;
+}
+
+/* src/styles/macos-ui.css 末尾追加或替换 */
+
+/* =========================================
+   [Fix V3] Vivid Jelly Buttons (全模式通用+状态修复版)
+   ========================================= */
+
+/* 1. 容器修正 */
+.editor-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 8px 10px;
+    gap: 10px;
+}
+
+/* 2. 按钮核心架构 */
+.editor-toolbar .jelly-btn {
+    /* 尺寸与布局 */
+    height: 26px;
+    line-height: 24px;
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    width: auto !important;
+    min-width: unset;
+
+    /* 核心材质：高对比度实色渐变 */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+    color: #fff !important; /* 强制白字，防止被主题色覆盖 */
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* 3. 强色阶渐变定义 (Vivid Gradients) */
+/* 确保颜色足够深，能在浅色背景上跳脱出来；又足够亮，能在深色背景上发光 */
+
+/* 🔵 湛蓝 - 读取角色 */
+.jelly-btn.inspiration {
+    background: linear-gradient(180deg, #2980b9 0%, #0c5f94 100%); /* 深海蓝 */
+    border-color: #3498db;
+}
+
+/* 🟢 翠绿 - 恢复 */
+.jelly-btn.continue {
+    background: linear-gradient(180deg, #27ae60 0%, #177a41 100%); /* 森林绿 */
+    border-color: #2ecc71;
+}
+
+/* 🔴 绯红 - 删除 */
+.jelly-btn.danger {
+    background: linear-gradient(180deg, #c0392b 0%, #962d22 100%); /* 砖红色 */
+    border-color: #e74c3c;
+}
+
+/* 🟣 霓紫 - 排版 (重点修复对象) */
+.jelly-btn.polish {
+    background: linear-gradient(180deg, #8e44ad 0%, #6c3483 100%); /* 皇家紫 */
+    border-color: #9b59b6;
+}
+
+/* 🟠 流金 - 导入 */
+.jelly-btn.export {
+    background: linear-gradient(180deg, #d35400 0%, #a04000 100%); /* 焦糖橙 */
+    border-color: #e67e22;
+}
+
+/* 4. 交互动效 */
+
+/* Hover: 变亮 + 上浮 */
+.editor-toolbar .jelly-btn:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Active: 点击 或 开启状态 (排版模式开启时) */
+/* [关键修复] 强制覆盖默认的白色 active 样式 */
+.editor-toolbar .jelly-btn:active,
+.editor-toolbar .jelly-btn.active {
+    background: #333 !important; /* 兜底深色 */
+    color: white !important;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.4) !important; /* 内阴影表示凹陷 */
+    transform: translateY(1px) !important; /* 物理下沉 */
+    border-color: rgba(0, 0, 0, 0.2) !important;
+    filter: brightness(0.9);
+}
+
+/* 为排版按钮定制专门的“开启态”颜色 (深紫按压态) */
+.editor-toolbar .jelly-btn.polish.active {
+    background: linear-gradient(180deg, #4a235a 0%, #6c3483 100%) !important;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.6) !important;
+    border: 1px solid #4a235a !important;
+}
+
+/* 为其他按钮也配置通用按压态颜色，防止变白 */
+.editor-toolbar .jelly-btn.inspiration:active {
+    background: linear-gradient(180deg, #154360 0%, #2980b9 100%) !important;
+}
+.editor-toolbar .jelly-btn.continue:active {
+    background: linear-gradient(180deg, #145a32 0%, #27ae60 100%) !important;
+}
+.editor-toolbar .jelly-btn.danger:active {
+    background: linear-gradient(180deg, #641e16 0%, #c0392b 100%) !important;
+}
+.editor-toolbar .jelly-btn.export:active {
+    background: linear-gradient(180deg, #6e2c00 0%, #d35400 100%) !important;
+}
+
+/* src/styles/macos-ui.css 末尾追加 */
+
+/* =========================================
+   [Fix V4] Theme-Specific Hover Override
+   (浅色/护眼模式下的悬停可视性修复)
+   ========================================= */
+
+/* 针对 浅色模式(light) 和 护眼模式(green) 下的【排版】按钮 */
+html[data-theme='light'] .editor-toolbar .jelly-btn.polish:hover,
+html[data-theme='green'] .editor-toolbar .jelly-btn.polish:hover {
+    /* 1. 强制重置背景为深黑色渐变 */
+    background: linear-gradient(180deg, #434343 0%, #000000 100%) !important;
+
+    /* 2. 注入“内发光”效果 (Inner Glow) */
+    /* inset 白色光晕让黑色看起来有质感，外部黑色投影增加立体感 */
+    box-shadow:
+        inset 0 0 8px rgba(255, 255, 255, 0.5),
+        0 5px 15px rgba(0, 0, 0, 0.3) !important;
+
+    /* 3. 边框调整 */
+    border-color: rgba(0, 0, 0, 0.8) !important;
+
+    /* 4. 确保文字绝对清晰 */
+    color: #ffffff !important;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5) !important;
+
+    /* 5. 禁用原本的变亮滤镜，改为正常显示 */
+    filter: none !important;
+
+    /* 6. 保持放大动效 */
+    transform: translateY(-1px) scale(1.05) !important;
+    z-index: 100;
+}
+
+/* =========================================
+   [Phase 64] 全息图谱 UI 重构 (macOS Style)
+   ========================================= */
+
+/* 🌟 高定星云紫充能舱风格 (对标雷达与充能中心) */
+.macos-graph-window {
+    width: 85vw !important;
+    height: 85vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: rgba(15, 15, 18, 0.95) !important; /* 极深渊黑磨砂底 */
+    backdrop-filter: blur(25px) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(175, 82, 222, 0.3) !important;
+    border-top: 4px solid #af52de !important; /* 雷达专属星云紫顶边 */
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.8),
+        0 0 40px rgba(175, 82, 222, 0.15) !important;
+    overflow: hidden !important;
+    animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* 3. 高定无界标题栏 */
+.macos-window-header {
+    height: 60px !important; /* 拔高标题栏，更显霸气 */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 25px !important;
+    background: transparent !important;
+    border-bottom: 1px solid rgba(175, 82, 222, 0.15) !important;
+    user-select: none !important;
+    -webkit-app-region: no-drag !important;
+}
+
+/* 🌟 标题文字重塑：靠左对齐，星云紫红发光 */
+.window-title {
+    font-family: 'Arial Black', system-ui, sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    letter-spacing: 4px !important;
+    background: linear-gradient(135deg, #af52de 0%, #ff2e63 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+    text-shadow: 0 4px 15px rgba(175, 82, 222, 0.4) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-left: 5px !important; /* 距离左边缘稍微留白 */
+}
+
+/* 为标题注入全息小图标 */
+.window-title::before {
+    content: '🌌';
+    font-size: 20px;
+    -webkit-text-fill-color: initial;
+    text-shadow: none !important;
+    filter: drop-shadow(0 0 8px rgba(175, 82, 222, 0.6));
+}
+
+/* 🌟 右上角专属：高定红色果冻关闭键 (带扫光与物理反馈) */
+.graph-pro-close-btn {
+    position: relative !important;
+    width: 34px !important;
+    height: 34px !important;
+    background: linear-gradient(135deg, #ff3b30 0%, #ff2d55 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important; /* 内发光白边 */
+    border-radius: 8px !important; /* 正方形微圆角 */
+    color: #ffffff !important;
+    font-size: 24px !important;
+    font-family: Arial, sans-serif !important;
+    font-weight: bold !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 0 !important;
+    padding: 0 !important;
+    padding-bottom: 3px !important; /* 光学像素级居中(托起乘号) */
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.4) !important;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    overflow: hidden !important; /* 锁住内部的扫光 */
+    z-index: 10;
+}
+
+/* 物理悬浮：变亮 + 阴影加深 + 微微上浮 */
+.graph-pro-close-btn:hover {
+    transform: scale(1.1) translateY(-2px) !important;
+    box-shadow: 0 6px 18px rgba(255, 59, 48, 0.6) !important;
+    filter: brightness(1.15) !important;
+}
+
+/* 物理下压：Q弹下沉感 */
+.graph-pro-close-btn:active {
+    transform: scale(0.92) translateY(1px) !important;
+    box-shadow: 0 2px 5px rgba(255, 59, 48, 0.3) !important;
+    transition: 0.1s !important;
+}
+
+/* ✨ 灵魂注入：白光扫过引擎 */
+.graph-pro-close-btn::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -150% !important;
+    width: 150% !important;
+    height: 100% !important;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%) !important;
+    transform: skewX(-25deg) !important;
+    transition: none !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+}
+
+/* 悬停时触发 0.5s 光速扫掠 */
+.graph-pro-close-btn:hover::after {
+    left: 150% !important;
+    transition: left 0.5s ease-in-out !important;
+}
+
+.header-placeholder {
+    width: 60px;
+} /* 右侧占位 */
+
+/* 4. 内部悬浮工具栏 */
+.graph-toolbar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10;
+}
+
+.graph-tool-btn {
+    padding: 6px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.4);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.graph-tool-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateX(4px);
+}
+
+.graph-tool-btn.primary {
+    border-left: 3px solid #007aff;
+}
+.graph-tool-btn.danger {
+    border-left: 3px solid #ff3b30;
+}
+.graph-tool-btn.danger:hover {
+    background: rgba(255, 59, 48, 0.2);
+}
+
+/* 工具栏定位修正 (配合 index.html 的改动) */
+.graph-toolbar-horizontal {
+    position: absolute;
+    top: 55px; /* 标题栏高度(44) + 间距(11) */
+    left: 16px;
+    z-index: 200; /* 确保极高层级 */
+    /* 其他样式保持不变... */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   2. 全息窗口内部工具栏 (横排置顶)
+   ========================================= */
+/* 🌟 高定合体版：中央调度工具栏 */
+.graph-toolbar-horizontal.unified-dashboard {
+    position: absolute !important;
+    top: 65px !important; /* 悬浮于红绿灯标题栏下方 */
+    left: 50% !important; /* 绝对水平居中 */
+    transform: translateX(-50%) !important;
+    z-index: 200 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 16px !important;
+    background: rgba(20, 22, 28, 0.85) !important;
+    backdrop-filter: blur(25px) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+    white-space: nowrap !important;
+}
+
+/* 剥离原有时空轴的绝对定位，使其完美融入中央工具栏 */
+.graph-toolbar-horizontal.unified-dashboard .stage-switcher {
+    position: static !important;
+    transform: none !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* 🌟 高定果冻边框按钮：统一参考“嗅探本章因果”的工业设计 */
+.graph-tool-pill {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid #888; /* 默认左侧粗边框 */
+    color: #ccc;
+    font-size: 12px;
+    font-weight: 800; /* 统一加粗 */
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.graph-tool-pill:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.15);
+}
+
+.graph-tool-pill:active {
+    transform: translateY(1px) scale(0.96);
+}
+
+/* (旧版边框颜色强杀协议已废弃，全面移交 graph-manager.js 流光引擎管控) */
+
+/* 分割线 */
+.divider-v {
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
+   3. 层级终极修复 (Z-Index Fix)
+   ========================================= */
+
+/* 全息图谱窗口：保持 10000 */
+#graph-modal {
+    z-index: 10000 !important;
+}
+
+/* 角色档案窗口 (role-modal)：强制提升到 20000 */
+/* 这样双击圆球弹出的档案，就会盖在全息图谱上面 */
+#role-modal {
+    z-index: 20000 !important;
+}
+
+/* 确保遮罩层也提升 */
+#role-modal.modal-overlay {
+    z-index: 20000 !important;
+}
+
+/* 连线命名小弹窗 */
+#link-name-modal {
+    z-index: 10001 !important; /* 只需比图谱高一点 */
+}
+
+/* [Hotfix V66] 强制修正工具栏样式 */
+.graph-toolbar-horizontal {
+    /* 强制显示，防止被误隐藏 */
+    display: flex !important;
+    flex-direction: row !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    /* 确保样式正确 */
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(12px) !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 6px 8px !important;
+    gap: 8px !important;
+}
+
+/* =========================================================================
+   [Phase 67 Append] 全息图谱按钮重塑 & 警示光晕
+   ========================================================================= */
+
+/* ------------------------------------------------------------------------- */
+
+/* 2. 删除模式警示光晕 (Danger Glow) */
+/* 当窗口处于删除模式时，添加红色内发光 */
+.macos-graph-window.delete-mode-active {
+    box-shadow:
+        inset 0 0 0 2px #ff3b30,
+        inset 0 0 60px rgba(255, 59, 48, 0.3) !important;
+    border-color: #ff3b30 !important;
+    animation: pulse-danger 2s infinite !important;
+}
+
+/* 呼吸灯动画 */
+@keyframes pulse-danger {
+    0% {
+        box-shadow:
+            inset 0 0 0 2px #ff3b30,
+            inset 0 0 60px rgba(255, 59, 48, 0.3);
+    }
+    50% {
+        box-shadow:
+            inset 0 0 0 2px #ff3b30,
+            inset 0 0 80px rgba(255, 59, 48, 0.5);
+    }
+    100% {
+        box-shadow:
+            inset 0 0 0 2px #ff3b30,
+            inset 0 0 60px rgba(255, 59, 48, 0.3);
+    }
+}
+
+/* =========================================================================
+   [Phase 86] 全息图谱：连线模式视觉反馈
+   ========================================================================= */
+
+/* 蓝色呼吸光晕 (连线模式) */
+.macos-graph-window.link-mode-active {
+    box-shadow:
+        inset 0 0 0 2px #007aff,
+        inset 0 0 60px rgba(0, 122, 255, 0.3) !important;
+    border-color: #007aff !important;
+    animation: pulse-link 2s infinite !important;
+}
+
+@keyframes pulse-link {
+    0% {
+        box-shadow:
+            inset 0 0 0 2px #007aff,
+            inset 0 0 60px rgba(0, 122, 255, 0.3);
+    }
+    50% {
+        box-shadow:
+            inset 0 0 0 2px #007aff,
+            inset 0 0 90px rgba(0, 122, 255, 0.5);
+    }
+    100% {
+        box-shadow:
+            inset 0 0 0 2px #007aff,
+            inset 0 0 60px rgba(0, 122, 255, 0.3);
+    }
+}
+
+/* =========================================================================
+   [Phase 88 Fix] 连线弹窗强制小型化
+   ========================================================================= */
+
+/* 使用 ID 选择器 + 后代选择器，权重极高，确保覆盖通用样式 */
+#link-name-modal .glass-panel {
+    /* 强制重置尺寸 */
+    width: 320px !important;
+    min-width: unset !important;
+    max-width: 90vw !important;
+    height: auto !important;
+    min-height: unset !important;
+
+    /* 布局优化 */
+    padding: 20px 25px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+
+    /* 居中悬浮 */
+    position: relative !important;
+    margin: auto !important;
+    top: auto !important;
+    left: auto !important;
+
+    /* 视觉风格：深色高对比，区别于大窗口 */
+    background: rgba(30, 32, 35, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5) !important;
+    border-radius: 16px !important;
+}
+
+/* 标题栏紧凑化 */
+#link-name-modal h4 {
+    margin: 0 0 5px 0 !important;
+    font-size: 15px !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+    text-align: center !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-bottom: 10px !important;
+}
+
+/* 输入框适配 */
+#link-name-modal input {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: white !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    height: 36px !important;
+}
+
+/* 按钮组紧凑排列 */
+#link-name-modal div[style*='display: flex'] {
+    margin-top: 5px !important;
+    gap: 12px !important;
+}
+
+/* =========================================================================
+   [Phase 89 Fix] 连线弹窗按钮强制居中
+   ========================================================================= */
+
+/* 修正按钮容器的布局 */
+#link-name-modal .glass-panel > div[style*='display: flex'] {
+    display: flex !important;
+    justify-content: center !important; /* 核心：水平居中 */
+    align-items: center !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+}
+
+/* 确保按钮本身没有奇怪的 margin */
+#link-name-modal button {
+    margin: 0 !important;
+}
+
+/* =========================================================================
+   [Phase 91] 全息图谱进阶：视图控制与高级弹窗
+   ========================================================================= */
+
+/* 1. 视图控制栏 (右下角悬浮) */
+.graph-view-controls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 200;
+}
+
+.view-control-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(30, 30, 40, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.view-control-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+.view-control-btn:active {
+    transform: scale(0.95);
+}
+
+/* 2. 高级连线弹窗 (覆盖旧样式) */
+#link-name-modal .glass-panel {
+    width: 380px !important; /* 加宽以容纳更多信息 */
+    padding: 24px !important;
+    gap: 12px !important;
+}
+
+.link-form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    width: 100%;
+}
+
+.link-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.link-input-area {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: white !important;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    resize: none;
+    font-family: inherit;
+}
+
+/* 3. 强度滑块 */
+.strength-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.strength-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none; /* 🌟 核心修复：补充 W3C 标准属性，彻底消除 VS Code 警告 */
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+}
+
+.strength-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none; /* 🌟 顺手防御：为滑块圆点也补充标准属性，防止未来报错 */
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #007aff;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 122, 255, 0.5);
+    transition: transform 0.1s;
+}
+
+.strength-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.strength-value {
+    font-size: 14px;
+    font-weight: bold;
+    color: #007aff;
+    width: 30px;
+    text-align: center;
+}
+
+/* =========================================================================
+   [Phase 93] 危险操作按钮样式
+   ========================================================================= */
+.macos-btn.danger {
+    background: linear-gradient(180deg, #ff3b30 0%, #c02c23 100%);
+    color: white;
+    box-shadow: 0 4px 10px rgba(255, 59, 48, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.2s;
+}
+
+.macos-btn.danger:hover {
+    background: linear-gradient(180deg, #ff5e55 0%, #d6342a 100%);
+    box-shadow: 0 6px 14px rgba(255, 59, 48, 0.4);
+    transform: translateY(-1px);
+}
+
+.macos-btn.danger:active {
+    transform: scale(0.96);
+    filter: brightness(0.9);
+}
+
+/* =========================================================================
+   [Phase 94] 时空演进系统：悬浮提示与阶段控制器
+   ========================================================================= */
+
+/* 1. 悬浮提示框 (极简黑透风) */
+#graph-tooltip {
+    position: absolute;
+    display: none;
+    background: rgba(20, 20, 25, 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+    color: white;
+    font-size: 12px;
+    z-index: 20000;
+    pointer-events: none; /* 鼠标穿透，防闪烁 */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    max-width: 260px;
+    line-height: 1.5;
+}
+
+#graph-tooltip h4 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    color: #4facfe;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.tooltip-row {
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    color: rgba(255, 255, 255, 0.7);
+}
+.tooltip-note {
+    color: rgba(255, 255, 255, 0.4);
+    font-style: italic;
+    margin-top: 2px;
+    padding-left: 8px;
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 2. 阶段切换器 (顶部悬浮胶囊) */
+.stage-switcher {
+    position: absolute;
+    top: 60px; /* 与左侧工具栏平齐 */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 200;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.stage-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.stage-btn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.stage-btn.active {
+    background: #007aff;
+    color: white;
+    box-shadow: 0 2px 10px rgba(0, 122, 255, 0.4);
+}
+
+/* 3. 弹窗内的新控件 */
+.stage-checkbox-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+.stage-check-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+.stage-check-label:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.stage-check-label input:checked + span {
+    color: #007aff;
+    font-weight: bold;
+}

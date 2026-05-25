@@ -1,0 +1,42 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "🚀 Build: Windows (.exe)",
+            "type": "npm",
+            "script": "build:win",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "生成 Windows 安装包 (NSIS)",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "🍎 Build: macOS (.dmg)",
+            "type": "npm",
+            "script": "build:mac",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "生成 macOS 通用安装包 (Universal)",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "⚡ Dev: Start App",
+            "type": "npm",
+            "script": "start",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        }
+    ]
+}

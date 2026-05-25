@@ -1,0 +1,1627 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Anson AI - 宇宙观测台</title>
+
+        <script>
+            document.write(`
+<style id="veil-style">
+    /* 🌟 开场黑幕独立运作，绝不污染全局背景 */
+    body { background: transparent !important; margin: 0; padding: 0; overflow: hidden; }
+    
+    #seamless-veil {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background: #050508; z-index: 2147483647; 
+        pointer-events: none; display: flex; align-items: center; justify-content: center;
+        transition: opacity 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    #veil-particle-canvas {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; opacity: 0.8;
+    }
+
+    .veil-content {
+        position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center;
+        animation: veil-content-in 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    @keyframes veil-content-in {
+        0% { opacity: 0; transform: scale(0.9); filter: blur(10px); }
+        100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+
+    /* 🌟 动态文字星环 */
+    .text-ring-wrapper-veil {
+        width: 140px; height: 140px; margin-bottom: 25px;
+        animation: spin-ring-veil 6s linear infinite;
+        filter: drop-shadow(0 0 15px rgba(52, 199, 89, 0.6)); /* 主编区替换为更具生机的翠绿光晕 */
+    }
+    @keyframes spin-ring-veil { 100% { transform: rotate(360deg); } }
+
+    .success-title-flow {
+        font-family: 'Arial Black', system-ui, sans-serif; 
+        font-size: 22px; font-weight: 900; letter-spacing: 6px;
+        background: linear-gradient(120deg, #34C759, #00C6FF, #ffffff, #00C6FF, #34C759); 
+        background-size: 200% auto; 
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        animation: shimmer-flow-veil 3s linear infinite;
+        text-shadow: 0 0 10px rgba(52, 199, 89, 0.4);
+    }
+    
+    @keyframes shimmer-flow-veil { 
+        0% { background-position: 0% center; } 
+        100% { background-position: 200% center; } 
+    }
+</style>
+<div id="seamless-veil">
+    <canvas id="veil-particle-canvas"></canvas>
+    <div class="veil-content">
+        <div class="text-ring-wrapper-veil">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <defs>
+                    <linearGradient id="ringGradVeil" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#34C759" />
+                        <stop offset="100%" stop-color="#00C6FF" />
+                    </linearGradient>
+                    <path id="text-path-veil" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+                </defs>
+                <text font-size="12" font-family="Arial Black, sans-serif" font-weight="900" fill="url(#ringGradVeil)">
+                    <textPath href="#text-path-veil" startOffset="0%" textLength="238" lengthAdjust="spacingAndGlyphs">
+                        ANSON AI • ANSON AI • ANSON AI • 
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+        <div class="success-title-flow">进入成功·回归宇宙</div>
+    </div>
+</div>
+`);
+
+            // 🌟 立即启动：高光高饱和度·急速银河穿梭引擎 (Galaxy Warp Engine)
+            setTimeout(() => {
+                const canvas = document.getElementById('veil-particle-canvas');
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    let w = (canvas.width = window.innerWidth);
+                    let h = (canvas.height = window.innerHeight);
+                    const particles = [];
+                    const particleCount = 2500;
+
+                    const colors = [
+                        'rgba(0, 198, 255, ', // 电光青
+                        'rgba(175, 82, 222, ', // 霓虹紫
+                        'rgba(255, 46, 99, ', // 玫瑰粉
+                        'rgba(255, 215, 0, ', // 璀璨金
+                        'rgba(52, 199, 89, ' // 翡翠绿 (主编区特有)
+                    ];
+
+                    class Particle {
+                        constructor() {
+                            this.reset(true);
+                        }
+                        reset(randomZ = false) {
+                            const radius = Math.random() * (w * 1.5);
+                            const angle = Math.random() * Math.PI * 2;
+                            this.x = Math.cos(angle) * radius;
+                            this.y = Math.sin(angle) * radius;
+                            this.z = randomZ ? Math.random() * w : w;
+
+                            if (Math.random() > 0.8) {
+                                this.baseSize = Math.random() * 1.8 + 0.5;
+                                this.baseOpacity = Math.random() * 0.6 + 0.4;
+                            } else {
+                                this.baseSize = Math.random() * 0.8 + 0.2;
+                                this.baseOpacity = Math.random() * 0.4 + 0.2;
+                            }
+
+                            this.colorPrefix = colors[Math.floor(Math.random() * colors.length)];
+                        }
+                        update() {
+                            this.z -= 7; // 流速破限：坠落速度 7
+                            const angle = 0.002;
+                            const newX = this.x * Math.cos(angle) - this.y * Math.sin(angle);
+                            const newY = this.x * Math.sin(angle) + this.y * Math.cos(angle);
+                            this.x = newX;
+                            this.y = newY;
+                            if (this.z <= 1) this.reset(false);
+                        }
+                        draw() {
+                            const scale = 400 / (400 + this.z);
+                            const x2d = w / 2 + this.x * scale;
+                            const y2d = h / 2 + this.y * scale;
+                            const size = this.baseSize * scale;
+
+                            let depthFade = 1;
+                            if (this.z > w * 0.7) depthFade = (w - this.z) / (w * 0.3);
+                            const finalOpacity = Math.max(0, this.baseOpacity * depthFade);
+
+                            ctx.beginPath();
+                            ctx.arc(x2d, y2d, size, 0, Math.PI * 2);
+                            ctx.fillStyle = this.colorPrefix + finalOpacity + ')';
+                            ctx.fill();
+
+                            if (size > 0.6 && finalOpacity > 0.1) {
+                                ctx.shadowBlur = size * 4;
+                                ctx.shadowColor = this.colorPrefix + finalOpacity + ')';
+                                ctx.fill();
+                                ctx.shadowBlur = 0;
+                            }
+                        }
+                    }
+
+                    for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+                    let animId;
+                    function animate() {
+                        if (!document.getElementById('seamless-veil')) return;
+                        ctx.fillStyle = 'rgba(5, 5, 8, 0.4)';
+                        ctx.fillRect(0, 0, w, h);
+                        particles.forEach((p) => {
+                            p.update();
+                            p.draw();
+                        });
+                        animId = requestAnimationFrame(animate);
+                    }
+                    animate();
+
+                    window.addEventListener('resize', () => {
+                        if (canvas) {
+                            w = canvas.width = window.innerWidth;
+                            h = canvas.height = window.innerHeight;
+                        }
+                    });
+                }
+            }, 0);
+
+            // 🌟 退场交接：2.2秒后平滑消散
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    requestAnimationFrame(() => {
+                        const veil = document.getElementById('seamless-veil');
+                        if (veil) {
+                            veil.style.opacity = '0';
+                            setTimeout(() => {
+                                veil.remove();
+                                const veilStyle = document.getElementById('veil-style');
+                                if (veilStyle) veilStyle.remove();
+
+                                // 🌟 核心：黑幕撕裂后，恢复主控区原有的背景属性，防止后续渲染透明漏洞
+                                document.body.style.setProperty('background', 'var(--bg-app)', 'important');
+                            }, 1200);
+                        }
+                    });
+                }, 2200);
+            });
+        </script>
+
+        <link rel="stylesheet" href="./styles/core.css" />
+        <link rel="stylesheet" href="./styles/macos-ui.css" />
+        <style>
+            body {
+                background: #0f0f12 !important;
+                overflow: hidden;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                height: 100vh;
+            }
+
+            @keyframes holoUnfold {
+                0% {
+                    opacity: 0;
+                    transform: scale(0.85) translateY(40px);
+                    filter: blur(30px) brightness(2);
+                }
+                40% {
+                    opacity: 0.9;
+                    transform: scale(0.98) translateY(5px);
+                    filter: blur(10px) brightness(1.2);
+                }
+                100% {
+                    opacity: 1;
+                    transform: scale(1) translateY(0);
+                    filter: blur(0) brightness(1);
+                }
+            }
+            #bookshelf-app {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                width: 100%;
+                animation: holoUnfold 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+                will-change: transform, opacity, filter;
+            }
+
+            /* ==================================================== */
+            /* 🌟 [重构] 宇宙微型操作台 - 边缘星环追踪引擎 (Star Border) */
+            /* ==================================================== */
+            .btn-return-square-red,
+            .btn-avatar-purple {
+                position: relative;
+                width: 24px;
+                height: 24px;
+                border-radius: 6px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: #ffffff;
+                cursor: pointer;
+                overflow: hidden;
+                -webkit-app-region: no-drag;
+                flex-shrink: 0;
+                /* 严格控制：只允许 Scale 正向放大，禁止任何元素的角度偏转 */
+                transition:
+                    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                    box-shadow 0.4s;
+                /* 剥离老旧的静态物理边框，将其交由背层光学引擎接管 */
+                background: transparent;
+                border: none;
+            }
+
+            /* 🌟 内层实体核心 (承载原本的按钮底色，阻挡内部的星云射线) */
+            .btn-return-square-red::before,
+            .btn-avatar-purple::before {
+                content: '';
+                position: absolute;
+                inset: 1.5px; /* 这里的 1.5px 决定了星环“光轨”的厚度 */
+                border-radius: 4px;
+                z-index: 1;
+                transition: all 0.4s ease;
+            }
+
+            /* 常态下内层底色与微弱的安全假边框 */
+            .btn-return-square-red::before {
+                background: linear-gradient(135deg, #4a4a4d 0%, #2d2d30 100%);
+                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+            }
+            .btn-avatar-purple::before {
+                background: linear-gradient(135deg, #af52de 0%, #7a28a8 100%);
+                box-shadow: inset 0 0 0 1px rgba(175, 82, 222, 0.5);
+            }
+
+            /* 保证 SVG 图标永远悬浮于星环和底色之上 */
+            .btn-return-square-red svg,
+            .btn-avatar-purple svg {
+                position: relative;
+                z-index: 2;
+                transition: filter 0.3s;
+            }
+
+            /* 🌟 星环能量发射源 (底层雷达旋转盘，被内层实体遮挡中心，仅边缘漏光) */
+            .btn-return-square-red::after,
+            .btn-avatar-purple::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 250%;
+                height: 250%;
+                background: transparent;
+                z-index: 0;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+            }
+
+            /* 🌟 悬停态：正向微放（绝对禁止倾斜扭曲） */
+            .btn-return-square-red:hover,
+            .btn-avatar-purple:hover {
+                transform: scale(1.15);
+            }
+
+            /* 🚨 红键星环启动：退出/危险扫描 (白矮星耀眼头部 + 赤红拖尾) */
+            .btn-return-square-red:hover::after {
+                opacity: 1;
+                background: conic-gradient(from 0deg at 50% 50%, transparent 60%, #ff3b30 90%, #ffffff 100%);
+                animation: star-ring-spin 1.2s linear infinite;
+            }
+            .btn-return-square-red:hover::before {
+                background: linear-gradient(135deg, #8b0000 0%, #ff2d55 100%);
+                box-shadow: none; /* 卸下假边框伪装，展现真实流通的星环边缘 */
+            }
+            .btn-return-square-red:hover {
+                box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4);
+            }
+
+            /* 🔮 紫键星环启动：宇宙全息扫描 (白矮星耀眼头部 + 电光青紫拖尾) */
+            .btn-avatar-purple:hover::after {
+                opacity: 1;
+                background: conic-gradient(from 0deg at 50% 50%, transparent 60%, #00c6ff 90%, #ffffff 100%);
+                animation: star-ring-spin 1.2s linear infinite;
+            }
+            .btn-avatar-purple:hover::before {
+                background: linear-gradient(135deg, #7a28a8 0%, #af52de 100%);
+                box-shadow: none;
+            }
+            .btn-avatar-purple:hover {
+                box-shadow: 0 4px 15px rgba(0, 198, 255, 0.4);
+            }
+
+            /* 点击态物理反馈下压 */
+            .btn-return-square-red:active,
+            .btn-avatar-purple:active {
+                transform: translateY(2px) scale(0.95);
+            }
+
+            /* 🌟 极致丝滑星环旋转算法 */
+            @keyframes star-ring-spin {
+                0% {
+                    transform: translate(-50%, -50%) rotate(0deg);
+                }
+                100% {
+                    transform: translate(-50%, -50%) rotate(360deg);
+                }
+            }
+            /* ==================================================== */
+
+            /* 🌟 1. 全局档案卡片 (Bookshelf 专用定位，但继承 Login 高级视觉) */
+            .global-user-card {
+                position: fixed;
+                top: 55px;
+                left: 20px;
+                width: 320px;
+                padding: 20px;
+                background: rgba(15, 15, 18, 0.85);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-top: 4px solid #af52de;
+                border-radius: 16px;
+                box-shadow:
+                    0 15px 40px rgba(0, 0, 0, 0.6),
+                    0 0 20px rgba(175, 82, 222, 0.2);
+                z-index: 9999999;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-15px) scale(0.95);
+                transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .global-user-card.show {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0) scale(1);
+            }
+            .g-card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 5px;
+            }
+            .g-card-title {
+                font-size: 16px;
+                font-weight: 900;
+                background: linear-gradient(90deg, #af52de, #00c6ff);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                color: transparent;
+                letter-spacing: 1px;
+            }
+            .g-card-row {
+                font-size: 13px;
+                color: rgba(255, 255, 255, 0.9);
+                display: flex;
+                align-items: center;
+                font-weight: bold;
+                position: relative;
+            }
+            .g-card-row span {
+                color: rgba(255, 255, 255, 0.4);
+                width: 85px;
+                font-weight: normal;
+            }
+            .btn-g-upgrade {
+                background: linear-gradient(135deg, #ff9500, #ff2d55);
+                color: white;
+                border: none;
+                padding: 4px 10px;
+                border-radius: 4px;
+                font-size: 11px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: 0.3s;
+                position: absolute;
+                right: 0;
+                box-shadow: 0 2px 8px rgba(255, 149, 0, 0.4);
+            }
+            .btn-g-upgrade:hover {
+                transform: scale(1.05);
+            }
+            .btn-g-logout {
+                background: rgba(255, 59, 48, 0.1);
+                border: 1px solid rgba(255, 59, 48, 0.3);
+                color: #ff3b30;
+                padding: 8px 0;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: all 0.3s;
+                width: 100%;
+                margin-top: 10px;
+                letter-spacing: 1px;
+            }
+            .btn-g-logout:hover {
+                background: linear-gradient(135deg, #ff3b30, #ff2d55);
+                color: white;
+                box-shadow: 0 0 15px rgba(255, 59, 48, 0.5);
+                border-color: transparent;
+            }
+            .badge-god-g {
+                background: linear-gradient(135deg, #2b1f00 0%, #664d00 50%, #2b1f00 100%);
+                border: 1px solid #ffd700;
+                color: #ffffff;
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-weight: 900;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+                position: relative;
+                overflow: hidden;
+                white-space: nowrap;
+                text-shadow:
+                    0 0 5px #ffd700,
+                    0 0 10px rgba(255, 255, 255, 0.8);
+            }
+
+            /* 🌟 2. 高定版充能舱 & 遮罩 (完全同步 Login 阵列) */
+            .sys-overlay-g {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.85);
+                backdrop-filter: blur(10px);
+                z-index: 99999999;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+            }
+            .pay-modal-box {
+                width: 420px;
+                box-sizing: border-box;
+                background: rgba(15, 15, 18, 0.95);
+                border: 1px solid #34c759;
+                border-top: 4px solid #34c759;
+                border-radius: 16px;
+                padding: 25px 20px;
+                box-shadow:
+                    0 20px 50px rgba(0, 0, 0, 0.8),
+                    0 0 30px rgba(52, 199, 89, 0.2);
+                text-align: center;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .loader-bar-bg-g {
+                width: 300px;
+                height: 6px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 3px;
+                overflow: hidden;
+                margin: 20px auto;
+            }
+            .loader-bar-fill-g {
+                width: 0%;
+                height: 100%;
+                background: linear-gradient(90deg, #00c6ff, #0072ff);
+                transition: width 0.1s linear;
+            }
+
+            /* 🌟 量子电浆卡片阵列 (2x2 Grid) */
+            .tier-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+                width: 100%;
+                margin-bottom: 15px;
+                margin-top: 10px;
+            }
+            .tier-card {
+                position: relative;
+                background: rgba(0, 0, 0, 0.4);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+                transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                cursor: pointer;
+                isolation: isolate;
+                overflow: visible;
+            }
+            .tier-card:hover {
+                transform: translateY(-3px);
+                background: rgba(255, 255, 255, 0.05);
+            }
+            .tier-card.active {
+                transform: translateY(-2px) scale(1.02);
+                background: rgba(0, 0, 0, 0.8);
+                border-color: transparent;
+                z-index: 10;
+            }
+            .eb-content {
+                position: relative;
+                z-index: 5;
+                padding: 12px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                border-radius: inherit;
+            }
+            .tier-name {
+                font-size: 14px;
+                font-weight: 900;
+                margin-bottom: 4px;
+                letter-spacing: 1px;
+                transition: 0.3s;
+            }
+            .tier-price {
+                font-size: 12px;
+                font-weight: bold;
+                color: rgba(255, 255, 255, 0.8);
+            }
+            .tier-price span {
+                font-size: 16px;
+                font-family: monospace;
+            }
+
+            /* 阶级色彩映射 */
+            .tier-c {
+                --eb-color: #8e8e93;
+            }
+            .tier-c .tier-name {
+                color: #8e8e93;
+            }
+            .tier-b {
+                --eb-color: #00c6ff;
+            }
+            .tier-b .tier-name {
+                color: #00c6ff;
+                text-shadow: 0 0 8px rgba(0, 198, 255, 0.5);
+            }
+            .tier-a {
+                --eb-color: #ff2e63;
+            }
+            .tier-a .tier-name {
+                color: #ff2e63;
+                text-shadow: 0 0 8px rgba(255, 46, 99, 0.5);
+            }
+            .tier-s {
+                --eb-color: #ffd700;
+            }
+            .tier-s .tier-name {
+                color: #ffd700;
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+            }
+            .tier-card.active .tier-name {
+                text-shadow: 0 0 15px var(--eb-color);
+            }
+
+            /* 电浆边界画布层 */
+            .eb-canvas-container {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 2;
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+            .eb-canvas {
+                display: block;
+            }
+            .eb-layers {
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                pointer-events: none;
+                z-index: 0;
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+            .tier-card.active .eb-canvas-container,
+            .tier-card.active .eb-layers {
+                opacity: 1;
+            }
+            .eb-glow-1,
+            .eb-glow-2,
+            .eb-background-glow {
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                pointer-events: none;
+                box-sizing: border-box;
+            }
+            .eb-glow-1 {
+                border: 2px solid var(--eb-color);
+                filter: blur(2px);
+                opacity: 0.6;
+            }
+            .eb-glow-2 {
+                border: 2px solid var(--eb-color);
+                filter: blur(6px);
+                opacity: 0.8;
+            }
+            .eb-background-glow {
+                z-index: -1;
+                transform: scale(1.1);
+                filter: blur(20px);
+                opacity: 0.2;
+                background: var(--eb-color);
+            }
+
+            /* 本地二维码矩阵 */
+            .qr-row-g {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                width: 100%;
+                margin-bottom: 10px;
+                margin-top: 0;
+            }
+            .qr-item-g {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                width: 110px;
+            }
+            .qr-frame-inner {
+                width: 110px;
+                height: 110px;
+                background: rgba(0, 0, 0, 0.6);
+                border-radius: 10px;
+                padding: 5px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+                transition: transform 0.3s;
+            }
+            .qr-frame-inner:hover {
+                transform: translateY(-3px);
+            }
+            .qr-frame-inner.wechat {
+                border: 2px solid #07c160;
+                box-shadow: 0 5px 15px rgba(7, 193, 96, 0.2);
+            }
+            .qr-frame-inner.alipay {
+                border: 2px solid #1677ff;
+                box-shadow: 0 5px 15px rgba(22, 119, 255, 0.2);
+            }
+            .qr-item-g img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 4px;
+                position: relative;
+                z-index: 2;
+            }
+            .qr-label-sm {
+                font-weight: 900;
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+            .missing-text {
+                position: absolute;
+                font-size: 10px;
+                color: rgba(255, 255, 255, 0.3);
+                font-weight: bold;
+                text-align: center;
+                z-index: 1;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="bookshelf-app">
+            <div class="title-bar" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); background: transparent">
+                <div
+                    class="title-left"
+                    style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        font-size: 16px;
+                        font-weight: 900;
+                        letter-spacing: 2px;
+                        white-space: nowrap;
+                        flex-shrink: 0;
+                    "
+                >
+                    <div style="text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5)">
+                        <span style="color: #00c6ff">ANSON AI</span> BOOKSHELF
+                    </div>
+
+                    <button class="btn-return-square-red" title="退出系统" onclick="leaveBookshelfToCosmos()">
+                        <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </button>
+
+                    <button class="btn-avatar-purple" title="宇宙档案与特权" onclick="toggleGlobalUserCard()">
+                        <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="title-right">
+                    <button class="win-btn min" onclick="require('electron').ipcRenderer.send('app-minimize')">
+                        <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                        >
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                    <button class="win-btn close" onclick="window.location.href = 'exit-universe.html'">
+                        <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                        >
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div style="flex: 1; padding: 40px 60px; overflow-y: auto">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px">
+                    <h1
+                        style="
+                            color: #ffffff;
+                            font-size: 32px;
+                            font-weight: 900;
+                            letter-spacing: 2px;
+                            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+                            display: flex;
+                            align-items: center;
+                        "
+                    >
+                        <span>宇宙观测中心</span>
+                        <span style="color: rgba(255, 255, 255, 0.4); margin: 0 10px">·</span>
+                        <div
+                            id="dynamic-title-part"
+                            data-current-text="作品库"
+                            style="
+                                display: inline-flex;
+                                overflow: hidden;
+                                position: relative;
+                                line-height: 1;
+                                padding-bottom: 4px;
+                                height: 36px;
+                                align-items: flex-end;
+                            "
+                        >
+                            <span class="rotating-char" style="transform: translateY(0); opacity: 1">作</span>
+                            <span class="rotating-char" style="transform: translateY(0); opacity: 1">品</span>
+                            <span class="rotating-char" style="transform: translateY(0); opacity: 1">库</span>
+                        </div>
+                    </h1>
+                </div>
+                <div
+                    id="bookshelf-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px"
+                ></div>
+            </div>
+        </div>
+
+        <div id="global-user-card" class="global-user-card">
+            <div class="g-card-header">
+                <div class="g-card-title">当前坐标档案</div>
+                <button
+                    onclick="document.getElementById('global-user-card').classList.remove('show')"
+                    style="background: transparent; border: none; color: white; font-size: 18px; cursor: pointer"
+                >
+                    ×
+                </button>
+            </div>
+            <div style="height: 1px; background: rgba(255, 255, 255, 0.1); margin: 2px 0 10px 0"></div>
+            <div class="g-card-row"><span>ID：</span><strong id="g-card-id">--</strong></div>
+            <div class="g-card-row"><span>创世者代号：</span><strong id="g-card-username">--</strong></div>
+            <div class="g-card-row">
+                <span>用户等级：</span
+                ><strong id="g-card-tier" style="color: #ff9500; text-shadow: 0 0 5px rgba(255, 149, 0, 0.5)"
+                    >--</strong
+                >
+                <button class="btn-g-upgrade" onclick="void 0">本地设置</button>
+            </div>
+            <div class="g-card-row"><span>特权到期：</span><strong id="g-card-expire">--</strong></div>
+            <div class="g-card-row"><span>账户名：</span><strong id="g-card-account">--</strong></div>
+            <button class="btn-g-logout" onclick="globalLogout()">断开连接 (注销进入)</button>
+        </div>
+
+        <script>
+            // 退场动画
+            function leaveBookshelfToCosmos() {
+                const app = document.getElementById('bookshelf-app');
+                if (app) {
+                    app.style.transition = 'all 1.2s cubic-bezier(0.25, 0.8, 0.25, 1)';
+                    app.style.filter = 'blur(30px) brightness(0.1)';
+                    app.style.transform = 'scale(0.92)';
+                    app.style.opacity = '0';
+                }
+                setTimeout(() => {
+                    window.location.href = 'return-transition.html';
+                }, 1200);
+            }
+
+            // 卡片逻辑
+            window.toggleGlobalUserCard = function () {
+                const card = document.getElementById('global-user-card');
+                if (card.classList.contains('show')) {
+                    card.classList.remove('show');
+                    return;
+                }
+                const userInfoStr = localStorage.getItem('anson_user_info');
+                const account = localStorage.getItem('anson_current_user') || '--';
+                if (userInfoStr) {
+                    try {
+                        const result = JSON.parse(userInfoStr);
+                        document.getElementById('g-card-id').innerText = String(result.id || 1).padStart(3, '0');
+
+                        const unameEl = document.getElementById('g-card-username');
+                        unameEl.innerText = result.username || '未设置';
+
+                        // 🌟 本地管理员暗门：全宇宙通用连击唤醒
+                        if (result.id === 1 && result.username === 'LocalUser') {
+                            unameEl.style.cursor = 'pointer';
+                            // 移除旧事件防止多重绑定叠加
+                            const newUnameEl = unameEl.cloneNode(true);
+                            unameEl.parentNode.replaceChild(newUnameEl, unameEl);
+
+                            let clickCount = 0;
+                            let godTimer = null;
+
+                            newUnameEl.onclick = function () {
+                                clickCount++;
+
+                                // 金光闪烁反馈
+                                newUnameEl.style.color = '#FFD700';
+                                newUnameEl.style.textShadow = '0 0 10px #FFD700';
+                                setTimeout(() => {
+                                    newUnameEl.style.color = '';
+                                    newUnameEl.style.textShadow = 'none';
+                                }, 200);
+
+                                if (clickCount >= 5) {
+                                    require('path').join(__dirname, '../src/modules/god-system.js')
+                                        ? require(
+                                              require('path').join(__dirname, '../src/modules/god-system.js')
+                                          ).showDashboard()
+                                        : alert('军火库丢失');
+                                    clickCount = 0;
+                                }
+
+                                // 🌟 核心防断连修复：只要在 2 秒内点出下一击，就不会清零！
+                                clearTimeout(godTimer);
+                                godTimer = setTimeout(() => {
+                                    clickCount = 0;
+                                }, 2000);
+                            };
+                        }
+
+                        let masked = account.includes('@')
+                            ? account.split('@')[0].substring(0, 2) + '***@' + account.split('@')[1]
+                            : /^\d{11}$/.test(account)
+                              ? account.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2')
+                              : account.substring(0, 3) + '***';
+                        document.getElementById('g-card-account').innerText = masked;
+                        let tier = result.local_tier || 'C级 (免费)';
+                        let color = '#8E8E93',
+                            shadow = 'none';
+                        if (result.id === 1 && result.username === 'LocalUser') {
+                            tier = 'Creator (本地管理员)';
+                            color = '#FFFFFF';
+                            shadow = '0 0 10px #FFD700, 0 0 20px #FFD700';
+                        } else {
+                            if (tier.includes('S级')) {
+                                color = '#FFD700';
+                                shadow = '0 0 8px rgba(255,215,0,0.5)';
+                            } else if (tier.includes('A级')) {
+                                color = '#FF2E63';
+                                shadow = '0 0 8px rgba(255,46,99,0.5)';
+                            } else if (tier.includes('B级')) {
+                                color = '#00C6FF';
+                                shadow = '0 0 8px rgba(0,198,255,0.5)';
+                            }
+                        }
+                        const tierEl = document.getElementById('g-card-tier');
+                        tierEl.innerText = tier;
+                        tierEl.style.color = color;
+                        tierEl.style.textShadow = shadow;
+                        const expEl = document.getElementById('g-card-expire');
+                        if (result.id === 1 && result.username === 'LocalUser') {
+                            expEl.innerHTML = '<div class="badge-god-g">永久有效</div>';
+                        } else if (tier.includes('C级') || tier.includes('封禁')) {
+                            expEl.innerText = '无限制 (免费/封禁)';
+                            expEl.style.color = '#8E8E93';
+                        } else if (result.local_expire) {
+                            const dDays = Math.ceil((new Date(result.local_expire) - new Date()) / 86400000);
+                            expEl.innerText = `${new Date(result.local_expire).toLocaleDateString()} (剩 ${dDays} 天)`;
+                            expEl.style.color = dDays <= 3 ? '#FF3B30' : '#34C759';
+                        } else {
+                            expEl.innerText = '暂无记录';
+                            expEl.style.color = 'white';
+                        }
+                    } catch (e) {}
+                }
+                card.classList.add('show');
+            };
+
+            // 🌟 核心修复：注入独立于主编辑器的高定 Confirm 引擎 (统一 OBLITERATION PROTOCOL 风格)
+            window.ansonConfirm = function (msg) {
+                return new Promise((resolve) => {
+                    let overlay = document.getElementById('anson-custom-confirm');
+                    if (!overlay) {
+                        overlay = document.createElement('div');
+                        overlay.id = 'anson-custom-confirm';
+                        overlay.innerHTML = `
+                        <style>
+                            #anson-custom-confirm { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 0, 0, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 999999999; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; font-family: 'Courier New', Courier, monospace; user-select: none; }
+                            #anson-custom-confirm.show { display: flex; opacity: 1; }
+                            .acc-card { width: 420px; background: #080000; border: 1px solid #FF3B30; box-shadow: 0 0 50px rgba(255, 59, 48, 0.3), inset 0 0 20px rgba(255, 0, 0, 0.2); border-radius: 12px; overflow: hidden; transform: scale(0.9); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; flex-direction: column; }
+                            #anson-custom-confirm.show .acc-card { transform: scale(1); }
+                            .acc-header { background: linear-gradient(90deg, #FF3B30, #8B0000); color: white; padding: 12px 20px; font-weight: 900; font-size: 14px; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+                            .acc-message { padding: 30px 25px; color: #FF8888; font-size: 13px; line-height: 1.8; text-align: center; font-family: var(--font-ui, system-ui, sans-serif); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+                            .acc-actions { display: flex; border-top: 1px solid rgba(255,59,48,0.3); }
+                            .acc-btn { flex: 1; padding: 14px; border: none; font-weight: 900; cursor: pointer; transition: all 0.3s; font-size: 13px; letter-spacing: 2px; font-family: 'Courier New', Courier, monospace; display: flex; justify-content: center; align-items: center; outline: none; position: relative; overflow: hidden; }
+                            .acc-btn::after { content: ''; position: absolute; top: 0; left: -150%; width: 150%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transform: skewX(-20deg); transition: 0s; pointer-events: none; }
+                            .acc-btn:hover::after { left: 150%; transition: left 0.6s ease-in-out; }
+                            .acc-btn-cancel { background: transparent; color: #888; border-right: 1px solid rgba(255,59,48,0.3); }
+                            .acc-btn-cancel:hover { background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(0,114,255,0.3)); color: #00C6FF; text-shadow: 0 0 10px rgba(0,198,255,0.8); box-shadow: inset 0 0 15px rgba(0,198,255,0.2); }
+                            .acc-btn-cancel:active { transform: translateY(1px) scale(0.96); }
+                            .acc-btn-confirm { background: rgba(255,59,48,0.1); color: #FF3B30; }
+                            .acc-btn-confirm:hover { background: linear-gradient(135deg, #FF3B30, #8B0000); color: #FFF; box-shadow: inset 0 0 20px rgba(255,255,255,0.3); text-shadow: 0 0 10px rgba(255,255,255,0.9); filter: brightness(1.1); }
+                            .acc-btn-confirm:active { transform: translateY(1px) scale(0.96); background: #8B0000; }
+                        </style>
+                        <div class="acc-card">
+                            <div class="acc-header">⚠️ ANSON AI · OBLITERATION PROTOCOL</div>
+                            <div class="acc-message" id="acc-msg-text"></div>
+                            <div class="acc-actions">
+                                <button class="acc-btn acc-btn-cancel" id="acc-btn-no">ABORT (取消)</button>
+                                <button class="acc-btn acc-btn-confirm" id="acc-btn-yes">DELETE (删除)</button>
+                            </div>
+                        </div>
+                    `;
+                        document.body.appendChild(overlay);
+                    }
+
+                    document.getElementById('acc-msg-text').innerHTML = msg;
+                    overlay.style.display = 'flex';
+                    requestAnimationFrame(() => {
+                        overlay.classList.add('show');
+                    });
+
+                    const handleEsc = (e) => {
+                        if (e.key === 'Escape') {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            e.stopImmediatePropagation();
+                            cleanup();
+                            resolve(false);
+                        }
+                    };
+                    document.addEventListener('keydown', handleEsc, { capture: true });
+
+                    const cleanup = () => {
+                        overlay.classList.remove('show');
+                        setTimeout(() => (overlay.style.display = 'none'), 300);
+                        document.getElementById('acc-btn-yes').onclick = null;
+                        document.getElementById('acc-btn-no').onclick = null;
+                        document.removeEventListener('keydown', handleEsc, { capture: true });
+                    };
+
+                    document.getElementById('acc-btn-yes').onclick = () => {
+                        cleanup();
+                        resolve(true);
+                    };
+                    document.getElementById('acc-btn-no').onclick = () => {
+                        cleanup();
+                        resolve(false);
+                    };
+                });
+            };
+
+            // 启动书架引擎
+            try {
+                require('../src/modules/bookshelf-ui.js').init();
+            } catch (e) {
+                console.error('Bookshelf Init Failed:', e);
+            }
+        </script>
+        <style>
+            .god-modal {
+                position: fixed;
+                top: 100px;
+                left: 100px;
+                background: rgba(10, 10, 12, 0.95);
+                border: 1px solid #ffd700;
+                border-top: 4px solid #ffd700;
+                border-radius: 12px;
+                box-shadow:
+                    0 15px 35px rgba(0, 0, 0, 0.8),
+                    0 0 20px rgba(255, 215, 0, 0.2);
+                z-index: 99999999;
+                display: none;
+                flex-direction: column;
+                overflow: hidden;
+                backdrop-filter: blur(25px);
+                color: white;
+                -webkit-app-region: no-drag;
+            }
+            .god-header {
+                background: rgba(255, 215, 0, 0.1);
+                padding: 10px 15px;
+                cursor: grab;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-weight: 900;
+                color: #ffd700;
+            }
+            .god-header:active {
+                cursor: grabbing;
+            }
+            .god-btn {
+                background: linear-gradient(135deg, #ffd700, #ffa500);
+                border: none;
+                color: #000;
+                padding: 8px 15px;
+                border-radius: 6px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            .god-btn:hover {
+                box-shadow: 0 0 10px #ffd700;
+                transform: scale(1.05);
+            }
+            .win-close {
+                background: transparent;
+                border: none;
+                color: white;
+                cursor: pointer;
+                font-size: 16px;
+            }
+            .win-close:hover {
+                color: #ff3b30;
+            }
+            .god-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 12px;
+                margin-top: 10px;
+            }
+            .god-table th,
+            .god-table td {
+                padding: 6px 4px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                text-align: center;
+            }
+            .god-select,
+            .god-input {
+                background: rgba(0, 0, 0, 0.5);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                color: white;
+                padding: 4px;
+                border-radius: 4px;
+                outline: none;
+            }
+            .btn-mini {
+                padding: 4px 6px;
+                border-radius: 4px;
+                font-size: 11px;
+                cursor: pointer;
+                font-weight: bold;
+                border: none;
+            }
+            .btn-act {
+                background: #ffd700;
+                color: #000;
+            }
+            .btn-ban {
+                background: rgba(255, 149, 0, 0.2);
+                color: #ff9500;
+                border: 1px solid #ff9500;
+            }
+            .btn-del {
+                background: rgba(255, 59, 48, 0.2);
+                color: #ff3b30;
+                border: 1px solid #ff3b30;
+            }
+            .btn-remind {
+                background: rgba(175, 82, 222, 0.2);
+                color: #af52de;
+                border: 1px solid #af52de;
+            }
+            .badge-god-ui {
+                background: linear-gradient(135deg, #2b1f00 0%, #664d00 50%, #2b1f00 100%);
+                border: 1px solid #ffd700;
+                color: #ffffff;
+                letter-spacing: 1px;
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-weight: 900;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+                text-shadow:
+                    0 0 5px #ffd700,
+                    0 0 10px rgba(255, 255, 255, 0.8);
+            }
+            input[type='number'].god-input::-webkit-outer-spin-button,
+            input[type='number'].god-input::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+        </style>
+
+        <div id="god-user-list" class="god-modal" style="width: 680px; height: 350px; top: 270px; left: 360px">
+            <div class="god-header" id="god-drag-2">
+                <span>宇宙户籍管理</span>
+                <button class="win-close" onclick="document.getElementById('god-user-list').style.display = 'none'">
+                    ×
+                </button>
+            </div>
+            <div style="padding: 10px; overflow-y: auto; flex: 1">
+                <table class="god-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>代号</th>
+                            <th>本地模式</th>
+                            <th>到期时间</th>
+                            <th>增加天数</th>
+                            <th>操作指令</th>
+                        </tr>
+                    </thead>
+                    <tbody id="god-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div
+            id="god-edit-modal"
+            class="god-modal"
+            style="width: 340px; height: auto; top: 300px; left: 400px; z-index: 100000000"
+        >
+            <div
+                class="god-header"
+                id="god-drag-3"
+                style="
+                    background: rgba(0, 198, 255, 0.1);
+                    border-bottom: 1px solid rgba(0, 198, 255, 0.2);
+                    color: #00c6ff;
+                "
+            >
+                <span>⚙️ 修改宇宙档案</span>
+                <button class="win-close" onclick="document.getElementById('god-edit-modal').style.display = 'none'">
+                    ×
+                </button>
+            </div>
+            <div style="padding: 20px">
+                <input type="hidden" id="edit-old-id" />
+                <div style="display: flex; flex-direction: column; gap: 12px; text-align: left">
+                    <div>
+                        <label style="font-size: 11px; color: #aaa; font-weight: bold">USER ID (物理编号)</label>
+                        <input
+                            type="number"
+                            id="edit-new-id"
+                            class="god-input"
+                            style="width: 100%; box-sizing: border-box; margin-top: 4px"
+                            placeholder="慎改！"
+                        />
+                    </div>
+                    <div>
+                        <label style="font-size: 11px; color: #aaa; font-weight: bold">USERNAME (创世者代号)</label>
+                        <input
+                            type="text"
+                            id="edit-new-name"
+                            class="god-input"
+                            style="width: 100%; box-sizing: border-box; margin-top: 4px"
+                            placeholder="输入新的代号"
+                        />
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 25px">
+                    <button
+                        class="god-alert-cancel"
+                        style="
+                            flex: 1;
+                            padding: 10px;
+                            background: transparent;
+                            border: 1px solid rgba(255, 255, 255, 0.2);
+                            color: #aaa;
+                            border-radius: 6px;
+                            cursor: pointer;
+                        "
+                        onclick="document.getElementById('god-edit-modal').style.display = 'none'"
+                    >
+                        取消
+                    </button>
+                    <button
+                        class="god-btn"
+                        id="btn-submit-edit"
+                        style="
+                            flex: 1;
+                            padding: 10px;
+                            background: linear-gradient(135deg, #00c6ff, #0072ff);
+                            color: white;
+                            border: none;
+                            border-radius: 6px;
+                            font-weight: bold;
+                            cursor: pointer;
+                        "
+                        onclick="submitEditUser()"
+                    >
+                        确认覆写
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            window.openUserList = async function () {
+                document.getElementById('god-user-list').style.display = 'flex';
+                const tbody = document.getElementById('god-tbody');
+                tbody.innerHTML = '<tr><td colspan="6">正在通过虫洞拉取数据...</td></tr>';
+                try {
+                    const res = await fetch('about:blank');
+                    const json = await res.json();
+                    if (json.success) {
+                        tbody.innerHTML = '';
+                        json.data.forEach((u) => {
+                            const isBan = u.local_tier && u.local_tier.includes('封禁');
+                            let expText = '暂无记录';
+                            if (u.local_tier && (u.local_tier.includes('C级') || isBan)) expText = '无限制';
+                            else if (u.local_expire) expText = new Date(u.local_expire).toLocaleDateString();
+
+                            if (u.id === 1) {
+                                tbody.innerHTML += `
+                                <tr>
+                                    <td>${u.id}</td><td>${u.username || u.account}</td>
+                                    <td><div class="badge-god-ui">本地管理员</div></td>
+                                    <td><div class="badge-god-ui">永久</div></td>
+                                    <td><div class="badge-god-ui">永久</div></td>
+                                    <td><span style="color: rgba(255,255,255,0.3); font-size: 10px; font-weight: bold;">⚡ 本尊不可覆写</span></td>
+                                </tr>`;
+                            } else {
+                                tbody.innerHTML += `
+                                <tr>
+                                    <td>${u.id}</td>
+                                    <td style="${isBan ? 'text-decoration: line-through; color: red;' : ''}">${u.username || u.account}</td>
+                                    <td>
+                                        <select id="tier-${u.id}" class="god-select">
+                                            <option value="S级" ${u.local_tier.includes('S级') ? 'selected' : ''}>S级(完整)</option>
+                                            <option value="A级" ${u.local_tier.includes('A级') ? 'selected' : ''}>A级(专业)</option>
+                                            <option value="B级" ${u.local_tier.includes('B级') ? 'selected' : ''}>B级(进阶)</option>
+                                            <option value="C级 (免费)" ${u.local_tier.includes('C级') ? 'selected' : ''}>C级(免费)</option>
+                                            <option value="封禁 (Banned)" ${isBan ? 'selected' : ''}>⛔ 封禁</option>
+                                        </select>
+                                    </td>
+                                    <td><span style="color:rgba(255,255,255,0.7); font-size:11px;">${expText}</span></td>
+                                    <td><input type="number" id="days-${u.id}" class="god-input" style="width:65px" placeholder="+天"></td>
+                                    <td>
+                                        <div style="display:flex; gap:4px; justify-content:center;">
+                                            <button class="btn-mini" style="background: rgba(0,198,255,0.2); color: #00C6FF; border: 1px solid #00C6FF;" onclick="openEditUserModal(${u.id}, '${u.username || ''}')">修改</button>
+                                            <button class="btn-mini btn-act" onclick="saveUser(${u.id})">生效</button>
+                                            <button class="btn-mini btn-remind" onclick="triggerAlertUser(${u.id})">提醒</button>
+                                            <button class="btn-mini btn-ban" onclick="triggerGodAction('ban', ${u.id}, '${u.username || u.account}')">封号</button>
+                                            <button class="btn-mini btn-del" onclick="triggerGodAction('delete', ${u.id}, '${u.username || u.account}')">抹杀</button>
+                                        </div>
+                                    </td>
+                                </tr>`;
+                            }
+                        });
+                    }
+                } catch (e) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="color:red">数据拉取失败</td></tr>';
+                }
+            };
+
+            // 🌟 新增：唤醒修改面板与提交通道
+            window.openEditUserModal = function (oldId, currentName) {
+                document.getElementById('edit-old-id').value = oldId;
+                document.getElementById('edit-new-id').value = oldId;
+                document.getElementById('edit-new-name').value =
+                    currentName === 'null' || !currentName ? '' : currentName;
+                document.getElementById('god-edit-modal').style.display = 'flex';
+            };
+
+            window.submitEditUser = async function () {
+                const oldId = document.getElementById('edit-old-id').value;
+                const newId = document.getElementById('edit-new-id').value;
+                const newName = document.getElementById('edit-new-name').value.trim();
+
+                if (!newId) return alert('ID不可为空！');
+
+                const btn = document.getElementById('btn-submit-edit');
+                const originalText = btn.innerText;
+                btn.innerText = '覆写中...';
+                btn.disabled = true;
+
+                try {
+                    const res = await fetch('about:blank', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ old_id: oldId, new_id: newId, new_name: newName })
+                    });
+                    const json = await res.json();
+                    if (json.success) {
+                        document.getElementById('god-edit-modal').style.display = 'none';
+                        if (typeof window.showIOSNotify === 'function') window.showIOSNotify('✅ 档案覆写成功');
+                        else alert('✅ 档案覆写成功');
+                        openUserList(); // 静默刷新列表，显示最新数据
+                    } else {
+                        alert('覆写失败：' + json.message);
+                    }
+                } catch (e) {
+                    alert('网络异常，或后端接口尚未就绪。');
+                } finally {
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }
+            };
+
+            window.saveUser = async function (id) {
+                const tier = document.getElementById(`tier-${id}`).value;
+                const days = document.getElementById(`days-${id}`).value;
+                try {
+                    const res = await fetch('about:blank', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: id, local_tier: tier, days: days ? parseInt(days) : 0 })
+                    });
+                    const json = await res.json();
+                    if (json.success)
+                        window.showIOSNotify ? window.showIOSNotify('✅ 金库同步成功') : alert('同步成功');
+                } catch (e) {
+                    alert('同步失败！');
+                }
+            };
+
+            window.triggerAlertUser = async function (id) {
+                try {
+                    const res = await fetch('about:blank', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: id })
+                    });
+                    const json = await res.json();
+                    if (json.success)
+                        window.showIOSNotify ? window.showIOSNotify('✅ ' + json.message) : alert(json.message);
+                } catch (e) {
+                    alert('网络异常');
+                }
+            };
+
+            window.triggerGodAction = async function (action, id, name) {
+                let msg = '';
+                if (action === 'ban')
+                    msg = `[本地功能] 确认要将目标 <span style="color:#FFF; font-weight:bold; font-size:15px;">${name}</span> 永久封禁吗？`;
+                else if (action === 'delete')
+                    msg = `[本地移除] 确认要将目标 <span style="color:#FFF; font-weight:bold; font-size:15px;">${name}</span> 从宇宙数据库永久删除吗？`;
+
+                if (await window.ansonConfirm(msg)) {
+                    const endpoint = action === 'ban' ? '' : '';
+                    try {
+                        throw new Error("Admin features removed");
+                    } catch (e) {
+                        alert('通道异常');
+                    }
+                }
+            };
+
+            // 🌟 窗口拖拽引擎初始化
+            window.addEventListener('DOMContentLoaded', () => {
+                function makeGodDraggable(dragId, winId) {
+                    const dragArea = document.getElementById(dragId);
+                    const win = document.getElementById(winId);
+                    if (!dragArea || !win) return;
+                    let isDown = false,
+                        startX,
+                        startY,
+                        startLeft,
+                        startTop;
+                    dragArea.addEventListener('mousedown', (e) => {
+                        isDown = true;
+                        startX = e.clientX;
+                        startY = e.clientY;
+                        startLeft = parseInt(window.getComputedStyle(win).left, 10) || 100;
+                        startTop = parseInt(window.getComputedStyle(win).top, 10) || 100;
+                        dragArea.style.cursor = 'grabbing';
+                    });
+                    document.addEventListener('mousemove', (e) => {
+                        if (!isDown) return;
+                        win.style.left = startLeft + (e.clientX - startX) + 'px';
+                        win.style.top = startTop + (e.clientY - startY) + 'px';
+                    });
+                    document.addEventListener('mouseup', () => {
+                        isDown = false;
+                        dragArea.style.cursor = 'grab';
+                    });
+                }
+                setTimeout(() => {
+                    makeGodDraggable('god-drag-1', 'god-dashboard');
+                    makeGodDraggable('god-drag-2', 'god-user-list');
+                }, 1000);
+            });
+            // 🌟 将旧的呼叫指令桥接至新的本地中枢
+            window.startGlobalPayment = function () {
+                if (window.startPaymentProcess) void 0;
+            };
+
+            window.globalLogout = function () {
+                localStorage.removeItem('anson_current_user');
+                localStorage.removeItem('anson_auth_token');
+                localStorage.removeItem('anson_user_info');
+                window.location.href = 'login.html';
+            };
+        </script>
+        <script>
+            require('../src/modules/local-disabled-module.js').init();
+        </script>
+
+        <style>
+            #global-forced-ota-overlay {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                background: rgba(5, 5, 8, 0.95);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                z-index: 2147483647;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+            }
+            .ota-cabin {
+                background: rgba(20, 20, 25, 0.9);
+                border: 1px solid rgba(52, 199, 89, 0.4);
+                border-top: 4px solid #34c759;
+                border-radius: 16px;
+                padding: 40px;
+                text-align: center;
+                max-width: 480px;
+                box-shadow:
+                    0 20px 50px rgba(0, 0, 0, 0.8),
+                    inset 0 0 30px rgba(52, 199, 89, 0.1);
+            }
+            .ota-cabin h2 {
+                color: #34c759;
+                margin: 0 0 15px 0;
+                font-size: 24px;
+                letter-spacing: 2px;
+            }
+            .ota-cabin p {
+                color: #ccc;
+                font-size: 13px;
+                line-height: 1.8;
+                margin-bottom: 30px;
+            }
+            .ota-btn {
+                background: linear-gradient(135deg, #34c759 0%, #00c6ff 100%);
+                color: #000;
+                border: none;
+                padding: 12px 30px;
+                border-radius: 8px;
+                font-weight: bold;
+                font-size: 16px;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+            .ota-btn:hover {
+                filter: brightness(1.2);
+                transform: scale(1.05);
+            }
+            .ota-btn:disabled {
+                filter: grayscale(1);
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        </style>
+
+        <div id="global-forced-ota-overlay">
+            <div class="ota-cabin">
+                <h2>[ 宇宙法则已重构 ]</h2>
+                <p>
+                    <span style="color: #ff9500; font-weight: bold">>> 本地管理员全域更新指令已下达。</span><br /><br />
+                    您的所有小说资产已绝对安全。当前星域大厅即将强制关闭，系统需要进行物理神经重载以对接最新版本。请立即执行重启指令。
+                </p>
+                <button id="btn-global-ota-reboot" class="ota-btn">[ 确认安全并立即重启 ]</button>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const { ipcRenderer } = require('electron');
+                const globalOtaOverlay = document.getElementById('global-forced-ota-overlay');
+                const btnGlobalReboot = document.getElementById('btn-global-ota-reboot');
+
+                // 核心拦截死锁闭包
+                function lockAndLoad() {
+                    globalOtaOverlay.style.display = 'flex';
+
+                    // 阻断 ESC 键逃生通道 (物理级捕获阶段拦截)
+                    document.addEventListener(
+                        'keydown',
+                        (e) => {
+                            if (e.key === 'Escape' && globalOtaOverlay.style.display === 'flex') {
+                                e.preventDefault();
+                                e.stopPropagation();
+                            }
+                        },
+                        true
+                    );
+
+                    // 按钮动效与重启分发
+                    btnGlobalReboot.onclick = () => {
+                        btnGlobalReboot.innerText = '正在抽离神格...';
+                        btnGlobalReboot.disabled = true;
+                        setTimeout(() => {
+                            ipcRenderer.send('install-update'); // 呼叫主进程执行覆盖安装
+                        }, 1500);
+                    };
+                }
+
+                // 监听两条更新通道，无论哪条下达，立刻锁死大厅！
+                ipcRenderer.on('ota-status', (event, data) => {
+                    if (data.type === 'ready') lockAndLoad();
+                });
+                ipcRenderer.on('update-downloaded', (event, data) => {
+                    lockAndLoad();
+                });
+            })();
+            try {
+                require(require('path').join(__dirname, '../src/modules/god-system.js'));
+            } catch (e) {}
+        </script>
+    </body>
+</html>

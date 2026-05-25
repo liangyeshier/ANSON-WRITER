@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Entering Universe...</title>
+    <style>
+        body {
+            margin: 0; padding: 0; width: 100vw; height: 100vh;
+            background: #080A0F; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            overflow: hidden; user-select: none; -webkit-app-region: drag;
+        }
+
+        #particle-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.8; }
+        .loader-container { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; }
+
+        .text-ring-wrapper {
+            width: 140px; height: 140px; margin-bottom: 25px;
+            animation: spin 6s linear infinite; filter: drop-shadow(0 0 15px rgba(0, 198, 255, 0.6)); transition: filter 0.5s ease;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .loader-text { 
+            color: #ffffff; font-size: 16px; font-weight: 800; letter-spacing: 4px; 
+            margin-bottom: 25px; text-shadow: 0 0 10px rgba(0, 242, 254, 0.5); 
+            animation: pulse-text 1.5s ease-in-out infinite alternate; 
+            transition: all 0.3s ease; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        @keyframes pulse-text { 0% { opacity: 0.7; filter: brightness(0.8); } 100% { opacity: 1; filter: brightness(1.2); } }
+
+        .loader-bar-track { 
+            width: 300px; height: 4px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; overflow: hidden; margin-bottom: 15px; 
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+        }
+        .loader-bar-fill { 
+            height: 100%; width: 0%; background: linear-gradient(90deg, #0072FF 0%, #00C6FF 100%); 
+            box-shadow: 0 0 15px rgba(0, 198, 255, 0.8); transition: width 0.08s ease-out, background 0.3s; 
+        }
+
+        .loader-percent { color: #00C6FF; font-size: 15px; font-weight: 900; font-family: monospace; letter-spacing: 1px; transition: color 0.3s; text-shadow: 0 0 10px rgba(0,198,255,0.6); }
+    </style>
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <div class="loader-container">
+        <div class="text-ring-wrapper" id="ring-wrapper">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop id="stop1" offset="0%" stop-color="#00C6FF" />
+                        <stop id="stop2" offset="100%" stop-color="#0072FF" />
+                    </linearGradient>
+                    <path id="text-path" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+                </defs>
+                <text font-size="12" font-family="Arial Black, sans-serif" font-weight="900" fill="url(#ringGrad)">
+                    <textPath href="#text-path" startOffset="0%" textLength="238" lengthAdjust="spacingAndGlyphs">ANSON AI • ANSON AI • ANSON AI • </textPath>
+                </text>
+            </svg>
+        </div>
+        <div class="loader-text" id="loader-status-text">正在进入你的位面世界...</div>
+        <div class="loader-bar-track"><div id="loader-bar-fill" class="loader-bar-fill"></div></div>
+        <div id="loader-percent" class="loader-percent">0%</div>
+    </div>
+
+    <script>
+        function initWarpParticles() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+            const particles = [];
+            const colors = ['#00C6FF', '#0072FF', '#AF52DE', '#FFFFFF'];
+
+            class Particle {
+                constructor() { this.reset(true); }
+                reset(randomZ = false) {
+                    this.x = (Math.random() - 0.5) * w * 2; this.y = (Math.random() - 0.5) * h * 2;
+                    this.z = randomZ ? Math.random() * w : w; 
+                    this.baseSize = Math.random() * 2 + 0.5; this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.baseOpacity = Math.random() * 0.6 + 0.4;
+                }
+                update() { this.z -= 7; if (this.z <= 1) this.reset(false); }
+                draw() {
+                    const scale = 400 / (400 + this.z);
+                    const x2d = w / 2 + this.x * scale; const y2d = h / 2 + this.y * scale;
+                    const size = this.baseSize * scale;
+                    let depthFade = 1; if (this.z > w * 0.8) depthFade = (w - this.z) / (w * 0.2); 
+                    const finalOpacity = Math.max(0, this.baseOpacity * depthFade);
+
+                    ctx.beginPath(); ctx.arc(x2d, y2d, size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color; ctx.globalAlpha = finalOpacity; ctx.fill();
+                    if (size > 1.5 && finalOpacity > 0.1) { ctx.shadowBlur = size * 2; ctx.shadowColor = this.color; ctx.fill(); ctx.shadowBlur = 0; }
+                    ctx.globalAlpha = 1.0;
+                }
+            }
+            for (let i = 0; i < 600; i++) particles.push(new Particle());
+            function animate() { ctx.clearRect(0, 0, w, h); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
+            animate();
+            window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+        }
+
+        window.onload = () => {
+            initWarpParticles();
+            const fill = document.getElementById('loader-bar-fill'); const pct = document.getElementById('loader-percent');
+            const statusText = document.getElementById('loader-status-text'); const stop1 = document.getElementById('stop1'); const stop2 = document.getElementById('stop2');
+            const ringWrapper = document.getElementById('ring-wrapper');
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 12 + 2; 
+                if (progress >= 100) {
+                    progress = 100; clearInterval(interval);
+                    fill.style.width = '100%'; pct.innerText = '100%';
+                    
+                    statusText.innerText = "神经链路链接成功";
+                    statusText.style.color = "#34C759"; statusText.style.textShadow = "0 0 15px rgba(52, 199, 89, 0.6)";
+                    pct.style.color = "#34C759"; pct.style.textShadow = "0 0 10px rgba(52, 199, 89, 0.6)";
+                    
+                    stop1.setAttribute('stop-color', '#34C759'); stop2.setAttribute('stop-color', '#38ef7d');
+                    ringWrapper.style.filter = "drop-shadow(0 0 20px rgba(52, 199, 89, 0.8))";
+                    fill.style.background = "linear-gradient(90deg, #34C759 0%, #38ef7d 100%)"; fill.style.boxShadow = "0 0 15px rgba(52, 199, 89, 0.8)";
+
+                    setTimeout(() => {
+                        document.body.style.transition = 'opacity 0.4s ease'; document.body.style.opacity = '0';
+                        setTimeout(() => { window.location.href = 'index.html'; }, 400);
+                    }, 800);
+                } else {
+                    fill.style.width = progress + '%'; pct.innerText = Math.floor(progress) + '%';
+                }
+            }, 60);
+        };
+    </script>
+</body>
+</html>

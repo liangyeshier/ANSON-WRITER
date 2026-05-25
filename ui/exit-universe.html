@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Exiting Universe...</title>
+    <style>
+        body {
+            margin: 0; padding: 0; width: 100vw; height: 100vh;
+            /* 背景保持深黑，带有微弱星云光晕，衬托五彩粒子 */
+            background-color: #020202;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(30, 10, 40, 0.2) 0%, transparent 60%),
+                radial-gradient(circle at 20% 30%, rgba(10, 30, 50, 0.15) 0%, transparent 50%);
+            background-attachment: fixed;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            overflow: hidden; user-select: none; -webkit-app-region: drag;
+            position: relative;
+        }
+
+        /* 宇宙粒子画布 */
+        #cosmos-canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; 
+            opacity: 0.85; /* 提高一点透明度，让五颜六色更清晰 */
+            pointer-events: none;
+        }
+
+        /* 内容容器 */
+        .content-wrapper { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; }
+
+        /* 红色进度条容器 */
+        .progress-container { display: flex; flex-direction: column; align-items: center; transition: opacity 0.4s ease; }
+        
+        .percent-text {
+            color: #FF3B30; font-family: 'Arial Black', system-ui, sans-serif;
+            font-size: 34px; font-weight: 900; letter-spacing: 2px; margin-bottom: 20px; 
+            text-shadow: 0 0 25px rgba(255, 59, 48, 0.8);
+        }
+        
+        .progress-track {
+            width: 320px; height: 4px; background: rgba(255, 59, 48, 0.1);
+            border-radius: 2px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.8); backdrop-filter: blur(2px);
+        }
+        
+        .progress-fill {
+            width: 0%; height: 100%;
+            background: linear-gradient(90deg, #8B0000 0%, #FF3B30 50%, #ffffff 100%);
+            box-shadow: 0 0 20px rgba(255, 59, 48, 1); transition: width 0.05s linear;
+        }
+
+        /* 退出流光文字容器 */
+        .exit-text-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
+            opacity: 0; transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 20; white-space: nowrap;
+        }
+        .exit-text-container.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        
+        /* 动态红色渐变流光字 */
+        .exit-title-flow {
+            font-family: 'Arial Black', system-ui, sans-serif;
+            font-size: 38px; font-weight: 900; letter-spacing: 6px;
+            background: linear-gradient(90deg, #FF3B30, #FF9500, #ffffff, #FF9500, #FF3B30);
+            background-size: 300% auto; -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 25px rgba(255, 59, 48, 0.9));
+            animation: red-gradient-flow 3s linear infinite;
+        }
+        @keyframes red-gradient-flow { 0% { background-position: 0% center; } 100% { background-position: 150% center; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="cosmos-canvas"></canvas>
+
+    <div class="content-wrapper">
+        <div class="progress-container" id="prog-box">
+            <div class="percent-text" id="percent">0%</div>
+            <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+        </div>
+    </div>
+
+    <div class="exit-text-container" id="text-box">
+        <div class="exit-title-flow">正在退出·主宇宙</div>
+    </div>
+
+    <script>
+        let ipcRenderer;
+        try { ipcRenderer = require('electron').ipcRenderer; } catch(e) {}
+
+        // ==================================================
+        // 🌟 [重构] 极光彩虹微尘粒子系统
+        // ==================================================
+        function initCosmosParticles() {
+            const canvas = document.getElementById('cosmos-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+            // 🌟 数量暴增：从 180 增加到 500，铺满星空
+            const particleCount = 500; 
+
+            // 🌟 赛博霓虹调色盘：五颜六色的星尘
+            const neonColors = [
+                'rgba(0, 198, 255, ',   // 电光青
+                'rgba(175, 82, 222, ',  // 霓虹紫
+                'rgba(255, 45, 85, ',   // 激光粉
+                'rgba(255, 214, 10, ',  // 琥珀黄
+                'rgba(52, 199, 89, ',   // 翡翠绿
+                'rgba(255, 59, 48, ',   // 警示红
+                'rgba(255, 255, 255, '  // 纯白星光
+            ];
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                    this.z = Math.random() * canvas.width; 
+                    this.x = Math.random() * canvas.width - canvas.width / 2;
+                    this.y = Math.random() * canvas.height - canvas.height / 2;
+                }
+
+                reset() {
+                    this.x = Math.random() * canvas.width - canvas.width / 2;
+                    this.y = Math.random() * canvas.height - canvas.height / 2;
+                    this.z = Math.random() * canvas.width; 
+                    // 让粒子大小不一，增加层次感
+                    this.baseSize = Math.random() * 2 + 0.5; 
+                    // 随机赋予五颜六色的颜色
+                    this.colorPrefix = neonColors[Math.floor(Math.random() * neonColors.length)];
+                    this.opacity = Math.random() * 0.7 + 0.3; // 提高基础亮度
+                }
+
+                update() {
+                    this.z -= 2.5; // 稍微增加一点后退速度，强化坠落感
+                    if (this.z <= 0) {
+                        this.reset();
+                        this.z = canvas.width;
+                    }
+                }
+
+                draw() {
+                    const scale = 400 / (400 + this.z);
+                    const x2d = canvas.width / 2 + this.x * scale;
+                    const y2d = canvas.height / 2 + this.y * scale;
+                    const size = this.baseSize * scale;
+                    const finalOpacity = this.opacity * scale;
+
+                    ctx.beginPath();
+                    ctx.arc(x2d, y2d, size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.colorPrefix + finalOpacity + ')';
+                    ctx.fill();
+                    
+                    // 为所有粒子增加对应颜色的光晕，让“五颜六色”彻底爆开
+                    if (size > 0.8) {
+                        ctx.shadowBlur = size * 3;
+                        ctx.shadowColor = this.colorPrefix + (finalOpacity * 0.8) + ')';
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+        // ==================================================
+
+        window.onload = () => {
+            initCosmosParticles();
+
+            const percentEl = document.getElementById('percent');
+            const barEl = document.getElementById('bar');
+            const progBox = document.getElementById('prog-box');
+            const textBox = document.getElementById('text-box');
+            
+            let progress = 0;
+            const intervalTime = 30; 
+            const step = 100 / (1200 / intervalTime);
+            
+            const timer = setInterval(() => {
+                progress += step * (Math.random() * 1.5 + 0.2); 
+                
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(timer);
+                    percentEl.innerText = '100%';
+                    barEl.style.width = '100%';
+                    
+                    setTimeout(() => {
+                        progBox.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            textBox.classList.add('show');
+                            
+                            setTimeout(() => {
+                                if (ipcRenderer) {
+                                    ipcRenderer.send('app-quit');
+                                }
+                            }, 1500);
+                            
+                        }, 400); 
+                    }, 200);
+                } else {
+                    percentEl.innerText = Math.floor(progress) + '%';
+                    barEl.style.width = progress + '%';
+                }
+            }, intervalTime);
+        };
+    </script>
+</body>
+</html>

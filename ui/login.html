@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>ANSON WRITER - Local Setup</title>
+  <link rel="stylesheet" href="./styles/core.css">
+  <link rel="stylesheet" href="./styles/macos-ui.css">
+  <style>
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0c10;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+      -webkit-app-region: drag;
+    }
+    .setup-card {
+      width: 520px;
+      max-width: calc(100vw - 48px);
+      padding: 34px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(18, 22, 28, 0.92);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.55);
+      -webkit-app-region: no-drag;
+    }
+    .title { font-size: 34px; font-weight: 900; margin-bottom: 8px; letter-spacing: 1px; }
+    .subtitle { color: rgba(255,255,255,0.64); font-size: 13px; line-height: 1.7; margin-bottom: 24px; }
+    .row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .model-option {
+      flex: 1;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .model-option.selected { background: #007aff; border-color: #007aff; }
+    .login-input {
+      width: 100%;
+      height: 46px;
+      box-sizing: border-box;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.28);
+      color: #fff;
+      padding: 0 14px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .dynamic-input-wrapper { display: none; }
+    .dynamic-input-wrapper.visible { display: block; }
+    .actions { display: flex; gap: 12px; margin-top: 8px; }
+    .btn {
+      flex: 1;
+      height: 46px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      background: #007aff;
+    }
+    .btn.secondary { background: rgba(255,255,255,0.10); }
+    .hint { margin-top: 16px; color: rgba(255,255,255,0.46); font-size: 12px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main class="setup-card">
+    <div class="title">ANSON WRITER</div>
+    <div class="subtitle">
+      开源本地版已移除本地进入、本地、本地用户、本地管理和自动更新。你可以选择一个兼容 OpenAI Chat Completions 的服务，并保存自己的 API Key 到本机。
+    </div>
+
+    <div class="row">
+      <button class="model-option selected" data-model="deepseek">DeepSeek</button>
+      <button class="model-option" data-model="qianwen">Qianwen</button>
+      <button class="model-option" data-model="gpt">OpenAI</button>
+      <button class="model-option" data-model="doubao">Doubao</button>
+    </div>
+
+    <div id="doubao-input-wrapper" class="dynamic-input-wrapper">
+      <input type="text" id="ep-id-input" class="login-input" placeholder="Doubao Endpoint ID">
+    </div>
+
+    <input type="password" id="api-key-input" class="login-input" placeholder="API Key，可先留空，仅使用本地写作功能">
+    <label style="display:flex; align-items:center; gap:8px; color:rgba(255,255,255,0.75); font-size:13px;">
+      <input type="checkbox" id="remember-key" checked> 保存到本机 electron-store
+    </label>
+
+    <div class="actions">
+      <button class="btn secondary" id="btn-test-connection">测试连接</button>
+      <button class="btn" id="btn-launch-system">进入本地工作区</button>
+    </div>
+
+    <div class="hint">
+      本页面不会连接任何私人服务。API Key 只保存在当前电脑，用于用户自带模型服务。
+    </div>
+  </main>
+  <script src="../src/login.js"></script>
+</body>
+</html>

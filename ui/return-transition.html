@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>脱离神格 - 返回大门</title>
+    <style>
+        body {
+            margin: 0; padding: 0; width: 100vw; height: 100vh;
+            /* 背景保持深黑，带有微弱星云光晕，衬托五彩粒子 */
+            background-color: #020202;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(10, 20, 50, 0.2) 0%, transparent 60%),
+                radial-gradient(circle at 20% 30%, rgba(30, 10, 40, 0.15) 0%, transparent 50%);
+            background-attachment: fixed;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            overflow: hidden; user-select: none; -webkit-app-region: drag;
+            position: relative;
+        }
+
+        /* 宇宙粒子画布 */
+        #cosmos-canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; 
+            opacity: 0.85; 
+            pointer-events: none;
+        }
+
+        /* 内容容器 */
+        .content-wrapper { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; }
+
+        /* 蓝色量子进度条容器 */
+        .progress-container { display: flex; flex-direction: column; align-items: center; transition: opacity 0.4s ease; }
+        
+        .percent-text {
+            color: #00C6FF; font-family: 'Arial Black', system-ui, sans-serif;
+            font-size: 34px; font-weight: 900; letter-spacing: 2px; margin-bottom: 20px; 
+            text-shadow: 0 0 25px rgba(0, 198, 255, 0.8);
+        }
+        
+        .progress-track {
+            width: 320px; height: 4px; background: rgba(0, 198, 255, 0.1);
+            border-radius: 2px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.8); backdrop-filter: blur(2px);
+        }
+        
+        .progress-fill {
+            width: 0%; height: 100%;
+            background: linear-gradient(90deg, #0072FF 0%, #00C6FF 50%, #ffffff 100%);
+            box-shadow: 0 0 20px rgba(0, 198, 255, 1); transition: width 0.05s linear;
+        }
+
+        /* 退出流光文字容器 */
+        .exit-text-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
+            opacity: 0; transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 20; text-align: center; white-space: nowrap;
+        }
+        .exit-text-container.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        
+        /* 动态青金渐变流光字 */
+        .return-big-text {
+            font-family: 'Arial Black', system-ui, sans-serif;
+            font-size: 38px; font-weight: 900; letter-spacing: 6px; margin-bottom: 15px;
+            background: linear-gradient(90deg, #00C6FF, #E0F7FA, #FFD700, #0072FF, #00C6FF);
+            background-size: 300% auto; -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            filter: drop-shadow(0 0 25px rgba(0, 198, 255, 0.6));
+            animation: blue-gradient-flow 3s linear infinite;
+        }
+        @keyframes blue-gradient-flow { 0% { background-position: 0% center; } 100% { background-position: -300% center; } }
+
+        .return-small-text { 
+            font-size: 16px; color: rgba(255,255,255,0.7); letter-spacing: 8px; font-weight: 600; 
+            text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.9); 
+        }
+
+        #fade-out-veil {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #000000; z-index: 999999; opacity: 0; pointer-events: none;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="cosmos-canvas"></canvas>
+
+    <div class="content-wrapper">
+        <div class="progress-container" id="prog-box">
+            <div class="percent-text" id="percent">0%</div>
+            <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+        </div>
+    </div>
+
+    <div class="exit-text-container" id="text-box">
+        <div class="return-big-text">正在返回·登陆大门</div>
+        <div class="return-small-text">脱离神格·待君归位</div>
+    </div>
+
+    <div id="fade-out-veil"></div>
+
+    <script>
+        // ==================================================
+        // 🌟 极光彩虹微尘粒子系统 (深度跃迁版)
+        // ==================================================
+        function initCosmosParticles() {
+            const canvas = document.getElementById('cosmos-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+            // 🌟 1. 粒子基数暴增 3 倍，形成密集的时空隧道！
+            const particleCount = 1500; 
+
+            // 🌟 2. 赛博朋克超高饱和度调色盘 (剔除白色，全是高亮彩光)
+            const neonColors = [
+                'rgba(0, 255, 255, ',   // 亮青色 (Cyan)
+                'rgba(255, 0, 255, ',   // 亮洋红 (Magenta)
+                'rgba(175, 82, 222, ',  // 霓虹紫 (Purple)
+                'rgba(255, 214, 10, ',  // 琥珀黄 (Yellow)
+                'rgba(52, 255, 89, ',   // 荧光绿 (Neon Green)
+                'rgba(255, 59, 48, '    // 警示红 (Red)
+            ];
+
+            class Particle {
+                constructor() {
+                    this.z = Math.random() * canvas.width; 
+                    // 🌟 3. 收束 XY 的生成范围，确保粒子密集地包围在镜头中央
+                    this.x = (Math.random() - 0.5) * canvas.width * 1.5;
+                    this.y = (Math.random() - 0.5) * canvas.height * 1.5;
+                    // 🌟 4. 增大粒子核心尺寸
+                    this.baseSize = Math.random() * 3 + 1.2; 
+                    this.colorPrefix = neonColors[Math.floor(Math.random() * neonColors.length)];
+                    // 🌟 5. 提高基础亮度
+                    this.baseOpacity = Math.random() * 0.6 + 0.4;
+                }
+
+                reset() {
+                    this.z = 0; 
+                    this.x = (Math.random() - 0.5) * canvas.width * 1.5; 
+                    this.y = (Math.random() - 0.5) * canvas.height * 1.5;
+                    this.baseSize = Math.random() * 3 + 1.2; 
+                    this.colorPrefix = neonColors[Math.floor(Math.random() * neonColors.length)];
+                    this.baseOpacity = Math.random() * 0.6 + 0.4;
+                }
+
+                update() {
+                    // 🌟 6. 加快后退速度，让坍缩的“吸入感”更强烈
+                    this.z += 8.5; 
+                    if (this.z >= canvas.width * 1.5) {
+                        this.reset();
+                    }
+                }
+
+                draw() {
+                    const scale = 400 / (400 + this.z);
+                    const x2d = canvas.width / 2 + this.x * scale;
+                    const y2d = canvas.height / 2 + this.y * scale;
+                    const size = this.baseSize * scale;
+                    
+                    // 景深遮罩：贴脸平滑淡入，远端平滑淡出
+                    let depthFade = 1;
+                    if (this.z < 100) depthFade = this.z / 100; 
+                    else if (this.z > canvas.width) depthFade = (canvas.width * 1.5 - this.z) / (canvas.width * 0.5); 
+
+                    const finalOpacity = this.baseOpacity * scale * depthFade;
+
+                    ctx.beginPath();
+                    ctx.arc(x2d, y2d, size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.colorPrefix + Math.max(0, finalOpacity) + ')';
+                    ctx.fill();
+                    
+                    // 🌟 7. 增强彩色光晕，让颜色更刺眼夺目
+                    if (size > 1.0 && finalOpacity > 0) {
+                        ctx.shadowBlur = size * 4; 
+                        ctx.shadowColor = this.colorPrefix + Math.max(0, finalOpacity * 0.9) + ')';
+                        ctx.fill();
+                        ctx.shadowBlur = 0; 
+                    }
+                }
+            }
+
+            let animationFrameId;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                animationFrameId = requestAnimationFrame(animate);
+            }
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+
+            return () => cancelAnimationFrame(animationFrameId);
+        }
+
+        // ==================================================
+
+        window.onload = () => {
+            const stopAnimation = initCosmosParticles();
+
+            const percentEl = document.getElementById('percent');
+            const barEl = document.getElementById('bar');
+            const progBox = document.getElementById('prog-box');
+            const textBox = document.getElementById('text-box');
+            const veil = document.getElementById('fade-out-veil');
+            
+            let progress = 0;
+            const intervalTime = 25; // 进度条步进时间
+            const step = 100 / (1000 / intervalTime); // 大约 1 秒跑完进度条
+            
+            const timer = setInterval(() => {
+                progress += step * (Math.random() * 1.5 + 0.2); 
+                
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(timer);
+                    percentEl.innerText = '100%';
+                    barEl.style.width = '100%';
+                    
+                    // 1. 进度条满后，淡出进度条
+                    setTimeout(() => {
+                        progBox.style.opacity = '0';
+                        
+                        // 2. 弹出大字
+                        setTimeout(() => {
+                            textBox.classList.add('show');
+                            
+                            // 3. 停留 1.5 秒后触发黑屏遮罩
+                            setTimeout(() => {
+                                veil.style.opacity = '1';
+                                
+                                // 4. 黑屏完全覆盖后，销毁动画并执行跳转
+                                setTimeout(() => {
+                                    stopAnimation();
+                                    window.location.href = 'login.html';
+                                }, 800);
+                                
+                            }, 1500);
+                            
+                        }, 400); 
+                    }, 200);
+                } else {
+                    percentEl.innerText = Math.floor(progress) + '%';
+                    barEl.style.width = progress + '%';
+                }
+            }, intervalTime);
+        };
+    </script>
+</body>
+</html>

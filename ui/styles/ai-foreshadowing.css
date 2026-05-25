@@ -1,0 +1,347 @@
+/* ui/styles/ai-foreshadowing.css - [Phase V12.0] 全息伏笔管理控制台 */
+
+#aif-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#aif-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+/* 伏笔主控面板 */
+.aif-panel {
+    width: 480px;
+    max-height: 80vh;
+    background: rgba(12, 16, 24, 0.85);
+    border: 1px solid rgba(255, 59, 48, 0.3); /* 危险因果红 */
+    border-left: 4px solid #ff3b30;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.8),
+        inset 0 0 20px rgba(255, 59, 48, 0.1);
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+#aif-overlay.show .aif-panel {
+    transform: scale(1);
+}
+
+.aif-header {
+    padding: 15px 20px;
+    background: rgba(255, 59, 48, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 59, 48, 0.2);
+    flex-shrink: 0;
+}
+.aif-title {
+    color: #ff3b30;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 59, 48, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 关闭按钮 (修复：满血机甲切角底座) */
+.aif-close-btn {
+    background: rgba(255, 59, 48, 0.15);
+    border: none;
+    color: #ff3b30;
+    width: 30px;
+    height: 30px;
+    border-radius: 0;
+    cursor: pointer;
+    font-weight: 900;
+    font-size: 18px;
+    font-family: monospace;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 2px;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aif-close-btn:hover {
+    background: #ff3b30;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 59, 48, 0.5);
+    transform: scale(1.05);
+}
+
+/* 输入区 */
+.aif-input-area {
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.aif-textarea {
+    width: 100%;
+    height: 70px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 59, 48, 0.4);
+    color: #fff;
+    padding: 10px;
+    font-size: 13px;
+    resize: none;
+    outline: none;
+    box-sizing: border-box;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    transition: 0.3s;
+}
+.aif-textarea:focus {
+    border-color: #ff3b30;
+    background: rgba(255, 59, 48, 0.05);
+}
+
+/* 🌟 核心升级：满血旋转流光引擎 (Spin-Overload) */
+@keyframes aif-spin-overload {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+.aif-add-btn {
+    --cut-outer: 6px;
+    --cut-inner: 4px;
+    --star-color: #ff3b30;
+    position: relative;
+    align-self: flex-end;
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--star-color) !important;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    clip-path: polygon(
+        var(--cut-outer) 0,
+        100% 0,
+        100% calc(100% - var(--cut-outer)),
+        calc(100% - var(--cut-outer)) 100%,
+        0 100%,
+        0 var(--cut-outer)
+    ) !important;
+    background-image: linear-gradient(
+        135deg,
+        var(--star-color) 0%,
+        rgba(255, 255, 255, 0.05) 15%,
+        rgba(255, 255, 255, 0.05) 85%,
+        var(--star-color) 100%
+    ) !important;
+    outline: none;
+}
+.aif-add-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    aspect-ratio: 1/1;
+    background: conic-gradient(
+        from 45deg,
+        transparent 0%,
+        transparent 35%,
+        var(--star-color) 50%,
+        transparent 50%,
+        transparent 85%,
+        var(--star-color) 100%
+    );
+    transform-origin: center;
+    animation: aif-spin-overload 2.5s linear infinite;
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.aif-add-btn::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: #0c1018 !important;
+    z-index: -1;
+    clip-path: polygon(
+        var(--cut-inner) 0,
+        100% 0,
+        100% calc(100% - var(--cut-inner)),
+        calc(100% - var(--cut-inner)) 100%,
+        0 100%,
+        0 var(--cut-inner)
+    ) !important;
+    transition: opacity 0.3s ease;
+}
+.aif-add-btn:hover {
+    background-color: var(--star-color) !important;
+    background-image: none !important;
+    color: #000000 !important;
+    text-shadow: none !important;
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(255, 59, 48, 0.6) !important;
+}
+.aif-add-btn:hover::before {
+    opacity: 1;
+    filter: brightness(1.5);
+}
+.aif-add-btn:hover::after {
+    opacity: 0;
+}
+.aif-add-btn:active {
+    transform: scale(0.96);
+}
+
+/* 伏笔列表区 */
+.aif-list-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.aif-list-container::-webkit-scrollbar {
+    width: 4px;
+}
+.aif-list-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 59, 48, 0.4);
+}
+
+.aif-item {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: 0.3s;
+}
+/* 未填坑状态 (警告红) */
+.aif-item.active {
+    border-left: 3px solid #ff3b30;
+    background: rgba(255, 59, 48, 0.05);
+}
+/* 已填坑状态 (休眠灰绿) */
+.aif-item.resolved {
+    border-left: 3px solid #00ff9d;
+    opacity: 0.6;
+}
+
+.aif-item-desc {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.5;
+    word-break: break-all;
+}
+.aif-item.active .aif-item-desc {
+    color: #fff;
+}
+.aif-item.resolved .aif-item-desc {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.aif-item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-top: 8px;
+}
+.aif-item-date {
+    font-size: 10px;
+    color: #666;
+    font-family: monospace;
+}
+.aif-item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.aif-action-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #aaa;
+    font-size: 11px;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    border-radius: 0;
+}
+.aif-action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+.aif-btn-resolve:hover {
+    border-color: #00ff9d;
+    color: #00ff9d;
+}
+.aif-btn-delete:hover {
+    border-color: #ff3b30;
+    color: #ff3b30;
+}
+
+/* 空状态 */
+.aif-empty {
+    text-align: center;
+    color: #555;
+    font-size: 12px;
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+/* 🌟 伏笔系统说明书按钮专用装甲 */
+.aif-manual-btn {
+    background: rgba(255, 59, 48, 0.05);
+    border: 1px solid rgba(255, 59, 48, 0.4);
+    color: #ff3b30;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    margin-left: 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    border-radius: 0;
+    font-family: 'Microsoft YaHei', sans-serif;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    transition: all 0.2s;
+    outline: none;
+    text-shadow: none;
+    vertical-align: middle;
+}
+.aif-manual-btn:hover {
+    background: #ff3b30;
+    color: #000;
+    box-shadow: 0 0 10px rgba(255, 59, 48, 0.5);
+}
