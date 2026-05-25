@@ -8,7 +8,7 @@ ANSON WRITER 是一个面向小说作者、网文作者、长文创作者的本�
 
 它的目标很简单：把写作时容易散落在各处的内容集中起来，比如作品、章节、角色、设定、资料、大纲、灵感和导出文件。你可以把它理解成一个本地写作工作台，而不是一个必须登录、必须联网、必须连接作者服务器的软件。
 
-这个仓库是从旧版私有产品中整理出来的开源版本。为了适合公开发布，已经移除了旧产品里的私有服务器、云端登录、支付会员、后台管理、自动更新、混淆构建文件、历史备份，以及专有 AI 提示规则和风格矩阵。
+这个仓库是从旧版私有产品中整理出来的开源版本。为了适合公开发布，已经移除了旧产品里的私有服务器、云端账号流程、自动更新、混淆构建文件、历史备份，以及原先内置的 AI 提示设计和风格参考规则。
 
 ## 它能做什么？
 
@@ -38,14 +38,12 @@ ANSON WRITER 是一个面向小说作者、网文作者、长文创作者的本�
 - 私有服务器地址
 - 云端登录和注册系统
 - 短信验证码
-- 支付、会员、订阅和充值系统
-- 后台管理和用户管理功能
 - 强制更新和自动更新通道
 - 混淆构建产物
 - 打包好的 `node_modules`
 - 历史备份、压缩包和旧服务快照
-- 专有 AI 提示词矩阵
-- 商业版风格库和内部规则
+- 为避免用户被旧版内置 AI 提示设计误导，原先设计好的 AI 提示内容已删除
+- 原有风格参考库和内部写作规则已剔除
 
 部分高级 AI 功能在开源版中会显示“已移除”的本地提示，不再执行旧版私有逻辑。
 
@@ -117,7 +115,7 @@ ANSON WRITER is a local-first desktop writing workspace for novelists, web ficti
 
 The idea is simple: keep the messy parts of writing in one place. Books, chapters, characters, lore, notes, outlines, drafts, and exports can all live inside one local workspace. It is not a cloud SaaS product, and it does not require a private server to run.
 
-This repository is an open-source version extracted from an older private product. Before publishing, private cloud services, login flows, payment systems, membership checks, admin tools, auto-update endpoints, obfuscated build output, old backups, and proprietary AI prompt/style matrices were removed.
+This repository is an open-source version extracted from an older private product. Before publishing, private cloud services, account flows, auto-update endpoints, obfuscated build output, old backups, and the original built-in AI prompt/style rules were removed.
 
 ## What Can It Do?
 
@@ -142,19 +140,17 @@ This repository is an open-source version extracted from an older private produc
 
 The open-source version keeps the local writing workspace.
 
-The following private/commercial parts were removed:
+The following original private-product parts were removed:
 
 - Private server IPs and cloud endpoints
 - Cloud login and registration
 - SMS verification
-- Payment, membership, subscription, and recharge flows
-- Admin and user-management tools
 - Forced update and auto-update channels
 - Obfuscated build output
 - Bundled `node_modules`
 - Backups, zip archives, and old service snapshots
-- Proprietary AI prompt matrices
-- Commercial style libraries and internal rules
+- The original built-in AI prompt designs were removed to avoid misleading users with old prompt behavior
+- The original style reference library and internal writing rules were removed
 
 Some advanced AI features are intentionally stubbed in this open-source build. They show a local notice instead of running private product logic.
 
